@@ -3,7 +3,8 @@ from itertools import combinations,combinations_with_replacement
 import flint,math
 def profile(W):
  if W=='128998211289982128998128991289128121':return 4,0,'regular'
- if W in ('138998522589983234994138992589234132','138998422489983235995138992489235132'):
+ if W in ('135995421489984245995135991489245131','125995431489984345995125991489345121',
+          '138998522589983234994138992589234132','138998422489983235995138992489235132'):
     return 7,0,'flexible'
  n=9;s=''.join(sorted(set(W)));q=len(s)
  ctx=flint.fmpz_mpoly_ctx.get(tuple('abcdefghi'[:q]))
@@ -74,52 +75,7 @@ def profile(W):
  T=[sm(coeffs([x*z for z in Z]))for x in X]
  A=sum(T,sp.zeros(*T[0].shape))
  piv=A.T.rref()[1]
- if len(piv)!=r:
-     assert q==9
-     from functools import lru_cache
-     from math import gcd
-     Q=[None]+[L[w]for w in s]
-     @lru_cache(None)
-     def triple(i,j,k,l,m,x):
-        a=d(i,j);b=d(i,k);c=a+b-d(j,k)
-        u=a+Q[l]-Q[m];v=b+Q[l]-Q[x]
-        return proj((4*a*b-c*c)*Q[l]-b*u*u-a*v*v+c*u*v)
-     positive=flint.fmpz_mat([list(K[i,j]for j in range(r))for i in range(K.nrows())]+[proj(h*x)for h in HH for x in X])
-     count=[0]*10;sol=[]
-     def prune(A):
-        if not A.ncols():return True
-        if A.ncols()>7:return False
-        c=A.ncols();seen=set()
-        B=positive*A
-        for i in range(B.nrows()):
-            v=tuple(int(B[i,j])for j in range(c));g=gcd(*v)
-            if not g:return True
-            u=tuple(j//g for j in v)
-            if tuple(-j for j in u)in seen:return True
-            seen.add(u)
-        return False
-     def dfs(V,H,A):
-        count[len(H)]+=1
-        if len(H)==n:sol.append((V,H,A.ncols()));return
-        k=V[len(H)]
-        M=list(zip(V,H))
-        for x in range(1,8):
-            F=[triple(i,j,k,l,m,x)for (i,l),(j,m)in combinations(M,2)]
-            mat=flint.fmpz_mat(F)*A
-            B=A*ker(mat)
-            if not prune(B):dfs(V,H+[x],B)
-     A=flint.fmpz_mat(r,r)
-     for i in range(r):A[i,i]=1
-     assert all(d(i,j)==d((i+3)%9,(j+3)%9)for i,j in combinations(range(n),2))
-     for i,j in combinations(range(n),2):
-        if any(d(i,k)==d(j,k)==Q[8]for k in range(n)):continue
-        if i>=3:continue
-        V=[i,j]+[k for k in range(n)if k not in (i,j)]
-        dfs(V,[8,8],A)
-    
-     assert not sol,(W,sol[:1])
-     return q,r,'corner'
-
+ assert len(piv)==r,W
  inv=A[list(piv),:].inv()
  ops=[inv*B[list(piv),:] for B in T]
  P=sum(((i+1)*B for i,B in enumerate(ops)),sp.zeros(r,r))

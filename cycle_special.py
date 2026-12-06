@@ -23,7 +23,7 @@ L=[]
 for e in E:
  if d(*e) not in L:L.append(d(*e))
 assert len(L)==7 and all(d(i,(i+4)%9)==(4*den)**2 for i in V)
-U=d(0,3);D=d(0,4)
+D=d(0,4)
 def find(a,b,c,T):
  e=sub(P[b],P[a]);N=-3*e[1],e[0];f=d(b,c)-d(a,c);h=d(a,b)
  H=4*h*T-f*f
@@ -50,24 +50,23 @@ y=s.Symbol('y')
 def sp(p):return s.Poly.from_list(list(map(int,p))[::-1],y,domain=s.QQ)
 def flexible():
  pat=[L.index(d(*p))for p in E];F=set()
- for a,b in E:
-    if d(a,b)==U:
-        assert any(i not in (a,b) and d(i,a)==U and d(i,b)==U for i in V)
-    else:F.update(find(a,b,a,U))
- for i in V:F.update(find((i-8)%9,(i+8)%9,i,D))
- assert len(F)==28
+ for i in V:
+    for u in (L[2],L[6]):
+        F.update(find(i,(i+1)%9,i,u))
+    F.update(find((i-1)%9,(i+1)%9,i,D))
+ assert len(F)==23
  cases=set()
  for w in sorted(F):
     g=sp(w).monic()
     polys=[sp(v.coeffs()).rem(g)for v in L]
     if any(not a for a in polys)or len(set(polys))<7:continue
-    for order in ([0,5,1,4,6,2,3],[0,5,1,6,4,2,3]):
+    for order in ([0,5,1,4,6,2,3],[0,5,1,6,4,2,3],[5,0,4,1,2,6,3],[5,4,0,1,2,6,3]):
         diffs=[polys[order[0]]]+[polys[b]-polys[a]for a,b in zip(order,order[1:])]
         for (lo,hi),_ in g.intervals(eps=s.Rational(1,10**14)):
             if hi<=0 or lo>=1:continue
             if all(p.eval(lo)>0 or p.eval(hi)>0 or lo<hi and p.count_roots(lo,hi)for p in diffs):
                 cases.add(tuple(w))
- assert cases=={(-1,6,9)}
+ assert cases=={(1,-12,-18,36,9)}
  for w in sorted(cases):
     g=sp(w).monic()
     polys=[sp(v.coeffs()).rem(g)for v in L]

@@ -1158,7 +1158,7 @@ Assume a diameter cycle on nine vertices. Write $V$ for its vertex set. As on pa
 \]
 Equality is necessary and $k>0$, since with $k=0$ all cycle vertices would be isolated in the graph of $U$-pairs on the endpoints and all ten remaining points would need two contacts each. This exceeds the bound $|C|+9=19$ on page 64. Hence each leaf has two $U$-neighbors on the cycle, with no leaf-to-leaf pair. For a leaf attached to $v_i$ these must be $v_{i-2},v_{i+2}$ in diameter-cycle order by page 63.
 
-\lead{Rank enumeration.} Number the nine points in convex order. Use rank nine for the diameter and eight for the largest proper chord, whether or not this is $U$. Compress the other ranks to an initial interval starting at one. As on page 48, only sides can have rank one. The side ranks are at most six by arc propagation. Enumerate words up to rotation and reflection with at least one occurrence of rank one. Apply the step-three and step-two comparisons of page 48 and the minimal-pair test of page 66 with just one required maximum. The rank tests of pages 23 and 37 now use nine positive gaps and no eight-point test. Branch on minimum width with preference for step three and then step two, in order of initial index.
+\lead{Rank enumeration.} Number the nine points in convex order. By pages 76--77 at most eight lengths occur. Use rank eight for the diameter and seven for the largest proper chord, whether or not this is $U$. Compress the other ranks to an initial interval starting at one. As on page 48, only sides can have rank one. The side ranks are at most five by arc propagation. Enumerate words up to rotation and reflection with at least one occurrence of rank one. Apply the step-three and step-two comparisons of page 48 and the minimal-pair test of page 66 with just one required maximum. The rank tests of pages 23 and 37 now use eight positive gaps and no eight-point test. Branch on minimum width with preference for step three and then step two, in order of initial index.
 \newpage
 \parthead{NINE-CYCLE \quad / \quad ALGEBRA}{Recovering the squared lengths}
 In each remaining table replace its $q$ distinct squared lengths by successive partial sums of $q$ strictly positive variables $x_i$. Form the cubic equations of page 49 from all three-by-three minors of twice the Gram matrix. Let $K$ be a rational basis matrix for the kernel on cubic monomials. Any realization gives a vector of monomials $Kz$.
@@ -1178,9 +1178,11 @@ Factor the characteristic polynomial over the rationals. Discard a factor if two
 \parthead{NINE-CYCLE \quad / \quad EXTENSIONS}{Testing the remaining tables}
 \lead{Finite fields of definition.} For a retained irreducible factor use the number field it defines and the length polynomials of the preceding page. Apply the reduction and extension test of pages 5--7 and 43, with nine anchors and a budget of nine lengths. Every table tested this way has at least six lengths. If a new length occurs three times at one added point, the point is a circumcenter. Otherwise at least $9-2(9-q)\ge3$ entries are old. Every anchor triple is noncollinear. Thus the fixed triple and circumcenter tests are exhaustive. The same argument works with ten anchors and eight lengths below. Use the full nineteen-point excess test on page 43 at any completed extension.
 
-\lead{A direct corner test.} For a table with nine lengths in which the quadratic projection $A$ lacks full column rank, we can still use $K$. Rank eight must be $U$. Start with two entries of rank eight from the point of $C$ guaranteed on page 69. The other seven entries have ranks one through seven by page 65. If the prescribed pair already has a common neighbor at rank eight on the cycle and forms an equilateral triangle of side $U$ with it, the second intersection is at distance $\sqrt3 U>D$ from this neighbor. More generally two common neighbors would form a unit four-cycle, excluded on page 65. Omit such pairs.
+\lead{Order of the argument.} The geometric bound on pages 76--77 uses only pages 8--9, 60, 63--65, the contact count on page 69 and the counting inequalities on page 75. In particular it is independent of the enumeration. It also shows that a point of $C$ with two contacts can only contact consecutive vertices in convex order. For nine-cycle tables with seven lengths we will use this to deal with the cases in which $A$ lacks full column rank.
 
-For these tables the code checks that shifting indices by three preserves the entire table. Some rotation of the pair then has its smaller index below three. For every remaining pair assign the other entries in increasing index order. On adding an entry, impose the Gram equations from this extra point and every triple consisting of the new anchor and two assigned anchors, as in the first display on page 23. These equations are linear on $Kz$. Restrict the kernel at every step, rejecting zero dimension and, in dimension at most seven, applying the positive-form tests on page 49 for all anchor triangles. No constraint is taken from an approximate coordinate representation.
+\lead{Seven-cycle use.} The same algebra applies to the seven cycle vertices and the two leaves selected on page 75. These nine points are strictly convex as diameter endpoints. All extension tests count actual unordered pairs, with the full nine-length budget on nineteen points even though one rank is absent on the nine anchors.
+
+The output records a field degree followed by the number of candidates for additional points and a count of completed extensions. The empty counter means no extension reaches nineteen points. An empty list of fields means no factor passed the preceding sign and distinctness tests.
 \newpage
 \parthead{NINE-CYCLE \quad / \quad SPECIAL CASES}{The regular polygon}
 One table has constant sides, so the nine-cycle is a regular nonagon by page 8. Normalize the circumradius to one. Write $c=2\cos(\pi/9)$, so $c^3-3c-1=0$ and $D^2=2+c$. We show that one further anchor is prescribed up to symmetry.
@@ -1200,16 +1202,19 @@ One table has constant sides, so the nine-cycle is a regular nonagon by page 8. 
 Both polynomials are irreducible over the rationals, as checked by exact factorization. Set $a_0=2$, $a_1=c^2-2$ and $a_{j+1}=a_1a_j-a_{j-1}$. The polygon squared distances are $2-a_j$ for steps one through four. The added anchor has squared distances $1+r^2-ra_j$ for steps zero through four. In each case the ten anchors have eight lengths. The test on page 71 gives only eight candidates for the nine required additions. This excludes the regular polygon.
 \newpage
 \parthead{NINE-CYCLE \quad / \quad SPECIAL CASES}{Threefold symmetry with seven lengths}
-The two exceptional seven-length tables have the repeating side word $122$ in convex order. Let $a<b$ be the corresponding angles on page 8, so $a+2b=\pi/3$. Write $t=\tan(b/2)/\sqrt3$ and use complex coordinates $x+i\sqrt3 y$ represented by $(x,y)$. Put $B=1+3t^2$ and scale $D=4B$. In diameter order, starting at vertex zero with step four, the first three directed diameter vectors are
+The four exceptional seven-length tables have repeating side word $122$, $112$ or $113$ in convex order. Rotate to put the singleton of each block first. Let $a,b,b$ be the corresponding angles on page 8, so $a+2b=\pi/3$. Write $t=\tan(b/2)/\sqrt3$ and use complex coordinates $x+i\sqrt3 y$ represented by $(x,y)$. Put $B=1+3t^2$ and scale $D=4B$. In diameter order, starting at vertex zero with step four, the first three directed diameter vectors are
 \[
               D,\qquad -D e^{-ib},\qquad D e^{-i(\pi/3-b)} .
 \]
 Successive turns have magnitudes $\pi-b,\pi-a,\pi-b$, with the same sense by page 60, so the next block is obtained by rotation through $2\pi/3$. With $e^{ib}=(1-3t^2+2i\sqrt3 t)/B$, both coordinates of every vertex are polynomials over the rationals. Let $L$ list the seven distinct squared-length polynomials in order of first occurrence on lexicographic pairs, starting at index zero. Their possible increasing index orders are
 \[
-           (0,5,1,4,6,2,3),\quad (0,5,1,6,4,2,3).
+           \begin{gathered}
+ (0,5,1,4,6,2,3),\quad (0,5,1,6,4,2,3),\\
+ (5,0,4,1,2,6,3),\quad (5,4,0,1,2,6,3).
+ \end{gathered}
 \]
 
-\lead{One extra point.} Use $y$ satisfying $|y-A|=|y-B'|$ and $|y-C'|^2=T$ for three specified anchors, allowing $C'=A$. In the first alternative on page 69 choose every pair $A,B'$, take $C'=A$ and use $T=L_2$. When $|A-B'|^2=L_2$, the table gives a third anchor making an equilateral triangle, so page 71 excludes this pair. In the other alternative take $C'$ to be the parent of a leaf, $T=D^2$ and $A,B'$ its two convex neighbors.
+\lead{One extra point.} Use $y$ satisfying $|y-A|=|y-B'|$ and $|y-C'|^2=T$ for three specified anchors, allowing $C'=A$. In the first alternative on page 69 choose each consecutive pair $A,B'$ by page 77 and take $C'=A$. Test both $T=L_2$ and $T=L_6$, the possible largest proper chords. In the other alternative take $C'$ to be the parent of a leaf, $T=D^2$ and $A,B'$ its two convex neighbors.
 
 Put $e=B'-A$, $N=(-3e_y,e_x)$, $h=e\cdot e$ and $f=|B'-C'|^2-|A-C'|^2$, using the weighted dot product $xx'+3yy'$. The two equations give
 \[
@@ -1226,15 +1231,15 @@ Equality of two such values, or equality to $hL_j$ with second coefficient zero,
 \[
           3(\Delta J)^2-(4hT-f^2)(\Delta K)^2=0.
 \]
-For each triple of anchors take the product of the three pairwise comparison polynomials and all twenty-one comparisons of its three entries with old lengths. This product must vanish: three distinct new lengths would exceed the budget of nine.
+For each triple of anchors take the product of the three pairwise comparison polynomials and all twenty-one comparisons of its three entries with old lengths. This product must vanish since three distinct new lengths would exceed the budget of nine.
 
-Ignore identically zero products and take the polynomial greatest common divisor of the others for each choice of the contacts. At least one nonzero product exists in every case. Factoring the greatest common divisors and taking their union gives 28 distinct nonconstant irreducible factors up to rational multiples. Use the two orders on page 73 and the rational interval sign checks of page 70, also requiring $0<t<1$. Only
+Ignore identically zero products and take the polynomial greatest common divisor of the others for each choice of the contacts. At least one nonzero product exists in every case. Factoring the greatest common divisors and taking their union gives 23 distinct nonconstant irreducible factors up to rational multiples. Use the four orders on page 73 and the rational interval sign checks of page 70, also requiring $0<t<1$. Only
 \[
-                             9t^2+6t-1
+                             9t^4+36t^3-18t^2-12t+1
 \]
-remains. Applying page 71 to its seven squared lengths yields only one possible additional point. Ten are needed.
+remains. Applying page 71 to its seven squared lengths yields ten candidate points. Taking all ten violates the nine-length budget.
 
-\lead{Reproduction.} Run \texttt{cycle\_special.py} for pages 72--74. Both cases use the same extension procedure as the finite algebraic tables. The signs of the additional square roots in the last elimination need not be determined: the polynomial comparison keeps both signs, and the sole surviving factor already fails the extension test.
+\lead{Reproduction.} Run \texttt{cycle\_special.py} for pages 72--74. Both cases use the same extension procedure as the finite algebraic tables. The signs of the additional square roots in the last elimination need not be determined since the polynomial comparison keeps both signs, and the sole surviving factor already fails the extension test.
 \newpage
 \parthead{NINETEEN POINTS \quad / \quad CONTACT BOUNDS}{A test for a seven-cycle}
 Suppose the diameter graph has a seven-cycle with $k$ leaves. As on page 66, $2\le k\le4$ and two leaves $p,q$ realize the second-largest distance $U$. Keep the seven cycle vertices and these two leaves. Write $s_0$ for the number of $U$-pairs on these nine points, $s$ for the number on all diameter endpoints and $b$ for the number of points outside the endpoints with two $U$-neighbors.
@@ -1250,7 +1255,106 @@ In particular
 \]
 Each of these $b$ points uses a different unordered pair of cycle vertices. Otherwise the repeated pair gives a unit four-cycle, contrary to page 65. For instance, $s_0=1$ forces four leaves, $s=5$ and seven distinct pairs. Both extra leaves then contribute two contacts each, and these contacts cannot include the pair between them.
 
-\lead{Use with nine ranks.} When the nine retained points already determine all nine distances, try every pair of cycle vertices as the two contacts on page 71, without a symmetry reduction. Require at least the displayed number of distinct pairs to survive, for some allowed $k$. This is a necessary test even when an algebraic assignment of the nine lengths admits a continuous family of coordinates.
+\lead{How many sides are needed?} By pages 76--77 each contact pair corresponds to a distinct side of the cycle. If the nine anchors have $q$ lengths and the multiplicities of the distinct side lengths of the seven-cycle are $m_1\ge m_2\ge\cdots$, padded with zeros, then
+\[
+ \sum_{i=1}^{9-q}m_i\ \ge\ \min_{2\le k\le4}\max(1+k,12-k-s_0).
+\]
+The computation uses only this weaker minimum over $k$. In particular the number of additional leaves need not be determined from the nine anchors.
+\newpage
+\parthead{ODD CYCLES \quad / \quad A SHORT DISTANCE}{A strict angular margin}
+Use $U=1$, $1<D<29/23$, and a cycle of length seven or nine with vertex set $V$. Put
+\[
+ B=2\arcsin(1/(2D)),\qquad \Delta=\pi/6-B/2>0 .
+\]
+Consider any path of three diameters with successive internal angles $A,B'$ as on page 60, where the endpoints are not a diameter pair and both two-step chords have length at most one. Then $A,B'\le B$. Write $F$ for the endpoint distance divided by $D$. By page 9 it decreases in both arguments. Since $2\Delta+B=\pi/3$,
+\[
+ F(2\Delta,B)^2=4-2\cos(2\Delta)-2\cos B
+              =D^{-2}+2(1-\cos(2\Delta))> D^{-2}.
+\]
+Here $2\Delta<B$ since $D<29/23$. Hence both angles exceed $2\Delta$. In particular every cycle angle $\gamma_i$ on page 8 exceeds $2\Delta$, using three consecutive diameters. Every cycle distance therefore exceeds $2D\sin\Delta$ by the chord order of page 8.
 
-\lead{Scope of this revision.} Pages 67--68 give $|H|\le16$ and $6\le |E|\le14$. Pages 69--74 give the nine-cycle reduction and exclude the indicated special cases. No exhaustive nine-cycle or seven-cycle conclusion is used here. Forests also remain. The all-orders assertion is unresolved in this draft.
+\lead{Each disk has a witness.} For $v\in V$ let $y$ be one unit from $v$ along the internal bisector of its two diameter rays. We claim $|y-z|<1$ for every other $z\in V$. For either diameter neighbor this follows from $D<2\cos(\gamma_v/2)$. Otherwise write $t=|z-v|\le1$. Each diameter ray makes angle at most $\arccos(t/(2D))$ with $z-v$, since its endpoint is within $D$ of $z$. Both directions are in the same open semicircle about $z-v$. The bisector makes angle at most
+\[
+ \arccos(t/(2D))-\gamma_v/2<\arccos(t/2),
+\]
+because $\arcsin(t/2)-\arcsin(t/(2D))$ increases with $t$ and is at most $\Delta$. The cosine rule proves the claim. The witness is an auxiliary point, with no assumption that it belongs to $X$.
+\newpage
+\parthead{ODD CYCLES \quad / \quad A SHORT DISTANCE}{Double contacts force an unused rank}
+Let $x\in C$ have unit distance to two vertices $a,b\in V$. Such a point exists by page 69 or 75. All of $V$ is in the closed unit disk centered at $x$.
+
+\lead{The contacts are consecutive in convex order.} If not, a cycle vertex $v$ lies on the side of the chord $ab$ opposite $x$. It belongs to the convex hull of the short circular arc from $a$ to $b$ about $x$. The witness $y$ for $v$ on page 76 satisfies $|y-a|,|y-b|<1$. Hence the entire arc is strictly inside the unit disk about $y$. Indeed $y\ne x$, and on the arc the strict condition is $2(z-x)\cdot(y-x)>|y-x|^2$, which persists along the shorter arc between any two solutions. By convexity $|y-v|<1$, a contradiction.
+
+\lead{The new length.} Put $s=|a-b|\le1$. There is a cycle vertex $v$ at distance $D$ from both. On the perpendicular bisector $x,v$ lie on the same side of $ab$, since otherwise their distance is at least $\sqrt3>D$. Thus
+\[
+ |x-v|=\delta(s)=\sqrt{D^2-s^2/4}-\sqrt{1-s^2/4}
+ \le\delta(1)=2D\sin\Delta .
+\]
+This function is strictly increasing for $0<s\le1$, and the last identity follows from the sine subtraction formula. The new length is strictly below every cycle distance.
+
+\lead{The two selected leaves on page 75.} This also holds for the nine retained anchors there. On the arc of a leaf, the two subchords to its bounding cycle vertices each exceed $2D\sin\Delta$. Apply page 76 to the path from the leaf through its parent, then the chosen bounding vertex, then the next cycle vertex in that direction. Its endpoints are not diameter neighbors. For any other cycle vertex except the parent, the ray from the parent lies outside the open arc of the leaf, by convex order. The distance to that vertex is minimized on the closed arc at an endpoint. Finally the two selected leaves are at distance one.
+
+Consequently each nine-anchor set uses at most eight distances. If it uses $q$ distances, the contacted sides have at most $9-q$ distinct lengths, since each different $s$ costs a different new rank.
+\newpage
+\parthead{SEVEN-CYCLE \quad / \quad ENUMERATION}{Two adjacent leaf families}
+Retain only the two leaves on page 75 and the seven cycle vertices. The leaves belong to adjacent families by page 63. Rotate the cycle indices so their parents are $v_5,v_6$. Traverse the convex order of the cycle by adding five modulo seven, starting at zero, inserting a leaf of $L_{i-1}$ immediately after $v_i$ when present. Number the resulting positions from zero through eight. These are all diameter endpoints. There are exactly nine diameter pairs on them.
+
+\lead{Unit choices.} Apply the maximum rule of page 64 to these nine points. The index $5$ must supply the leaf pair. Choose any subset of the other six indices, identifying a choice with its reflection $i\mapsto10-i$ modulo seven. This gives $(2^6+2^3)/2=36$ possibilities. Set the diameters to rank eight and the chosen pairs to seven. Other intervals start at $[1,6]$. Compress the ranks below seven to consecutive integers starting at one.
+
+\lead{Propagation.} Apply the arc test and the path rules of page 60. For each of the seven maximizing pairs $p$ on page 64 the path through the two parents gives its two arguments $a,b$ on page 9. For another such pair $q$ denote its arguments by $c,e$. In either order of each pair of arguments use
+\[
+ p\ge q,\quad a\ge c\quad\Longrightarrow\quad b\le e ,
+\]
+strictly if either premise is strict. Here the letters denote lengths. Apply only comparisons implied by the intervals. Initially use the arc test, this implication and the arc test again. At each node apply arc, path and implication tests in that order.
+
+\lead{Branching.} Use the rank tests on pages 23 and 37 with eight gaps. In the vertex list $(1,6,2,5,0,7,4,3,8)$ branch by increasing later position, then decreasing earlier position, as on page 68. At a complete assignment impose the side multiplicity test on page 75 before the final multiplication by a gap.
+\newpage
+\parthead{NINETEEN POINTS \quad / \quad CONCLUSION}{Only diameter forests remain}
+The two searches on pages 69 and 78 now give the following counts. A table is an assignment of ranks, before checking its algebraic realizability.
+\[
+\begin{array}{c|rrr}
+\text{cycle length}&\text{initial choices}&\text{rank nodes}&\text{tables}\\\hline
+7&36&168\,819&1\\
+9&927&11\,051&11
+\end{array}
+\]
+The sole seven-cycle table uses seven lengths. Its degree-six field produces just six possible additional points, fewer than the ten required. For the nine-cycle, one table is regular and four are the threefold cases on pages 73--74. The other six are handled on pages 70--71.
+\[
+\begin{array}{c|rrr}
+\text{anchor lengths}&\text{tables}&\text{retained field degrees}&
+ \text{candidate counts}\\\hline
+6&2&2,2&16,22\\
+8&4&4,10&0,3
+\end{array}
+\]
+Two of the eight-length tables have no retained factor. Neither list with more than ten candidates contains a compatible selection of ten. Thus neither cycle can occur.
+
+\lead{Reproduction.} Run the following commands with assertions enabled. The first script relabels the two highest ranks as eight and nine for output only. The order of the other ranks is unchanged.
+\begin{quote}\small\ttfamily
+python cycle9\_full.py 7 > seven.log\\
+python cycle9\_full.py 9 > nine.log\\
+cat seven.log nine.log | python cycle\_fields.py\\
+python cycle\_special.py
+\end{quote}
+\lead{Scope.} Together with pages 63--68, this forces the diameter graph to be a forest with at least three disjoint edges, at most eleven edges and between six and fourteen incident vertices. We still have $|H|\le16$. The argument does not exclude all such forests. The finite result covers $5\le n\le18$, and the all-orders assertion remains open in this draft.
+\newpage
+\parthead{DIAMETER FORESTS \quad / \quad NINETEEN POINTS}{Which endpoints can be very close?}
+Put $\eta=\delta(1)$ as on page 77, so $D^2-1=\eta^2+\sqrt3\,\eta$. For $x\in E$ let $B_x$ denote its diameter neighbors. We claim that two distinct $x,y\in E$ at distance $s\le\eta$ must be leaves with the same parent.
+
+\lead{Nested neighborhoods.} If neither neighborhood contains the other, take $u\in B_x\setminus B_y$ and $w\in B_y\setminus B_x$. Project onto the oriented line from $x$ to $y$, with coordinates $0,s$. Since $|u-y|,|w-x|\le1$, the projections satisfy
+\[
+ u_\parallel\ge\frac{D^2-1+s^2}{2s},\qquad
+ w_\parallel\le\frac{1-D^2+s^2}{2s}.
+\]
+Thus $D\ge |u-w|\ge(D^2-1)/s\ge\sqrt3+\eta>D$, a contradiction. The stronger bound $s\ge(D^2-1)/D$ holds whenever the neighborhoods are incomparable.
+
+\lead{A common parent.} After swapping labels suppose $B_x\subseteq B_y$. A forest has no four-cycle, so $B_x=\{v\}$. If $y$ has another neighbor $w$, the path $x,v,y,w$ has both two-step lengths at most one, and its endpoints do not form a diameter. The three-edge argument on page 76 uses just these path conditions and the bound on $D$. It gives $s>2D\sin\Delta=\eta$, impossible. This proves the claim.
+
+\lead{The minimum distance.} Suppose the minimum distance $m$ in $X$ is at most $\eta$. Each $x\in E$ has at most one neighbor at distance $m$ outside $E$. Indeed for any $v\in B_x$ and such a neighbor $z$,
+\[
+ \cos\angle vxz\ge\frac{D^2-1+m^2}{2Dm}
+ \ge\frac{\sqrt3+2\eta}{2D}>\frac{\sqrt3}2.
+\]
+The middle bound follows by monotonicity up to $\eta$, the last by squaring. Two such neighbors would be closer than $m$ to each other. On $E$ itself the minimum pairs lie only between consecutive leaves of a common parent on its short arc.
+
+These restrictions leave the forest case open. No conclusion for every $n\ge5$ is claimed.
 \end{document}
