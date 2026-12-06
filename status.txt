@@ -1,0 +1,40 @@
+10:12:45 budget (App token, limit 15000): core 12698, graphql 9990, queue 249, busy 46/46
+10:12:45 review disk: 16095 MB free, checkout budget 46
+10:12:46 budget pace: 54 calls/min, 7 min to reset, slots allowed 46
+dedicated writer credits: 0/0 acknowledged
+10:12:58 budget (App token, limit 15000): core 12695, graphql 9990, queue 249, busy 46/46
+10:12:59 review disk: 16082 MB free, checkout budget 46
+10:12:59 budget pace: 40 calls/min, 7 min to reset, slots allowed 46
+10:13:03 writer head: use #182910 matched=no ms=322
+10:13:03 writer head: use #184051 matched=no ms=333
+credit retries: 20 attempted, 18 acknowledged, 10/10 batched inputs in this group
+dedicated writer credits: 0/0 acknowledged
+10:13:15 budget (App token, limit 15000): core 12692, graphql 9990, queue 249, busy 46/46
+10:13:15 review disk: 16057 MB free, checkout budget 46
+10:13:15 budget pace: 30 calls/min, 6 min to reset, slots allowed 46
+10:13:30 budget (App token, limit 15000): core 12684, graphql 9990, queue 249, busy 46/46
+10:13:30 review disk: 16032 MB free, checkout budget 46
+dedicated writer credits: 0/0 acknowledged
+10:13:31 budget pace: 30 calls/min, 6 min to reset, slots allowed 46
+10:13:44 budget (App token, limit 15000): core 12680, graphql 9990, queue 253, busy 46/46
+10:13:44 review disk: 16002 MB free, checkout budget 46
+10:13:44 budget pace: 25 calls/min, 6 min to reset, slots allowed 46
+10:14:00 budget (App token, limit 15000): core 12678, graphql 9990, queue 253, busy 46/46
+10:14:01 review disk: 15883 MB free, checkout budget 46
+10:14:01 budget pace: 19 calls/min, 5 min to reset, slots allowed 46
+10:14:09 writer head: use #206228 matched=no ms=3724
+10:14:10 writer head: use #206237 matched=no ms=3593
+10:14:10 writer head: use #205928 matched=no ms=3411
+10:14:11 writer head: use #206029 matched=no ms=3447
+10:14:11 writer head: use #206024 matched=no ms=3558
+10:14:11 writer head: use #206044 matched=no ms=3339
+10:14:11 writer head: use #205915 matched=no ms=3465
+10:14:12 writer head: use #206032 matched=no ms=3432
+10:14:12 writer head: use #206054 matched=no ms=3419
+10:14:12 writer head: use #206034 matched=no ms=3456
+10:14:12 writer head: use #206019 matched=no ms=3444
+10:14:12 writer head: use #206031 matched=no ms=3459
+10:14:13 writer head: use #206042 matched=no ms=3957
+10:14:13 writer head: use #206058 matched=no ms=3468
+dedicated writer credits: 0/0 acknowledged
+10:14:13 writer head: use #205910 matched=no ms=3445
