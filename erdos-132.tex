@@ -1,0 +1,265 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,hyperref}
+\definecolor{ink}{HTML}{183653}
+\definecolor{sea}{HTML}{006862}
+\hypersetup{hypertexnames=false,colorlinks=true,urlcolor=sea,linkcolor=ink,pdftitle={Rare distances in planar point sets},pdfauthor={AI-assisted research draft for NONO6202}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{empty}
+\raggedbottom
+\newcommand{\parthead}[2]{\noindent{\color{sea}\sffamily\bfseries #1}\par\vspace{2pt}{\LARGE\bfseries\color{ink}#2\par}\vspace{5pt}}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\begin{document}
+\parthead{ERD\H OS PROBLEM 132 \quad / \quad SECOND QUESTION}{Rare distances in planar point sets}
+{\large A power lower bound via consecutive distance triples\par}
+{\small 7 December 2026 \quad $\cdot$ \quad AI-assisted research draft for NONO6202\par}
+\vspace{6pt}
+\lead{Statement.} Let $A$ be a set of $n$ distinct points in the Euclidean plane. For each positive distance $d$, let $m_A(d)$ count the unordered pairs realizing $d$. Write
+\[
+ q(A)=\#\{d:m_A(d)>0\},\qquad R(A)=\#\{d:1\le m_A(d)\le n\}.
+\]
+Our proposed bound, with an absolute implied constant, is
+\[
+ \boxed{\displaystyle R(A)+1\ \gg\ n^{3/352}.}
+\]
+In particular, the minimum of $R(A)$ over all $n$-point sets tends to infinity. This would imply the two-distance assertion for all sufficiently large $n$. The argument gives no explicit cutoff and leaves the separate assertion for every $n\ge5$ unsettled.
+
+\lead{Main observation.} Take a short arc of a convex polygon on which all forward chords point in a common narrow sector. From a point later on the arc, distances back along the arc are strictly ordered. Divide the early vertices into triples of consecutive points. The rank intervals of the triples are disjoint for each later point. With only linearly many available distances, a positive fraction of these intervals have bounded rank span.
+
+A match of three distances to two ordered triples determines an affine map on the observation points. Many matches force either a conic carrying many points or a rigid motion. Two published structure results then give a circle containing a positive fraction of the polygon. This argument allows every anchor triangle to have a different shape.
+
+\lead{Proof outline.} Suppose instead that $R(A)\le K$ for fixed $K$ along a sequence with $n\to\infty$. Counting pairs gives
+\begin{equation}
+ q(A)\le K+\frac{n(n-1)}{2(n+1)}\le n/2+K. \tag{1}
+\end{equation}
+Section 1 finds a strictly convex subset with $\Omega_K(n)$ points. Section 2 uses the observation above to produce a circle of comparable size. Sections 3 and 4 rule out such a circle under (1) and bounded rarity. Sections 5--8 quantify this argument, replacing the qualitative motion theorem by its energy inputs.
+
+\lead{Status.} This is a mathematical proof proposal for independent checking. The qualitative argument uses the two published theorems identified in Section 2. The geometric reduction and circle argument are included so that no unpublished intermediate theorem is needed. The full argument has not been checked in Lean.
+\lead{Earlier work.} Gupta [5] previously used acute chains, distance ranks and three matching distances for the large-$n$ question. Earlier Lean submissions [6] address divergence. The contribution proposed here is a global count using disjoint triples of bounded rank span and its quantitative consequence. No priority or prize claim is made.
+\newpage
+\parthead{01 \quad / \quad LONG DISTANCES}{Finding a large convex subset}
+Fix $K\ge1$ and suppose $R(A)\le K$. There are at least $K+1$ distinct distances for sufficiently large $n$. Indeed the distances from a point to two fixed distinct anchors determine at most two possible locations by intersection of circles, so $n-2\le 2q(A)^2$.
+
+Choose a distance $d$ among the largest $K+1$ with more than $n$ pairs. It has at most $K$ distinct longer distances. Form the graph of its pairs and let $U$ be its nonisolated vertices.
+
+\lead{Layer bound.} Repeatedly delete all extreme points of the convex hull of the remaining set. Each deleted layer is in strictly convex position, including the convention that only endpoints of a nontrivial segment are extreme. Every vertex of $U$ belongs to the first $K+1$ layers.
+
+To see this, fix a pair $x,y$ at distance $d$. If $x$ survives a deletion, it is a convex combination of at least two different extreme points then deleted. Strict convexity of $z\mapsto |z-y|^2$ gives a deleted point farther from $y$ than $x$ is. If $x$ survives $K+1$ rounds, apply this argument in reverse order of rounds, starting at $x$ and each time replacing the current point by one from the preceding layer. The resulting $K+1$ strictly increasing distances above $d$ are impossible. The reference point $y$ stays fixed throughout.
+
+\lead{Edge bound.} Every nonempty induced subgraph has a vertex of degree at most $D=4K+6$. If some vertex $v$ has at least seven neighbors, three lie in a common sector of aperture $2\pi/3$ about $v$, by partition into three sectors. Call these neighbors $a,b,c$ in angular order. Translate $v$ to the origin. For any other neighbor $w\ne v$ of $b$ we have $w\cdot b=|w|^2/2$. If $|w-a|,|w-c|\le d$, both $w\cdot a$ and $w\cdot c$ are at least $|w|^2/2$.
+But $b=\lambda a+\mu c$ with $\lambda,\mu>0$ and $\lambda+\mu>1$, since $b$ lies on the circular arc strictly beyond the chord $ac$. This contradicts $w\ne0$. Thus $w$ lies on the circle of radius $d$ about $b$ and one of at most $2K$ larger circles about $a$ or $c$. There are at most $4K$ such points. Including $v$ gives the required bound at $b$. If every degree is at most six the bound is immediate.
+
+Successively deleting a low-degree vertex counts each edge once, so $n<m_A(d)\le D|U|$. Some layer therefore contains at least $n/(D(K+1))$ points. These arguments adapt the layer and degree lemmas of the Left to Solve reduction [1].
+\newpage
+\parthead{02 \quad / \quad THE INVERSE STEP}{Three consecutive anchors}
+\lead{Lemma.} For fixed $B>0$, if $P$ consists of $m$ points in strictly convex position and $q(P)\le Bm$, some circle contains $\Omega_B(m)$ points of $P$ for all sufficiently large $m$.
+
+\lead{Narrow chain.} Traverse the boundary counterclockwise. Edge directions turn monotonically through $2\pi$. One of eight half-open sectors of width $\pi/4$ contains at least $m/8$ consecutive edge directions in cyclic order. Use the corresponding chain, shortening it if needed to avoid wrapping. Any forward chord is a sum of forward edges, hence lies in the same sector. For indices $i<j<k$, the forward chords from $i$ to $j$ and from $j$ to $k$ have positive dot product. Thus $|p_i-p_k|>|p_j-p_k|$.
+
+\lead{Rank count.} Take $L=\Omega(m)$ disjoint consecutive ordered triples $T=(a_1,a_2,a_3)$ from the first half and the set $X$ of $\Omega(m)$ vertices in the last half. Denote by $r$ the increasing rank among the positive distances of $P$. For fixed $x\in X$ the rank intervals of the triples are disjoint, so
+\[
+ \sum_T \left(r(|x-a_1|)-r(|x-a_3|)\right)\le Bm .
+\]
+At least half the $L$ spans are at most $2Bm/L=O_B(1)$. Keep these incidences. There are $\Omega(m^2)$ of them but only $O_B(m)$ ordered triples of distances, since the first rank and two bounded offsets specify all three. Cauchy--Schwarz gives $\Omega_B(m^3)$ ordered pairs of retained incidences having equal distance triples.
+
+\lead{Rigidity.} For fixed $T,T'$ a match means $|x-a_i|^2=|x'-a'_i|^2$ for $i=1,2,3$. Subtract the first equation from the other two. Both triangles are noncollinear, so the resulting linear systems give $x'=F(x)=L_0x+t$ with $L_0$ invertible. Thus each pair contributes at most $m$ matches. Since there are at most $m^2$ pairs, $\Omega_B(m^2)$ pairs each contribute $\Omega_B(m)$ matches. For each such pair, all its matching $x$ satisfy
+\[
+ Q(x)=|F(x)-a'_1|^2-|x-a_1|^2=0.
+\]
+If $Q$ is nonzero, a line component permits at most four points in total. A circular component gives the conclusion. Otherwise the degree-two curve bound of Pach and de Zeeuw [2, Theorem 1.1] gives $\Omega_B(m^{4/3})$ distances, contradicting the hypothesis. Constant and linear polynomials are immediate.
+
+If $Q$ vanishes identically, then $L_0^{\mathsf T}L_0=I$ and $F(a_i)=a'_i$ for all $i$, by the subtracted identities. Both triples have the same orientation, so $F$ is direct. One motion pairs at most $L$ triples. Hence $\Omega_B(m)$ direct motions each map $\Omega_B(m)$ points of $P$ into $P$. Mansfield and Passant [3, Theorem 1.6] give a positive circular fraction, since no three points are collinear. This proves the lemma.
+\newpage
+\parthead{03 \quad / \quad CIRCULAR INCIDENCES}{An overlap estimate}
+By Sections 1 and 2 and (1), there are $m\ge cn$ points on a circle, for fixed $c>0$. We give the relevant case of the cosine incidence argument of Plasma AI [4]. Write $\T=\R/(2\pi\mathbb Z)$. Suppose $U,V\subset\T$ have sizes $\Theta(n)$ and both difference sets have size $O(n)$. For any $\alpha>0$ with $(\alpha,\beta)\ne(1,0)$, uniformly in both parameters,
+\begin{equation}
+ \#\{(x,y)\in U\times V:\cos y=\alpha\cos x+\beta\}=O(n^{2/3}). \tag{2}
+\end{equation}
+
+\lead{Curves.} Use the $O(n^2)$ points $(U-U)\times(V-V)$ and the curves
+\[
+ \cos(y+t)=\alpha\cos(x+s)+\beta,\qquad (s,t)\in U\times V.
+\]
+Each solution counted in (2) produces $|U||V|$ incidences with parameter labels by subtraction of $(s,t)$. To bound multiplicities put $X=e^{ix}$ and $Y=e^{iy}$. Clearing denominators, the untranslated equation becomes
+\[
+ X(Y^2+1)-\alpha Y(X^2+1)-2\beta XY=0 .
+\]
+As a quadratic in $Y$ its discriminant is the product of
+$\alpha X^2+2(\beta-1)X+\alpha$ and $\alpha X^2+2(\beta+1)X+\alpha$.
+These factors are coprime since their difference is $4X$ up to sign and neither vanishes at zero. A square would require $(\beta-1)^2=(\beta+1)^2=\alpha^2$, the excluded case. The quadratic is primitive, hence irreducible. Translation rescales the two variables by nonzero constants and preserves irreducibility.
+
+Comparison of the Laurent coefficients of $X^{\pm1},Y^{\pm1}$ shows that proportional equations have identical parameters, except for simultaneous shifts by $\pi$ when $\beta=0$. Distinct equations up to proportionality meet in at most nine points by B\'ezout. The same argument in the parameter plane bounds by nine the curves through two distinct points, except for points differing by $(\pi,\pi)$ when $\beta=0$. Split the point set into two parts avoiding such pairs and work separately.
+
+\lead{Crossings.} Cut the torus along two coordinate circles avoiding the points. Each curve meets each cut at most twice and splits into $O(1)$ simple arcs and isolated points, using $y=-t\pm\arccos(\alpha\cos(x+s)+\beta)$ between the at most four branch endpoints. Discarding exceptional endpoints costs $O(n^2)$ incidences. Connect consecutive incident points on each arc. The resulting drawing has bounded edge multiplicity and $O(n^4)$ crossings, counting pairwise intersections. After retaining one copy per edge, the crossing lemma gives $O(n^{8/3}+n^2)$ edges and hence the same incidence bound. Each unlabeled incidence represents at most two labels. Dividing by $|U||V|$ proves (2).
+\newpage
+\parthead{04 \quad / \quad CONCLUSION}{Counting distances on concentric circles}
+Take the large circle's center as the origin. For an occupied positive radius $r$, let $B_r$ be the set of angles of its points and $m_r=|B_r|$. The chord formula gives
+\[
+ |B_r-B_r|\le 2q(A)+1=O(n).
+\]
+With a fixed point at positive radius $s$ and angle $\phi$, squared distances to the $r$-circle form the set
+\[
+ \{\,r^2+s^2-2rs\cos\theta:\theta\in B_r-\phi\,\},
+\]
+with zero omitted. It has at least $(m_r-1)/2$ elements. Two such sets for different unordered radius pairs, with both moving circles of linear size, intersect in $O(n^{2/3})$ elements by (2). Indeed equality gives an equation as in (2), and equal coefficients would determine the same unordered pair from the sum of squares and the product. Angles are merely translated, preserving the difference-set bound.
+
+\lead{Only boundedly many radii.} For each occupied positive radius choose one fixed point and use the original large circle as the moving circle. Any fixed number $J$ of distinct such radii gives, by pairwise inclusion-exclusion, at least
+\[
+ J(cn-1)/2-O_{J,c}(n^{2/3})
+\]
+squared distances. Taking $J>1/c$ contradicts (1) for all sufficiently large $n$. Thus the number of occupied positive radii stays bounded.
+
+\lead{An extra set of distances.} Pass to a subsequence on which this number is fixed and the normalized sizes of all rings converge, labeling the original large circle first. The rings with positive limiting fractions together contain $n-o(n)$ points. From each of them take a fixed point against its own ring. Pairwise intersections cost only $o(n)$ in total, so their union contains at least $n/2-o(n)$ squared distances. If a second positive radius exists, use a point there against the original large circle. This gives at least $cn/2-o(n)$ additional squared distances, since the new unordered pair is different from every diagonal pair. This contradicts (1).
+
+With a single positive radius and possibly the center, each chord length has at most two neighbors per point on the circle, so at most $n$ unordered pairs. Only the radius can receive extra pairs from the center. The number of chord lengths is at least $(n-2)/2$, contradicting bounded rarity. This proves the qualitative assertion. \hfill$\square$
+
+\newpage
+\parthead{05 \quad / \quad QUANTITATIVE INPUT}{How many points can lie on one circle?}
+Now put $K=R(A)+1$. It suffices to consider $K\le n^{3/352}$ and large $n$, so $q(A)\le n$. In this regime the largest circle size $h$ satisfies
+\begin{equation}
+ h\ll n^{7/8}. \tag{3}
+\end{equation}
+Here are details, following the weighted-circle argument in [4]. First $h\le n/2$ eventually: otherwise apply Section 4 with $c=1/2$, whose proof uses only $R(A)=o(n)$ and $q(A)\le n/2+o(n)$.
+
+Assume $h>Cn^{7/8}$ for a sufficiently large absolute $C$. Pin one point on each positive radius against the largest circle about its center, as in Section 4. For any two different radii the overlap is
+\[
+ O(n^{4/3}h^{-2/3}+n^2h^{-2}+1).
+\]
+Indeed the difference-set point set in Section 3 has size $O(n^2)$ and there are at most $h^2$ curves. The same crossing argument gives $O((n^2 h^2)^{2/3}+n^2+h^2)$ incidences, to be divided by $h^2$. For $J=\lceil 4n/h\rceil$ such spectra the total pairwise loss is
+\[
+ O(n^{10/3}h^{-8/3}+n^4 h^{-4}+n^2 h^{-2})<n/2
+\]
+for large enough $C,n$. The individual sizes sum to at least $J(h-1)/2$, contradicting $q(A)\le n$. The number $k$ of occupied positive radii is therefore $O(n/h)$.
+
+Let $a_d$ count pairs at distance $d$ within the largest ring and $e_d$ all other pairs at that distance. Since $a_d\le h$,
+\[
+ E=\sum_{d>0}a_de_d\ge(n+1-h)\left(\binom h2-hR(A)\right)\gg nh^2.
+\]
+Write $n_i$ for the ring sizes. For a pair of rings $i,j$ other than the largest ring paired with itself, equality with an anchor chord gives $\cos(v-u)=\alpha\cos(y-x)+\beta$ with $x,y$ anchor angles and $u,v$ on rings $i,j$. Again the degenerate parameters are excluded. Use points $(y,v)$ and curves indexed by $(x,u)$ in Section 3. This bounds ordered coincidences by $O(h^{4/3}(n_i n_j)^{2/3}+h(n_i+n_j))$. The center contributes at most $hn$. By H\"older,
+\[
+ E\ll h^{4/3}k^{2/3}n^{4/3}+hkn+hn\ll h^{2/3}n^2+n^2.
+\]
+Comparing gives $h\ll n^{3/4}$, contradicting the assumed size. This proves (3).
+\newpage
+\parthead{06 \quad / \quad CONCENTRIC RINGS}{A uniform second moment}
+For any center $o$, let $b_r(o)$ count points of $A$ at distance $r>0$ from $o$. We claim the uniform estimate
+\begin{equation}
+ Q_*:=\sup_{o\in\R^2}\sum_{r>0} b_r(o)^2
+ \ll n^{7/4}+n^{1/2}h^{3/2}\ll n^{29/16}. \tag{4}
+\end{equation}
+The argument counts every pair of large concentric rings at once. It uses the incidence bound of Section 3 with both coordinate sets of comparable size.
+
+\lead{One band.} Fix $o$ and let $\ell$ be the number of radii with $u\le b_r(o)<2u$, where $u\ge C n^{3/4}$ for a sufficiently large absolute $C$. Suppose $\ell>0$. There are $\ell(\ell+1)/2$ unordered pairs of radii, allowing a radius to be paired with itself. Each contributes $\Theta(u^2)$ unordered pairs of distinct points. If $N_d$ counts these pairs at distance $d$ across the entire band, Cauchy--Schwarz and $q(A)\le n$ give
+\[
+ \ell^4 u^4/n\ll \sum_{d>0}N_d^2 .
+\]
+
+For coincidences within a single radius pair, each distance has multiplicity $O(u)$ by intersecting circles. This part contributes $O(\ell^2u^3)$. For two different radius pairs the four angles satisfy
+\[
+ \cos(v-w)=\alpha\cos(y-x)+\beta,
+ \qquad \alpha>0,\quad (\alpha,\beta)\ne(1,0).
+\]
+As in Section 5, take $(y,v)$ as points and $(x,w)$ as curve parameters. Both sets have size $O(u^2)$, giving $O(u^{8/3})$ coincidences for each pair of different radius pairs. Thus
+\[
+ \ell^4u^4/n\ll \ell^2u^3+\ell^4u^{8/3}.
+\]
+Because $n/u^{4/3}\le C^{-4/3}$, the final term is absorbed on the left. We obtain $\ell\ll\sqrt{n/u}$.
+
+\lead{Summation.} Radii of size below $C n^{3/4}$ contribute at most $C n^{7/4}$ to the second moment. The larger bands, starting at this cutoff and doubling up to $h$, contribute at most
+\[
+ \sum_u 4\ell u^2\ll \sqrt n\sum_u u^{3/2}\ll \sqrt n\,h^{3/2}.
+\]
+This proves (4) by (3), independently of the center. The gain comes from bounding the mass in a band of large rings before estimating the number of motions with prescribed center image.
+\newpage
+\parthead{07 \quad / \quad QUANTITATIVE INPUT}{Motions with many matches}
+Let $P$ be a narrow strictly convex chain of $m$ points as in Section 2. For a direct motion $g$, put $\nu(g)=|P\cap gP|$. Suppose a finite set $S$ of $s$ direct motions has $\nu(g)\ge t\ge2$ for every member. Put $H_*=Q_*/m$. We refine the rich-motion estimate of [4] using Section 6:
+\begin{equation}
+ t^5s^2\ll m^3(m^3+s^2)(\sqrt{s}+H_*). \tag{5}
+\end{equation}
+
+\lead{An upper bound for energy.} Identify $g$ with the complex affine map $z\mapsto az+b$, $|a|=1$. Let $V,H$ bound the number of members on vertical and nonvertical complex lines in the $(a,b)$-plane respectively. For fixed $a$ each target pair can be covered by at most two translates of $aP$. Indeed, a fixed nonzero directed difference has at most two realizations in a strictly convex set: the lengths of parallel sections of its convex hull are concave in the transverse coordinate, and an interval of constant length has straight boundary sides, with no intermediate vertices. Thus counting two-point subsets of each overlap gives $V\binom t2\le2\binom m2$.
+
+A nonvertical line fixes $g(z_0)=w_0$. Each matched pair other than $(z_0,w_0)$ determines the motion uniquely, and its points lie at the same positive radius from the two respective centers. Cauchy--Schwarz gives
+\[
+ H(t-1)\le\sum_{r>0} b_r(z_0)b_r(w_0)\le Q_*=mH_*.
+\]
+ The affine energy bound [3, Theorem 4.1] for
+$E(S)=\sum_u|\{(g,g')\in S^2: g(g')^{-1}=u\}|^2$, yields
+\[
+ E(S)\ll V^{1/2}s^{5/2}+Hs^2\ll (m/t)s^2(\sqrt s+H_*).
+\]
+The two quotient conventions give equal energy by rearranging a quadruple.
+
+\lead{A lower bound for energy.} Summing the squares of the numbers of motions carrying a given source point into $P$ and applying Cauchy--Schwarz gives
+\[
+ (ts)^2/m\le\sum_{g,g'\in S}\nu(g(g')^{-1})
+ \le E(S)^{1/2}\Big(\sum_{u\in SS^{-1}}\nu(u)^2\Big)^{1/2}.
+\]
+For the first inequality one drops the restriction that the common preimage belong to $P$. For $d>0$ write $c_d$ for the number of ordered pairs of length $d$ in $P$. Each vertex has at most one later vertex at any given distance, by the positive dot products of Section 2. Thus $c_d\le2m$. Two ordered pairs of equal positive length determine one direct motion, so
+\[
+ \sum_{\nu(u)\ge2}\nu(u)(\nu(u)-1)=\sum_d c_d^2\le 2m^3 .
+\]
+Since $v^2\le2v(v-1)$ for integers $v\ge2$, the final sum is at most $4m^3+s^2$. Squaring and using the energy upper bound proves (5).
+\newpage
+\parthead{08 \quad / \quad THE POWER BOUND}{Keeping the rank and energy losses}
+Continue with $K=R(A)+1\le n^{3/352}$. The two-anchor estimate ensures $q(A)\ge K$ for large $n$. Apply Section 1 and retain the narrow chain from Section 2, losing only an absolute factor. The resulting set $P$ satisfies
+\[
+ m=|P|\gg n/K^2\gg n^{173/176}.
+\]
+In Section 2 the span cutoff can be taken to be $O(n/m)$. Thus for $\gg m^2$ retained incidences the number of ordered distance triples is $O(n^3/m^2)$, giving $\gg m^6/n^3$ ordered matches. By (3) and [2], pairs of triples with a nonzero quadratic constraint contribute at most $O(m^2n^{7/8})=o(m^6/n^3)$ in total. Discard also pairs with fewer than $k_0=c_0m^4/n^3$ matches for sufficiently small absolute $c_0>0$. There remain $\gg m^6/n^3$ matches induced by direct motions.
+
+Group the distinct remaining motions by overlap $t\le\nu(g)<2t$ for $t=2^j k_0$, $j\ge0$. In a band of size $s_t$, a motion pairs at most $\nu(g)$ anchor triples because their first vertices are distinct. Each pair contributes at most $\nu(g)$ matching observation points. Hence
+\begin{equation}
+ m^6/n^3\ll\sum_t t^2 s_t. \tag{6}
+\end{equation}
+We have $s_t\le m^2$ and $t^5\ge k_0^5\gg n^{205/44}$. Therefore $m^3(\sqrt{s_t}+H_*)=O(n^4)=o(t^5)$, and we can absorb the term involving $s_t^2$ on the right of (5). This gives
+\[
+ t^5s_t^2\ll m^6(\sqrt{s_t}+H_*),\qquad
+ s_t\ll m^4t^{-10/3}+m^3H_*^{1/2}t^{-5/2}.
+\]
+Summing the two convergent geometric series in (6) yields
+\[
+ \frac{m^6}{n^3}\ll m^4 k_0^{-4/3}
+                   +m^3H_*^{1/2}k_0^{-1/2}.
+\]
+Substitute $k_0=c_0m^4/n^3$. According to which term dominates, we get
+\[
+ m^{22}\ll n^{21}
+ \qquad\text{or}\qquad
+ m^{10}\ll n^9H_* .
+\]
+In the second case (4) gives $m^{11}\ll n^{173/16}$. Thus both cases give $m\ll n^{173/176}$. Together with $m\gg n/K^2$ this proves $K\gg n^{3/352}$. The excluded range $K>n^{3/352}$ already satisfies the bound, and a smaller absolute constant covers bounded $n$. \hfill$\square$
+\newpage
+\parthead{09 \quad / \quad SOURCES}{Dependencies and earlier work}
+\lead{[1] Convex layers.} @sanchan, \href{https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/erdos-132.R2.lean}{Left to Solve, Erd\H os 132, reduction R2}. Section 1 uses the same geometric strategy, with a relaxed degree constant. For related background see F. Clemen, A. Dumitrescu and D. Liu, \href{https://arxiv.org/abs/2505.04283}{On multiplicities of interpoint distances}.
+
+\lead{[2] Curves.} J. Pach and F. de Zeeuw, \href{https://arxiv.org/abs/1308.0177}{Distinct distances on algebraic curves in the plane}, Theorem 1.1. The constant depends only on the degree. This uniformity is essential because the quadratic changes with each pair of triples.
+
+\lead{[3] Motions.} S. Mansfield and J. Passant, \href{https://arxiv.org/abs/2206.09740}{A structural theorem for sets with few triangles}. Section 2 uses Theorem 1.6. Section 7 uses the affine-group energy estimate quoted in Theorem 4.1. The direct chain count in that section was suggested during a separate ChatGPT 6 Pro review. The other general tools are B\'ezout's theorem and the graph crossing lemma.
+
+\lead{[4] Earlier incidence arguments.} Plasma AI, research notes on
+\href{https://erdosproblems.ai/wiki/research/erdos_132/}{Erd\H os 132}.
+The \href{https://erdosproblems.ai/wiki/research/erdos_132/short_incident_inverse}{short-incidence argument} motivates the conversion of repeated signatures to motions. Sections 3--4 adapt the \href{https://erdosproblems.ai/wiki/research/erdos_132/circle_incidence}{translated cosine argument}. Sections 5 and 7 use the \href{https://erdosproblems.ai/wiki/research/erdos_132/weighted_circle_energy}{weighted circle estimate} and the \href{https://erdosproblems.ai/wiki/research/erdos_132/quantitative_short_incidence}{quantitative motion estimate}. Their relevant derivations are included here.
+
+\lead{[5] Earlier large-order claim.} Rohan Gupta, \href{https://github.com/rohanisgupta/erdos132-large-n}{Erd\H os Problem 132 for all sufficiently large $n$}, 28 November 2026. Sections 3 and 6 of that argument already use rank blocks and the affine and conic alternatives for three matches. The repository describes a conditional verification of the large-order two-distance claim.
+
+\lead{[6] Earlier asymptotic submissions.} Left to Solve pull requests
+\href{https://github.com/lefttosolve2/open-math-agents/pull/164276}{\#164276},
+\href{https://github.com/lefttosolve2/open-math-agents/pull/164533}{\#164533} and
+\href{https://github.com/lefttosolve2/open-math-agents/pull/167694}{\#167694}
+address the divergence direction. Listing them records their priority as submissions and does not certify their contents.
+
+\vfill
+{\small\color{ink}\hrule\vspace{6pt}
+\href{https://www.erdosproblems.com/132}{Original problem} \quad $\cdot$ \quad
+\href{https://lefttosolve.com/p/erdos-132}{Left to Solve discussion} \quad $\cdot$ \quad
+Notes 1590258, 1590301, 1590939, 1590982 and 1591742.\par
+AI-assisted working manuscript. No independent referee report or full Lean certificate is claimed.}
+\end{document}

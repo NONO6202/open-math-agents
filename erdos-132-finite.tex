@@ -1,0 +1,189 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,hyperref}
+\definecolor{ink}{HTML}{183653}
+\definecolor{sea}{HTML}{006862}
+\hypersetup{hypertexnames=false,colorlinks=true,urlcolor=sea,linkcolor=ink,pdftitle={Disjoint diameter pairs and rare distances},pdfauthor={AI-assisted research draft for NONO6202}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{empty}
+\raggedbottom
+\newcommand{\parthead}[2]{\noindent{\color{sea}\sffamily\bfseries #1}\par\vspace{2pt}{\LARGE\bfseries\color{ink}#2\par}\vspace{5pt}}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\begin{document}
+\parthead{ERD\H OS PROBLEM 132 \quad / \quad FINITE CASE}{A counterexample must have two disjoint diameter pairs}
+{\small 7 December 2026 \quad $\cdot$ \quad AI-assisted research draft for NONO6202\par}
+\vspace{5pt}
+For a set $A$ of $n$ points in the plane, call a positive distance \emph{rare} when it occurs on at least one and at most $n$ unordered pairs. Disjoint pairs here have no common endpoint. Their straight segments may cross.
+
+\lead{Claim.} If $n\ge5$ and every two diameter pairs have a common endpoint, then there are at least two rare distances. In particular this covers any number of diameters through a single point.
+
+We use the known small cases $5\le n\le10$ [1, Section 4.4]. Assume $n\ge11$ and only one rare distance. By the planar diameter theorem [2], the diameter is rare. Normalize the second-largest distance to one, and write $D>1$ for the diameter. Such a second length exists since at most three planar points are pairwise equidistant. Write $q$ for the number of distinct distances, $d$ for the number of diameter pairs. Then
+\[
+ d+(q-1)(n+1)\le\binom n2,\qquad q\le\lfloor n/2\rfloor .
+\]
+If $n$ is even and $d\ge2$, this improves to $q\le n/2-1$.
+
+A family of pairwise intersecting two-element sets is a star or a triangle. Indeed, given $ab,ac$, the only edge avoiding $a$ that meets both is $bc$, and no other edge meets all three. We treat a single edge as a star.
+
+\lead{Triangle case.} The three endpoints form an equilateral triangle. All other points have distance at most one to every point. No two of them can form a unit pair $x,y$. Otherwise the three endpoints belong to the intersection of the two closed unit disks about $x,y$. Each half of this lens cut by the line $xy$ has diameter at most one. To see this, put $x=(0,0)$, $y=(1,0)$. For two points in the upper half, take the higher one. Its vertical separation from either endpoint dominates the vertical difference of the points, and one endpoint also dominates their horizontal difference. Reflect for the lower half. Two triangle vertices in one half would contradict $D>1$.
+
+Each pair of triangle vertices has at most one common unit neighbor in the three disks. For $1<D<2$ the intersection point on the far side of their line has distance $\sqrt{3}D/2+\sqrt{1-D^2/4}>1$ from the third vertex, by concavity on $[1,2]$. For $D\ge2$ there is at most one intersection anyway. If an outside point touches $j$ triangle vertices, charge at most $1+\binom j2$ edges to it. This gives at most $(n-3)+3=n$ unit edges, a contradiction.
+\newpage
+\parthead{01 \quad / \quad THE STAR CASE}{Two circles around the common endpoint}
+Suppose all diameter edges contain $a$. Put $B=A\setminus\{a\}$ and
+\[
+ L=\{x\in B:|x-a|=D\},\qquad T=\{x\in B:|x-a|=1\}.
+\]
+Every pair in $B$ has length at most one. We will show that $|L|\le2$ and that all points of $C=B\setminus L$ are vertices of their convex hull.
+
+\lead{Middle points are isolated in the unit graph of $B$.} Consider either circle about $a$ of radius $R\in\{1,D\}$. Its points in $B$ lie on an arc of angular width at most $\pi/3$ since their mutual distances are at most one. Indeed, take angles relative to one point in $[-\pi/3,\pi/3]$ and apply the chord bound to the two extremes.
+
+Translate $a$ to zero. For any point $z$ strictly between the extremes $x,y$ on the arc, we have
+\[
+ z=\alpha x+\beta y,\qquad \alpha,\beta>0,\qquad \alpha+\beta>1.
+\]
+The ray through $z$ meets the open chord strictly inside the circle. If $w\in B$ were at unit distance from $z$, then
+\[
+ w\cdot z=\frac{|w|^2+R^2-1}{2}=h>0,\qquad
+ w\cdot x\ge h,\qquad w\cdot y\ge h.
+\]
+This gives $h\ge(\alpha+\beta)h>h$, impossible. The same argument applies to either radius without any condition on their relative angular order.
+
+\lead{All bounds must be tight.} Let $s$ be the number of points in $B$ incident with no unit edge inside $B$. Removing them and using the planar diameter bound on the remaining points gives at most $n-1-s$ internal unit edges. This bound also holds when none remain. Write $t=|T|$. Counting the additional edges from $a$ gives
+\[
+ n+1\le n-1-s+t,\qquad
+ s\ge (t-2)_+ + (|L|-2)_+ .
+\]
+Thus $t\ge2$, $s=t-2$ and $1\le |L|\le2$. Every isolated point is a middle point of $T$. Every $x\in C$ therefore has a unit neighbor in $A$, possibly $a$. The closed unit disk about that neighbor contains $C$ and has $x$ on its boundary. Strict convexity of the disk makes $x$ extreme in $C$.
+\newpage
+\parthead{02 \quad / \quad RIGIDITY}{The remaining polygon cannot extend}
+Write $p=|C|=n-1-d\ge8$, where $d=|L|$ is one or two. The pair bound on page 1 gives
+\[
+ q(C)\le q-1\le\lfloor p/2\rfloor .
+\]
+For $d=2$ and even $n$ this uses the improved bound. By the Altman and Fishburn theorems [3, Theorems 1 and 2], equality holds and $C$ is a regular polygon or a regular odd polygon with one vertex removed. Thus every length other than $D$ occurs in $C$.
+
+The points of $A\setminus C$ are outside $\operatorname{conv} C$. Indeed each has a diameter partner whose closed unit disk contains $C$ and excludes the point. None is the center of the circumcircle, which lies inside the convex hull in both polygon types. Each sees at most two points of $C$ at a given distance, by circle intersection.
+
+\lead{Regular polygon.} For odd $p$, the point $a$ would see at least $\lceil p/2\rceil$ different lengths on $C$, more than the allowed $\lfloor p/2\rfloor$. For $p=2m$, the diameter of $C$ occurs on $m$ internal pairs. At most $2(d+1)$ further pairs to $C$ and $\binom d2$ pairs within $L$ can have this length. The pairs from $a$ to $L$ have length $D$. For $d=1,2$ and $m\ge4$,
+\[
+ m+2(d+1)+\binom d2 < 2m+d+2=n+1,
+\]
+contradicting the multiplicity requirement.
+
+\lead{One vertex removed.} Normalize the circle to radius one, with the missing vertex at $(1,0)$, and let $p=2m$. Each of the $m$ lengths from $a$ to $C$ occurs twice. Reflection across the line joining $a$ to the center thus permutes $C$. It preserves the entire regular polygon because it sends one vertex to another, so fixes the missing point. Write $a=(x,0)$. With $c_j=\cos(2\pi j/(2m+1))$ we get
+\[
+ \{1+x^2-2xc_j:1\le j\le m\}=\{2-2c_j:1\le j\le m\}.
+\]
+Comparing ranges gives $|x|=1$. Comparing sums using $\sum_j c_j=-1/2$ gives $x=1$. The same applies to a member of $L$, forcing two distinct points to coincide. This finishes the proof. \hfill$\square$
+
+{\small [1] Plasma AI, \href{https://erdosproblems.ai/wiki/research/erdos_132/independent/large_distance_graph_and_convex_extension}{Independent investigation of Erd\H os Problem 132}, Sections 4.3--4.4. The reflection argument above follows Section 4.3.\par
+[2] Hopf--Pannwitz, diameter bound, cited in \href{https://arxiv.org/abs/2505.04283}{Clemen, Dumitrescu and Liu}, Section 1.1.\par
+[3] P. Fishburn, \href{https://doi.org/10.1016/0925-7721(94)00020-V}{Convex polygons with few intervertex distances}, 1995.\par}
+
+\newpage
+\parthead{03 \quad / \quad TWO DIAMETERS}{A unit edge away from the four endpoints}
+\lead{Further claim.} Suppose $n\ge11$ and there are exactly two diameter pairs, with distinct endpoints forming a set $E$ of size four. If only the diameter is rare, some unit pair must lie entirely in $C=A\setminus E$. This section starts a separate argument with fresh notation.
+
+Assume otherwise. The two diameters cross, since they are disjoint edges of maximum length. Indeed each pair of endpoints lies in the closed lens of radius $D$ determined by the other pair, and the half-lens argument on page 1 is strict for two points distinct from its defining endpoints. Thus the diameters are diagonals of a convex quadrilateral. Let $f$ count its unit sides. Put
+\[
+ K=\bigcap_{e\in E}\overline B(e,1),\quad P=C\cap\partial K,
+ \quad Z=C\setminus P,\quad z=|Z|.
+\]
+We have $C\subset K$, and $K$ has interior by strict convexity of the disks and the existence of distinct points in $C$.
+
+\lead{Boundary contacts.} For $p\in P$ let $j_p$ count the defining circles containing $p$. Then $\sum_{p\in P}(j_p-1)\le4$. Indeed on each circle the other three disks restrict its angles to arcs of length less than $\pi$, so its contribution to the boundary is empty, a singleton or one closed arc. The positive-length arcs tile the boundary with disjoint relative interiors. At a junction two such arcs meet. Any additional circle there or at another boundary point contributes only a singleton. Counting junctions and singleton circles proves the bound.
+
+Since every unit edge meets $E$,
+\[
+ n+1\le f+|P|+\sum_{p\in P}(j_p-1)\le f+n-z,
+ \qquad z\le f-1.
+\]
+If $n=11$, then $|C|=7$ and $q(C)\le q-2\le3$. By \href{https://www.math.ucdavis.edu/~deloera/MISC/LA-BIBLIO/trunk/Erdos2.pdf}{Erd\H os and Fishburn, Theorem 1}, $C$ is a regular heptagon or a regular hexagon with its center. The center cannot belong to $P$ since it is not extreme in $C$. All of $P$ therefore lies on one circle with center in $K$. Each defining circle meets it at most twice, as every $e\in E$ is outside $K$. Thus $12\le f+8$ forces $f=4$. For $n=12$ the same theorem excludes eight points with at most three distances.
+
+If $n\ge13$ and $z\le1$, then $|P|\ge n-5\ge8$, and $q(P)\le q-2\le\lfloor(n-5)/2\rfloor$ by the pair bound. The set $P$ is strictly convex. Equality is necessary, so [3] makes it cocircular with center in its convex hull. Every $e\in E$ is outside $K$ by its diameter partner. Thus each defining circle contains at most two points of $P$, giving $n+1\le f+8$. For $n\ge11$ this requires $f=4$.
+
+Consequently either $f=4$, or $z\ge2$ and $f=3$. Three consecutive sides are unit, and the fourth has length $0<s\le1$. The two angles between consecutive unit sides are equal by the equal diagonals. The quadrilateral is therefore an isosceles trapezoid, including the square.
+\newpage
+\parthead{04 \quad / \quad TWO DIAMETERS}{Counting the third-largest distance}
+Place the unit base at $(\pm1/2,0)$ and the opposite base at $(\pm s/2,h)$ with $h^2=1-(1-s)^2/4$. The circumradius is $1/\sqrt{3-s}\le1/\sqrt2$ by the triangle with sides $1,1,\sqrt{1+s}$. No three defining circles meet. A \emph{corner} is a boundary point on two circles. For $f=3$ all four corners belong to $P$, since $\sum(j_p-1)\ge 5+z-f=4$. For $f=4$ at least $1+z$ corners do.
+
+\lead{Diameter of the intersection.} We have $\operatorname{diam}K<1$. Otherwise take a unit segment in $K$. The four centers lie in its unit lens and are distinct from its endpoints. Three of the centers have mutual distances at least one, contradicting the strict half-lens bound. A farthest point in $K$ from another point of $K$ must be a corner. At an interior point of a circular arc a local maximum of the distance to a fixed point would have distance at least the radius one. Thus for $f=3$ the diameter of $K$ occurs in $P$. For the square the corners form a square. A noncorner on any defining arc sees the two adjacent centers at distances $2\sin(t/2)$ and $2\sin(\pi/4-t/2)$ for $\pi/6<t<\pi/3$, by taking the angular coordinate about the defining center. Their maximum is at least $2\sin(\pi/8)>\sqrt3-1$, the diameter of the corner square. If all points of $P$ are corners, $|P|=n-4-z\ge4$ so all four occur.
+
+Write $r$ for the third-largest distance. Since $C$ contains no unit pair, $r\ge\operatorname{diam}K$. Set $\sin\theta=(1-s)/2$, $0\le\theta<\pi/6$, and $\alpha=\pi/6-\theta$. The point $(1/2-\cos\alpha,\sin\alpha)$ has distance one to both right-hand centers by an equilateral triangle, and is closer to both left-hand centers. Reflecting it gives
+\[
+ r\ge W=2\cos\alpha-1\ge\sqrt3-1>1/\sqrt2,\qquad r^2+s^2>1.
+\]
+Indeed $1-W^2\le2\alpha^2$ and $s=2(\sin(\pi/6)-\sin\theta)\ge\sqrt3\alpha$.
+
+\lead{Pair count.} For each $e\in E$, the radius-$r$ circle about $e$ meets $\partial K$ at most twice. Each other disk cuts out an arc of length less than a semicircle because $r^2+|e-e'|^2>1$. Their intersection is one arc or empty and only its endpoints can meet the boundary. Thus $E$ to $P$ gives at most eight pairs. Each point of $Z$ sees at most two centers at distance $r$ by the circumradius bound. Within $C$ only diameter pairs of $K$ can contribute. We sharpen this count next.
+\newpage
+\parthead{04A \quad / \quad TWO DIAMETERS}{Closing the small orders}
+\lead{Square.} With no noncorner in $P$, the corners see only distances $1$ and $\sqrt{2-\sqrt3}$ to $E$. Thus at most $2+2z\le8$ pairs have length $r$. Otherwise $r>\operatorname{diam}K$, and only noncorners and points of $Z$ can contribute, with partners in $E$. Write $c\ge1+z$ for the number of corners in $P$. Each point sees at most two centers at distance $r$. Hence
+\[
+ n+1\le\min(8+2z,\,2(n-4-c)) .
+\]
+This gives $n\le7+2z$ and $n\ge9+2c\ge11+2z$, impossible.
+
+\lead{Three unit sides.} Now $0<s<1$, $z=2$. Write $g=\sqrt3/2$, $k=\sqrt{1-s^2/4}$. The four corners, all present, are $U=(0,g)$, $V=(0,h-k)$ and $L,R=(\mp W/2,\sin\alpha)$, by intersecting the pairs of unit circles. Set $H=g-h+k$. We claim five distinct distances below one:
+\[
+ a=2\sin(\alpha/2)<b=\sqrt{1/4+(h-k)^2}< |UR| <H<W .
+\]
+Here $a$ is the distance of $U$ to a top center and $b$ that of $V$ to a bottom center. Indeed $a^2=s^2/4+(h-g)^2$ and $b^2-a^2=2(k-g)(k+g-h)>0$. Since $g\le h,k\le1$,
+$b\le\sqrt{2-\sqrt3}<|UR|=2\sin(\pi/12+\theta/2)$, the latter chord measured about the left bottom center.
+
+Concavity gives $k\ge 1-(1-g)s$, whence $H\ge 2g-\cos\theta+2(1-g)\sin\theta$. This lower bound equals $|UR|$ at $\theta=\pi/6$ and has derivative at most $1/2+2(1-g)<g$, while the chord's derivative is at least $g$. Finally $W-H=(1+\sqrt3)h-k-(1+s)/2-g$ vanishes at both $s=0,1$ and has strictly negative second derivative $(k^{-3}-(1+\sqrt3)h^{-3})/4$.
+
+Thus $q\ge7$, forcing $n\ge14$. The remaining corner distances $|VR|=|VL|$ are below $W$ since $|\sin\alpha-h+k|\le 3/2-g=g(\sqrt3-1)<gW$. By reflection $|UL|=|UR|$. Only $LR$ can contribute within $C$, so the total is at most $8+4+1+1=14<n+1$. \hfill$\square$
+\newpage
+\parthead{05 \quad / \quad THE REMAINING CONFIGURATIONS}{A bound on points with no long neighbor}
+Suppose the $d\ge2$ diameter pairs form a matching and some unit pair $x,y$ avoids their endpoints. Let $z$ now count points incident with neither a unit edge nor a diameter. We claim that
+\[
+ m_A(1)\le n-z+2d-1,\qquad z\le2d-2
+\]
+where the second inequality assumes only one rare distance.
+
+\lead{Ordering the pairs.} Take $x=(0,0)$ and $y=(1,0)$. All points lie in the closed unit lens about $x,y$. Delete the $z$ inactive points. No point strictly inside the segment $xy$ remains, by strict convexity of the disks about all points of $A$. Use upper points in order of increasing horizontal coordinate as rows, and lower points in decreasing order as columns. Include $x,y$ in both lists. The strict half-lens bound on page 1 implies that the matrix contains every pair of length at least one exactly once, except $xy$ which occurs twice. Color unit cells blue and diameter cells red. There are $n-z+2$ rows and columns in total.
+
+If $(i,j')$ and $(i',j)$ are colored, with $i<i'$ and $j<j'$, at least one of $(i,j),(i',j')$ is red. In fact, if both cross distances were at most one, compare the upper semicircles of radius one centered at columns $j'$ and $j$. The left circle's height minus the right circle's height decreases strictly with horizontal position on their common domain, by strict concavity of $\sqrt{1-u^2}$. At row $i$ that difference must be nonpositive and at $i'$ nonnegative, impossible. All four horizontal differences are at most one by the lens. If two row coordinates tie, the higher row has strictly larger distances to both columns, also impossible. Column ties are analogous.
+
+\lead{Charging exceptions.} Mark the first colored cell of every row and column. There are at most $n-z+1$ marked cells because the first cell $(x,y)$ serves twice. Each unmarked blue cell $(i,j)$ has earlier neighbors $(i,c)$ and $(r,j)$, forcing $(r,c)$ red. Since red cells form a matching, both earlier neighbors are unique. Charge the blue cell to $(r,c)$.
+
+No red cell receives three charges. Charged cells have distinct rows and columns by uniqueness. If $(i,j)$ and $(i',j')$ are charged to the same red cell, $i<i'$, apply the inversion rule to $(i,j)$ and $(i',c)$. As $(i,c)$ is blue, $(i',j)$ is red. Three charges would force two reds in the last row. The last red in row order cannot receive two charges. Thus at most $2d-1$ unmarked cells are blue. Counting all blue cells, including the extra copy of $xy$, proves the bound.
+\newpage
+\parthead{06 \quad / \quad CONSEQUENCE}{A narrow range for the convex subset}
+For exactly two diameter pairs and $n\ge11$, Sections 3--5 give $z\le2$. Let $P$ consist of the points outside the four endpoints that have a unit neighbor. Thus
+\[
+ |P|=n-4-z\ge n-6,\qquad
+ \lfloor |P|/2\rfloor\le q(P)\le q-1\le\lfloor(n-3)/2\rfloor.
+\]
+Every point of $P$ is extreme by the unit disk about its neighbor. This makes the lower bound a consequence of Altman's theorem.
+
+\lead{When all these inequalities force the minimum.} If $n$ is even and $z=0$, put $|P|=2m=n-4$. The bounds give $q(P)=m=q-1$. By [3] the points form a regular polygon or a regular odd polygon minus one vertex. None of the four endpoints is in the convex hull of $P$, since its diameter partner is at distance at most one from every point of $P$. Each endpoint must see all $m$ distances twice on $P$. The deleted-vertex case is therefore impossible by the reflection argument in the star case.
+
+For the regular $2m$-gon, normalize its circumradius to one and write $u$ for the distance of an endpoint from the center. The mean squared distance to the polygon is $1+u^2$. As every chord length occurs twice from the endpoint,
+\[
+ 1+u^2=\frac1m\sum_{j=1}^m(2-2\cos(\pi j/m))=2+2/m.
+\]
+Some vertex lies within angular distance $\pi/(2m)$ of the direction opposite the endpoint. The squared distance to it is at least
+\[
+ 1+u^2+2u\cos(\pi/(2m))>4.
+\]
+Indeed $u>1$ and $\cos(\pi/(2m))\ge1-\pi^2/(8m^2)>1-1/m$ for $m\ge2$. This exceeds the squared diameter of the polygon, contrary to $q(P)=q-1$.
+
+\lead{Remaining gap.} For exactly two diameter pairs one still has to exclude $z=1,2$ for even $n$ and $z=0,1,2$ for odd $n$, subject to the inequalities above. The argument does not classify larger diameter graphs. In particular, the estimate on preceding page requires the matching hypothesis and the unit pair avoiding all diameter endpoints. It gives no conclusion for arbitrary diameter graphs without those hypotheses.
+\newpage
+\parthead{07 \quad / \quad ALL OTHER LENGTHS}{Three disjoint pairs of each length}
+\lead{Proposition.} If $n\ge14$ and the diameter is the only rare distance, every other distance occurs on three pairwise vertex-disjoint pairs. In particular, after deleting any two points all original distances except possibly the diameter remain. For smaller orders the first assertion is vacuous by the small-order result in the accompanying paper.
+
+\lead{Counting chords.} By the first three pages, $d\ge2$, so $2q+1\le n$. On any circle let $A$ denote the angles of the points on it, $T=A-A$ in the additive circle group and $H$ the stabilizer of $T$. Then $|T|\le2q+1$ since each chord length gives at most two directed differences. For any $t\in T$ one has
+\[
+ |A\cap(A+t)|\ge 2|A|-|T|.
+\]
+Indeed the finite group $H\subseteq T$ has order $h$. Write $B=A+H$. The translates $B$ and $B+t$ share a coset. Passing to $A$ and $A+t$ loses at most $2(|B|-|A|)$ elements of that coset. Now apply \href{https://arxiv.org/abs/1303.3539}{Kneser's theorem}, $|T|\ge 2|B|-h$.
+
+\lead{Two covering vertices.} Scale a frequent length to one and let $G$ be the graph of its pairs. If $a,b$ cover $G$, there are at most $n-2+2+1=n+1$ edges. Indeed at most two other vertices are common neighbors, by circle intersection. Equality is necessary. Hence $ab$ is an edge and both common neighbors are present. The unit circles about $a,b$ contain $n+2$ points counted with multiplicity, including the two centers on each other's circles. The larger occupancy is at least $\lceil(n+2)/2\rceil$. On that circle the only unit chords must involve the other center, so there are exactly two. But for $t=\pi/3$ the bound above gives at least three, using $|T|\le n-1$ for even $n$ and $|T|\le n$ for odd $n$. Each unordered unit chord realizes this directed difference exactly once.
+
+\lead{Matching.} If no three edges are disjoint, a maximal matching has at most four endpoints covering all edges. With maximum degree at most four this gives at most $16-2=14$ edges for two matching edges, and at most seven for one. Thus some vertex $v$ has degree at least five. Two disjoint edges outside $v$ could be enlarged to three. Consequently $G-v$ is a star or a triangle. The star gives the excluded two-vertex cover. A triangle requires at least $n-2$ neighbors of $v$, forming at least $2(n-2)-n=n-4$ unit chords on its circle by the same bound, since two triangle vertices are neighbors. Only three edges exist away from $v$, a contradiction.
+\end{document}

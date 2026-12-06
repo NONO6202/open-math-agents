@@ -1,0 +1,1124 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,hyperref}
+\definecolor{ink}{HTML}{183653}
+\definecolor{sea}{HTML}{006862}
+\hypersetup{hypertexnames=false,colorlinks=true,urlcolor=sea,linkcolor=ink,pdftitle={Uniqueness of the nineteen-point eight-distance set and rare distances},pdfauthor={AI-assisted research draft for NONO6202}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{empty}
+\raggedbottom
+\newcommand{\parthead}[2]{\noindent{\color{sea}\sffamily\bfseries #1}\par\vspace{2pt}{\LARGE\bfseries\color{ink}#2\par}\vspace{5pt}}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\begin{document}
+\parthead{ERD\H OS PROBLEM 132 \quad / \quad FINITE ORDERS}{Rare distances and the 19-point extremizer}
+{\small 7 December 2026 $\cdot$ AI-assisted research draft for NONO6202\par}
+A distance is rare if it occurs on at least one and at most $n$ unordered pairs of an $n$-point set in the plane. Write $q$ for the number of distinct positive distances.
+
+\lead{Extremal result.} Pages 19--24 give a computer-assisted proof that the only nineteen-point set with at most eight distances, up to similarity, is the triangular-lattice hexagon $H_2$. The proof uses pages 5--7 and 13--18 and the external classifications cited below.
+
+\lead{Results.} Every planar set of $5\le n\le18$ points determines at least two rare distances. Pages 25--33 complete the argument for eighteen and pages 34--37 for seventeen. Pages 38--39 give a stronger circle exclusion. For a nineteen-point counterexample, every seventeen points must retain all nine lengths and every twelve must see at least eight. Page 66 summarizes what remains open.
+
+\lead{Inputs and verification.} We use the earlier cases $5\le n\le10$ from \href{https://erdosproblems.ai/wiki/research/erdos_132/independent/large_distance_graph_and_convex_extension}{Plasma AI, Section 4.4}, and the common-endpoint case in the accompanying finite-case note. For the small-set classifications we invoke A. Amit and Claude, \href{https://hexagonmath.org/pdf/2610.00534v2}{The largest planar seven-distance sets}, Theorems 1, 16, 22 and 28, version dated 4 December 2026. The \href{https://github.com/alonamit1729/planar-distance-sets/tree/g7-v1/seven-distances}{authors' classification code} is a separate computer-assisted input. Our file \texttt{distance\_counts.py} checks only the deductions here, using integer arithmetic.
+
+\lead{Counting.} The diameter is rare by the planar diameter bound. If it alone is rare, its multiplicity $d$ is at least two by the common-endpoint case. Thus
+\[
+ d+(q-1)(n+1)\le {n\choose 2},
+ \qquad q\le\left\lfloor (n-1)/2\right\rfloor.
+\]
+Indeed for $n=2m$ and $q=m$ the inequality would force $d\le1$.
+
+\lead{Orders 11 through 14.} Theorem 28 gives four eleven-point sets with at most five distances, one twelve-point set with at most five, three thirteen-point sets with at most six and no fourteen-point set with at most six. Regular odd polygons have each distance exactly $n$ times. In the regular 12-gon with center only the side length receives additional pairs from the center. The remaining cases are the lattice examples on page 2.
+\newpage
+\parthead{01 \quad / \quad EXACT COUNTS}{The lattice cases}
+Use triangular coordinates with squared norm $N(a,b)=a^2+ab+b^2$. Write $B$ for the set with rows of horizontal coordinates $\{0,1\},[-1,1],[-2,1],[-2,0]$ at heights $0,1,2,3$, respectively, using integer intervals. Let $C$ have rows $\{0,2\},[-1,2],[-1,1],[-1,0]$. Put
+\[
+\begin{aligned}
+ H&=\{p:N(p)\le3\},\\
+ E_1&=H\cup\{(-2,0),(-2,2),(0,-2)\},\\
+ E_2&=H\cup\{(-2,0),(0,2),(2,-2)\},\\
+ F&=(H\setminus\{(-1,-1),(-2,1)\})\cup\{(2,0),(0,2),(-2,2),(2,1)\}.
+\end{aligned}
+\]
+Here $H,E_1,E_2,F$ use the notation of the cited classification. The entries are numbers of unordered pairs at the indicated squared distances.
+\[
+\begin{array}{l|r|rrrrrrr}
+ &n&1&3&4&7&9&12&13\\\hline
+ B\setminus\{(1,0)\}&11&21&13&10&9&2&0&0\\
+ C&11&20&12&10&10&3&0&0\\
+ B\setminus\{(0,1)\}&11&18&12&10&12&3&0&0\\
+ B&12&24&15&12&12&3&0&0\\
+ H&13&24&18&15&12&6&3&0\\
+ F&15&30&21&18&21&6&3&6\\
+ E_1&16&33&24&20&24&9&4&6\\
+ E_2&16&33&24&18&24&9&6&6
+\end{array}
+\]
+The first three rows have distinct multiplicity lists in increasing order of distance, also different from the regular 11-gon. Together they exhaust the required nonregular eleven-point cases by the classification count.
+
+\lead{Orders 15 and 16.} Theorem 1 gives only $E_1,E_2$ at sixteen. Theorem 16 gives the regular 15-gon, $F$, and one-point deletions from the two sixteen-point sets. Such a deletion preserves all seven distances since at most thirteen points determine at most six distances. In particular 12 and 13 remain as squared distances and each occurs at most six times. This finishes the stated small orders.
+
+\lead{Larger orders.} Suppose now $n=17$ or $18$ and the diameter alone is rare. Then $q=8$ since Theorem 1 bounds seven-distance sets by sixteen. A fourteen-point subset with fewer than eight distances has exactly seven. By Theorem 22 it has one of the types considered on the next two pages.
+\newpage
+\parthead{02 \quad / \quad FOURTEEN-POINT SUBSETS}{Extending a lattice subset}
+Suppose the fourteen points are a lattice piece with squared distances $S=\{1,3,4,7,9,12,13\}$. No assumption is needed on which eighth distance occurs in the larger set. Squared length 12 is shorter than the diameter.
+
+\lead{Initial count.} Translate a leftmost point in a lowest row to zero. Both coordinates of all other points have absolute value at most four since $N(a,b)\ge3\max(a^2,b^2)/4$. The verifier selects increasing lists of thirteen further points from the 27 permitted positions, retaining only distances in $S$. With orientations counted separately its histogram is
+\[
+\begin{array}{c|rrrrr}
+\text{multiplicity of 12}&2&3&4&5&6\\\hline
+\text{placements}&117&390&192&90&42.
+\end{array}
+\]
+An added point sees at most two original points at squared distance 12. Otherwise three would lie on a circle of squared radius 12. For their squared side lengths $a,b,c\in S$, Heron's formula and the circumradius formula require
+\[
+ abc=12(2ab+2bc+2ca-a^2-b^2-c^2).
+\]
+None of the 84 unordered triples with repetition satisfies this equation.
+
+With three additions we obtain at most $6+6+3=15$ pairs, a contradiction. With four the upper bound is $6+8+5=19$, since four planar points cannot all be equidistant. Only equality could avoid a second rare distance.
+
+\lead{Equality is impossible.} Each new point then completes an equilateral triangle on two lattice points at squared distance 12. Rotation by $60^\circ$ preserves the lattice, so all four additions are lattice points. Five equal pairs on four points form two equilateral triangles on opposite sides of a common edge. The remaining squared distance is 36, necessarily the eighth value. All lattice vectors of norm squared 12 are rotations of $(2,2)$ by multiples of $60^\circ$. Up to lattice isometry the four points are
+\[
+ (0,0),\quad(2,2),\quad(-2,4),\quad(4,-2).
+\]
+An original point must have squared distances in $S\cup\{36\}$ to all four. Its coordinates lie in $[-7,7]$ by the norm inequality. The only possibilities are $(0,1),(1,0),(1,1),(1,2),(2,1)$. Five sites cannot contain fourteen points.
+\newpage
+\parthead{03 \quad / \quad FOURTEEN-POINT SUBSETS}{Extending a circular subset}
+The remaining types are a regular 14-gon, a regular 15-gon minus one vertex, and a regular 13-gon with center. In each case normalize the circumradius to one. Let $m$ be the polygon order, and $Y$ the increasing list of its seven squared distances including the center distance when $m=13$. In that case 1 lies between the second and third squared chord lengths.
+
+\lead{Axes.} Any new noncentral point has equal distances to two polygon vertices, since there are at least thirteen such vertices but at most eight distances. It lies on a reflection axis of the full polygon. Parametrize this axis by a signed coordinate $u$ measured from the center, with the positive direction pointing to a vertex or, for an edge axis of the 14-gon, an edge midpoint.
+
+Write $c_j=2\cos(\pi j/m)$. The distinct squared distances from the new point to the available vertices have form
+\[
+ 1+u^2-uX_i.
+\]
+In decreasing order the list $X$ is $c_0,c_2,\ldots,c_{2\lfloor m/2\rfloor}$ for a vertex axis, or $c_1,c_3,\ldots,c_{13}$ for the edge axis. For $m=15$ start at $c_2$ if the vertex on the axis is missing. Any other deletion preserves the list since its reflected mate remains. Reverse the list for $u<0$.
+
+\lead{Exact test.} Omit one entry at every possible position, because at most one squared distance can be outside $Y$. Each shortened list $J$ must match an increasing subsequence $y_0,y_1,\ldots$ of $Y$. Put $a=y_1-y_0$ and $b=J_0-J_1$. Subtraction gives $u=a/b$. Check all the identities
+\[
+ (1-y_i)b^2+a^2-J_iab=0 .
+\]
+The verifier represents $c_j$ by $Z^j+Z^{-j}$ modulo $Z^{2m}-1$ and tests divisibility by the cyclotomic polynomial $\Phi_{2m}$. The eleven surviving choices all have vertex axes and $u=1$, except a negative vertex direction with $u=-1$ for $m=14$. These are full-polygon vertices. At most the missing vertex and the center can therefore be added. At least three additions were required, a contradiction. \hfill$\square$
+
+\vfill
+{\small\color{ink}Cases with all eight distances on every fourteen-point subset, and the unrestricted larger orders, are not settled by this argument. The external classification is used as a theorem, not independently reimplemented here.\par}
+\newpage
+\parthead{04 \quad / \quad TEN-POINT SUBSETS}{Ten-point restrictions for eight distances}
+\lead{Computer-assisted proposition.} An eight-distance set of at least seventeen points containing a ten-point subset with at most six distances has at most nineteen points and at least three rare distances. At nineteen it is unique up to similarity.
+
+\lead{Input.} Use the 228 patterns and their normalized squared lengths from Propositions 5 and 6 of the paper on page 1. Files \href{https://github.com/alonamit1729/planar-distance-sets/tree/g7-v1/seven-distances/data}{\texttt{L10.json} and \texttt{solutions.json}} are the authors' numerical tables at tag \texttt{g7-v1}. The accompanying \texttt{core\_ext.py} checks their SHA-256 hashes. A nonrational row gives coefficients modulo a monic irreducible polynomial $f$. The same identities hold in every real embedding, so a separate numerical choice of real root is unnecessary.
+
+\lead{Candidates.} Use the anchor argument of the same paper, now with an eight-distance budget. Let $D_{ij}$ be the ten-point squared distance matrix, with $s=5$ or $6$ values off the diagonal. A new point $y$ is a circumcenter of three old points if any distance to them occurs at least three times. Otherwise, at least $10-2(8-s)$ of its squared distances are old. Choose a family of noncollinear triples meeting each such subset in a whole triple whenever possible. Try each ordered assignment of three old values to every chosen triple.
+
+For anchors $i,j,l$, put $a=D_{ij}$, $b=D_{il}$, $c=a+b-D_{jl}$ and $h=4ab-c^2$. Write $y-i=X(j-i)+Y(l-i)$, identifying labels with points. If $r,s',u$ are its squared distances to them, then
+\[
+ \begin{pmatrix}2a&c\\c&2b\end{pmatrix}\binom X Y
+ =\binom{a+r-s'}{b+r-u}.
+\]
+For a circumcenter set the three inputs equal and recover the common squared distance from the norm. In every case both coordinates and all squared distances are rational expressions in the table entries with denominators controlled by $h$ and 2.
+\newpage
+\parthead{05 \quad / \quad CERTIFICATE}{Collinear anchors and modular reduction}
+\lead{The collinear exception.} The uncovered subsets are all collinear quadruples, checked by the determinants above. For rational tables pick the two extreme anchors, take their segment as coordinate axis and normalize its endpoints to parameters 0 and 1. With squared length $b$ the parameter and squared height of a point with squared distances $r,s'$ are
+\[
+ u=(b+r-s')/(2b),\qquad g=r-bu^2 .
+\]
+Check the other two distances on the line. For an old point off the line with parameter $v$ and squared height $h'$, the possible squared distances to it are $b(u-v)^2+g+h'\pm2\sqrt{gh'}$. Each required product is checked to be a rational square. Use both signs to return to a noncollinear triple.
+
+For the remaining algebraic table, every surviving assignment to two row points is already attained by a seed point. This is checked by matching the two labels after filtering on the row, using distinct residues for all old lengths. The only other possible point is its reflection across the row. If the known point is $l$, the reflection relative to $i$ has vector $2u(j-i)-(l-i)$.
+
+\lead{Why a finite field suffices.} Choose a prime and substitute a root of $f$ modulo that prime, or reduce rationals directly. Check that old nonzero lengths remain distinct and nonzero. For each determinant vanishing modulo the prime, check exact vanishing in the original field. Thus all needed divisions are legitimate. A failed modular equality rules out a true equality. Merging lengths can only lower their number, so rejecting more than eight modular values is safe.
+
+The verifier identifies candidates by their ten modular squared distances. Whenever two generated candidates have the same key, including matches with old points, it checks equality over the original number field: cross-multiply two independent scalar products expressed in a fixed old basis. This proves injectivity on the point set even if the reduction merges some distances. Spurious candidates that survive modular filters merely enlarge the search.
+
+\newpage
+\parthead{06 \quad / \quad CERTIFICATE}{Counting frequent lengths after reduction}
+For two surviving points with modular squared distance vectors $B,C$ to the ten anchors, use a fixed noncollinear triple $i,j,l$. Put
+\[
+ x=B_i-B_j-C_i+C_j,\qquad y=B_i-B_l-C_i+C_l.
+\]
+The mutual squared distance is $(bx^2+ay^2-cxy)/h$ by inversion of the Gram matrix on page 5. Starting with all old lengths, add candidates in increasing list order, pruning whenever more than eight residues have occurred. Record every selection of at least seven additional points, continuing until no extension remains.
+
+\lead{Multiplicity bound.} Let $m_v$ count pairs with residue $v$, including zero if it occurs. Each true length occurring more than $n$ times uses at least $n+1$ pairs in one residue. Therefore the number of such lengths is at most
+\[
+ M=\sum_v\left\lfloor\frac{m_v}{n+1}\right\rfloor.
+\]
+This inequality permits arbitrary collisions of length values under reduction. It uses the verified fact that distinct points are retained separately. The program also checks that the total multiplicity is $\binom n2$.
+
+\lead{Output.} The 228 patterns yield 3,670 candidate entries in total. The following counts are search leaves, not similarity classes. The same geometry can have multiple starting subsets.
+\[
+\begin{array}{c|rr|r}
+ n&M=4&M=5&\text{total}\\\hline
+17&7\,476&4\,656&12\,132\\
+18&392&2\,326&2\,718\\
+19&0&267&267
+\end{array}
+\]
+Thus at most five of the eight distances are frequent. This excludes a counterexample containing such a ten-point subset. To reproduce, run \texttt{python3 core\_ext.py} in the directory containing the two input tables with assertions enabled. The proof relies on the completeness of the external tables. It does not assume completeness of an empirical search for extensions.
+
+\lead{Rigidity at nineteen.} All 267 leaves have eight residue counts $3,9,12,12,27,30,36,42$. Since there are only eight lengths, no length classes merge. Scale the length of multiplicity 42 to one. For each leaf the verifier starts with a unit equilateral triangle. It repeatedly places a point adjacent by unit edges to both ends of a placed unit edge whose other common neighbor is known. The only possible location is the reflection of that neighbor across the edge, obtained by adding the endpoints and subtracting the known neighbor. All nineteen points are forced and fit the nineteen sites $N(a,b)\le4$ about one of them. Conversely these sites determine eight distances.
+\newpage
+\parthead{07 \quad / \quad DIAMETER CYCLES}{Rigidity for an odd cycle}
+\lead{Lemma.} If the diameter graph on $2m+1$ points is a cycle through all points, $m\ge4$, and there are at most $m+1$ distances, then the points form a regular polygon. We adapt the 13-cycle argument of Amit and Claude, Lemma 11. A rank argument below treats the additional period-three case.
+
+Scale the diameter to one and index the convex vertices counterclockwise modulo $2m+1$. A diameter crosses every disjoint diameter, so along the path left after deleting its endpoints the vertices alternate sides. Each diameter therefore joins indices differing by $m$ or $m+1$. This accounts for both edges at each vertex.
+
+A chord of step $j$ joins $p_i$ to $p_{i+j}$ for $1\le j\le m$. From either end, lengths strictly increase as a consecutive index interval is extended up to $m$ steps. Indeed the perpendicular bisector of the side $p_jp_{j+1}$ cuts the polygon from the side midpoint to the opposite vertex $p_{j+m+1}$, which is at unit distance from both ends. The $m$ vertices on each open side of the bisector are closer to the corresponding endpoint. Applying this to the side just appended proves the comparison.
+
+Consequently each step $j$ has rank $j$ or $j+1$ in the full increasing list of lengths. A chord of rank $j+1$ forces every containing interval of length $l\le m$ to have rank $l+1$, by the same strict comparisons.
+
+\lead{Angles.} Let $\gamma_i$ be the positive angle at $p_i$ between the two diameters pointing to $p_{i+m}$ and $p_{i+m+1}$. Each is below $\pi/3$ since the opposite side is shorter than one. Put $w_i=p_{i+m}-p_i$ in complex notation. Then $w_{i+m+1}=-e^{i\gamma_i}w_i$. The side starting at $j$ is $(e^{i\gamma_{j+m+1}}-1)w_{j+m+1}$. Taking ratios of consecutive side directions gives exterior turn
+\[
+ \gamma_j+\tfrac12(\gamma_{j+m}+\gamma_{j+m+1})
+\]
+at $p_j$, since this expression lies between zero and $\pi$. Hence $\sum\gamma_i=\pi$. The side lengths are $s(\gamma_i)=2\sin(\gamma_i/2)$. Equal angles give a regular polygon. Otherwise there are exactly two angles $a<b$, since there are at most two ranks for sides.
+\newpage
+\parthead{08 \quad / \quad DIAMETER CYCLES}{Eliminating the two-angle case}
+Read the angles in cyclic order with index increment $m+1$. Three successive diameter vectors sum to a step-$(m-1)$ chord up to orientation. Its squared length for successive angles $A,B$ is
+\[
+ |1-e^{iA}+e^{i(A+B)}|^2
+ =1-8\sin(A/2)\sin(B/2)\cos((A+B)/2).
+\]
+It decreases strictly in each argument, since $2\sin(B/2)\cos((A+B)/2)=\sin(B+A/2)-\sin(A/2)$ and $B+A/2<\pi/2$. Thus $aa,ab,bb$ cannot all occur. As the cycle is odd, exactly one letter is isolated. Both possible lengths at step $m-1$ occur, so one such interval has low rank $m-1$.
+
+The squared length of a step-two chord for a triple $ABC$ in this order is
+\[
+ F(A,B,C)=s(A)^2+s(C)^2+2s(A)s(C)\cos(B+(A+C)/2)
+\]
+by the exterior turn formula. It decreases with $B$ and increases strictly in the outer arguments whenever the turn is at most $\pi/2$. For example its $C$ derivative is at least $2s(C)(\cos(C/2)-\sin(A/2))>0$ there.
+
+If $b$ is isolated, $aba$ and $aab$ occur. Unless all runs of $a$ have length two, one of $aaa,bab$ also occurs. We have
+\[
+ F(a,b,a)<F(a,a,a)<F(a,a,b)<F(b,a,b).
+\]
+The second comparison uses $3a+b<\pi$ by the angle sum. The last is needed only if $bab$ occurs, when $2a+2b<\pi$. If $a$ is isolated, $bab,bba$ occur and, outside the period-three case, so does $aba$ or $bbb$. Now $b<\pi/(m+1)$ since there are at least $m+1$ copies, so
+\[
+ F(a,b,a)<F(b,b,a)<F(b,b,b)<F(b,a,b).
+\]
+Either situation gives three lengths at step two, impossible.
+
+Finally in the period-three case, the angle list also has period three in ordinary boundary order since $2(m+1)\equiv1$ modulo $2m+1$. Every interval of $m-1\ge3$ sides therefore contains a long side, of rank two. Its rank must be $m$, contradicting the low interval above. This proves the lemma.
+\newpage
+\parthead{09 \quad / \quad EIGHT DISTANCES}{An upper bound on the remaining orders}
+\lead{Linking the two subset tests.} Every lattice placement on page 3 has a vertex cover of size at most four for squared distance 13. This is checked by branching on the two endpoints of any uncovered pair in \texttt{distance\_counts.py}. Deleting that cover and taking ten remaining points gives at most six distances. The circular cases on page 4 admit at most two additions. Thus for any counterexample with eight distances and $n\ge17$, every fourteen-point subset retains all eight distances and every ten-point subset retains at least seven.
+
+\lead{Hull bound.} Such a counterexample has at most fifteen hull vertices. Altman's theorem gives at most seventeen. At seventeen the equality case is a regular 17-gon. Any further point other than its center sees at least nine lengths by circle intersections, and the radius is not a chord. The polygon alone has all distances rare. At sixteen, Fishburn's equality theorem gives a regular 16-gon or a regular 17-gon missing one vertex. Normalize to circumradius one. Again the center is impossible. Any further point in the hull has radius $u<1$ and must see each of the eight chord lengths twice. For the regular 16-gon the sum of squared distances would be $36$, exceeding $16(1+u^2)$. In the deleted-vertex case the required sum is $34$, whereas the actual sum is at most $16(1+u^2)+2u<34$. The required sums follow by summing the squared chords $2-2\cos(2\pi j/l)$ for $j=1,\ldots,8$ and $l=16,17$.
+
+\lead{Diameter cover.} All diameter endpoints are hull vertices. By the diameter-graph lemma in the cited classification (Lemma 8), on $h$ incident vertices the diameters have a vertex cover of size at most $\lfloor h/2\rfloor$, except for a single odd cycle, where $\lceil h/2\rceil$ suffices. Thus seven deletions suffice except possibly for a 15-cycle. In that case pages 8--9 force a regular 15-gon, yielding fourteen points with only seven distances, already excluded.
+
+This gives the bound $n\le20$ using only the seven-distance classification, since otherwise removing a cover leaves at least fourteen points. A stronger published computation gives $n\le19$. We now use it to remove the seven-deletion case as well.
+
+\lead{Additional input.} A. Amit and Claude, \href{https://github.com/alonamit1729/planar-distance-sets/blob/9111e1f91d29748a4d36962ed69561c26b267ad6/eight-distances/paper/eight-distances.pdf}{Planar eight-distance sets have at most nineteen points}, 4 December 2026, Theorem 1, Propositions 11--12 and Corollary 18. The authors also classify nineteen-point extensions of fourteen-point seven-distance sets. The ten-point test on pages 5--7 allows a different initial subset.
+\newpage
+\parthead{10 \quad / \quad DIAMETER COVERS}{At most six deletions suffice}
+Suppose an eight-distance counterexample has $17\le n\le19$ and no six points meet all diameters. The graph enumeration in Proposition 11 of the eight-distance paper uses only the number of endpoints, pairwise meeting of the chords and the cover condition. The rank search in Proposition 12 uses only the ordered endpoint distances. Both therefore apply without assuming twenty points. A 13-cycle would give $n\le14$ by their Corollary 18. Otherwise there are fourteen or fifteen endpoints on a common circle. Fifteen are impossible since any further noncentral point sees at least eight lengths on them, all below the diameter.
+
+\lead{Fourteen endpoints.} Let $o$ be their circle center. Every noncentral point outside the endpoint set sees precisely two copies of each of the seven smaller lengths on the circle. Thus its line through $o$ is a reflection axis containing no endpoint. All these points are equidistant from the centroid of the endpoints by summing squared distances. These observations follow the proof of Lemma 14 in the eight-distance paper.
+
+If there are at least three such points, their axes cannot coincide since a circle meets a line at most twice. The rotation subgroup generated by the reflection symmetries has order $k>1$ dividing 14. If $k=2$ there are two perpendicular axes, both free of endpoints. Every endpoint orbit under these reflections has size four, impossible since four does not divide 14.
+
+The other possibilities give a rotation of order seven. The points form two regular heptagons on the same circle. If interleaved equally they give a regular 14-gon, already excluded. Otherwise with $u=2\pi/7$ and relative offset $tu$, $0<t<1/2$, the chord angles in units of $u$ include
+\[
+ t,\ 1-t,\ 1,\ 1+t,\ 2-t,\ 2,\ 2+t,\ 3-t,\ 3,\ 3+t .
+\]
+These give ten lengths, impossible.
+
+\lead{The last possibility.} Now $n=17$ and the three other points are $o$ and two noncentral points. For the six smaller lengths other than the radius, each needs at least 18 pairs and gets four pairs to the endpoints from the two noncentral points. The three pairs among the three other points give at most three more in total. Hence at least $6(18-4)-3=81$ pairs of endpoints have those six lengths. Each length occurs at most fourteen times there, so at least one occurs fourteen times. Every endpoint then has both possible neighbors at that angle, giving a rotation of order greater than two, again impossible.
+\newpage
+\parthead{11 \quad / \quad SUMMARY}{The remaining eight-distance cases}
+For each finite configuration, let $\tau$ be the smallest number of points meeting all its diameters. A counterexample has just one rare distance. The following are necessary conditions for one with eight distinct distances.
+\[
+\begin{array}{c|c|c|c}
+ n & \tau & \text{distances in any 14 points} & \text{distances in any 10 points}\\\hline
+17 &4,5,6 &8 &7\text{ or }8\\
+18 &5,6 &8 &7\text{ or }8\\
+19 &6 &8 &7\text{ or }8
+\end{array}
+\]
+The lower bound $\tau\ge n-13$ comes from page 10. The upper bound comes from page 11. In fact every individual distance graph has cover number at least $n-13$, and the union of any two distance graphs has cover number at least $n-9$ by the ten-point test.
+
+The order bound in the eight-distance paper is an external input. The extra exclusion at fourteen endpoints uses the four-element reflection orbits and the multiplicity count on page 11. The accompanying scripts do not rerun the external rank search. Pages 19--24 sharpen the table and remove the nineteen-point row. Nine or more distances remain outside that argument.
+\newpage
+\parthead{12 \quad / \quad NINE-POINT SUBSETS}{Exactly six distances on nine points}
+\lead{Proposition.} Suppose a set of at least seventeen points with exactly eight distances contains nine points with exactly six distances. It has at least three rare distances, has at most nineteen points, and if there are nineteen they form the triangular-lattice hexagon on page 7.
+
+\lead{Inputs.} Use the seven-distance paper, Proposition 18 and its \href{https://github.com/alonamit1729/planar-distance-sets/blob/g7-v1/seven-distances/certificates/L9.json}{nine-point patterns} and \href{https://github.com/alonamit1729/planar-distance-sets/blob/g7-v1/seven-distances/fifteen/solutions9.json}{length tables}. The test considers only patterns having exactly six labels. For a finite solution the argument on pages 5--7 now needs five anchors at old distances, unless a circumcenter applies. Uncovered five-point rows are checked with the rational collinear test. For every table entry the verifier allows a single modular image of the whole field, so the real embeddings need no separate decisions.
+
+\lead{Variable lengths.} The sole flexible pattern with six labels is number 520, counting from zero. The published parametrization, multiplying all squared distances by four, gives the list
+\[
+ 4,\ (x-1)^2,\ (x+1)^2,\ x^2+3,\ 3x^2+1,\ 4x^2 .
+\]
+The factors of these polynomials and their pairwise differences give excluded parameters since all six lengths must be distinct and positive. In the following, factors are monic irreducibles over the rationals. The verifier checks that all nonzero anchor determinants have no factors except excluded ones. Every five-element index set contains a valid triple, and fifteen triples suffice to cover them. Thus all possible new points are still captured by the circumcenters and assignments on these triples.
+
+\lead{Exceptional factors.} In the notation on page 5 set $g=a+r-s'$, $v=b+r-u$. Write $X_0=2bg-cv$ and $Y_0=2av-cg$, so that $X=X_0/h$ and $Y=Y_0/h$. An assigned first distance requires
+\[
+ X_0g+Y_0v-2hr=0.
+\]
+If this polynomial is nonzero we save every nonexcluded factor and defer the candidate to those parameters. Otherwise, and also for circumcenters, we proceed with the distance vector.
+\newpage
+\parthead{13 \quad / \quad NINE-POINT SUBSETS}{Certifying the whole parameter line}
+Multiplying squared distances by $2h$ clears the common denominator. The entry for anchor $w$ becomes
+\[
+ R_w=X_0g+Y_0v-2X_0(a+D_{iw}-D_{jw})
+     -2Y_0(b+D_{iw}-D_{lw})+2hD_{iw}.
+\]
+An identically zero entry forces coincidence in every real realization. Discard it. Compare the remaining entries as polynomials with the six old lengths multiplied by $2h$. If three distinct new expressions occur, at least two of those three must coincide or one must be old at a valid parameter. Save the nonexcluded factors of these differences. In the other cases keep the candidate's rational-function vector. Equal vectors determine the same point by three noncollinear anchors. There are at most seven such vectors, insufficient to reach seventeen points from nine.
+
+The saved family has 483 factors of degrees 1 through 6. Every omitted parameter either is excluded or permits at most seven additions. For each saved factor work modulo that irreducible polynomial and repeat the entire fixed-table search, including candidates that appeared in the generic branch. It is harmless to check a field even when it has no relevant real embedding.
+
+\lead{Check totals.} In the table $M$ is the upper bound for the number of frequent lengths on page 7. All extensions of size nineteen pass the same equilateral-triangle reconstruction. No set of size twenty survives.
+\[
+\begin{array}{c|r|rr|rr|r}
+ &\text{candidate entries}&\multicolumn{2}{c|}{17}&\multicolumn{2}{c|}{18}&19\\
+ & & M=4&M=5&M=4&M=5&M=5\\\hline
+ \text{fixed tables}&10\,263&20\,233&9\,215&1\,201&4\,706&527\\
+ \text{parameter factors}&3\,525&18&0&0&2&0
+\end{array}
+\]
+Run \texttt{python3 nine\_ext.py} beside \texttt{core\_ext.py} and the four JSON files, with assertions enabled and SymPy 1.14.0 available. The ten-point test itself needs only the Python standard library. These computations extend the cited classification tables. They do not rederive those tables.
+\newpage
+\parthead{14 \quad / \quad FIVE DISTANCES}{Three old distances or a circumcenter}
+\lead{Stronger proposition.} The result on page 13 holds if the nine points have \emph{at most} six distances. The same tables cover four and five distances, with no smaller case. Here we handle five. The remaining case follows on page 17.
+
+An added point $y$ either is a circumcenter or has old distances to at least three anchors, since each of the three new lengths occurs at most twice from $y$ in the latter case. Use every noncollinear triple. We describe the additional check when all anchors at old distances are collinear.
+
+\lead{Collinear anchors.} Choose three of them $i,j,l$ and write $b=D_{ij}$ with $D$ the squared distance matrix. Set
+\[
+ U_w=\frac{b+D_{iw}-D_{jw}}{2b},\qquad H_w=D_{iw}-bU_w^2 .
+\]
+These are the projection coefficient and squared normal height. Choose $o$ with $H_o\ne0$. For each pair of old squared distances $r,s'$ to $i,j$ put $u=(b+r-s')/(2b)$ and $g=r-bu^2$. The vector of squared distances is
+\[
+ B_w=r+D_{iw}-2buU_w+
+ \frac{D_{wo}-D_{iw}-D_{io}+2bU_wU_o}{H_o}\,z,
+ \qquad z^2=gH_o.
+\]
+This follows by taking the product of the two signed heights for $z$. Check that $B_l$ is old. Work with both roots modulo the prime, using a formal quadratic extension if necessary. Discard a vector with more than three nonold residues or more than three distinct entries off the line. The latter test applies since we are considering only points without old distances off the line.
+
+\lead{Overlap.} If an off-line entry reduces to an old value, test the resulting noncollinear triple exactly by the identity on page 13. A success gives the same branch when the two roots differ modulo the prime, since that entry has nonzero coefficient of $z$. For a double root also require exact tangency. Such points were already included. In every leftover case the field is rational. Discard negative $g$ and check $gH_o$ is a rational square by integer square roots, then use both signs to determine the point from $i,j,o$.
+\newpage
+\parthead{15 \quad / \quad FIVE DISTANCES}{A moving family with three new lengths}
+Pattern 124 of the nine-point tables is the second flexible pattern in Proposition 18 of the seven-distance paper. Multiply the squared lengths by $x^2+3$. In the order of the table they become
+\[
+ x^2+3,\quad x^2+6x+21,\quad (x+3)^2,\quad 12,\quad x^2+12x+39.
+\]
+The scaling is positive for all real $x$. As on pages 13--14, omit zeros and collisions among the five expressions. Every one of the 84 anchor triples has a determinant that is nonzero as a polynomial. Save the four nonexcluded irreducible factors from these determinants before using the triples.
+
+For each triple compute the circumcenter and test all $5^3$ assignments of old squared distances. Use the same cleared equations as for six distances, this time taking four distinct new expressions when too many occur. The list of exceptional factors so far has size 460. Reducing numerator and denominator by their gcd and making the denominator monic gives 19 distinct generic vectors.
+
+\lead{Compatibility.} Each vector uses exactly three new rational functions. At most three vectors have the same set of three. To keep this distinction after specialization, for every pair $a/b,c/d$ of different expressions among all their entries and old lengths, save the nonexcluded factors of $ad-bc$. All poles were handled by the determinants. Outside the resulting list of 492 factors, any compatible group has at most three points, since only three new lengths are available. This is too few to reach seventeen.
+
+At each saved factor repeat the fixed search on the specialized squared lengths, including every collinear case. Thus a parameter where an anchor determinant vanishes need not obey the generic bound. The counts for both the five- and four-distance tests appear on page 18.
+\newpage
+\parthead{16 \quad / \quad FOUR DISTANCES}{A bisector and a circle}
+Nine entries using only eight lengths have a repetition. If none is old, some length occurs at least three times, giving a circumcenter. Otherwise take $i,j$ at equal distance from the new point $y$ and any anchor $k$ at old squared distance $r$ from it. We use every such choice. The point lies on the perpendicular bisector of $ij$ and on the circle about $k$ of squared radius $r$.
+
+Put $b=D_{ij}$, $A=D_{kj}-D_{ki}$, and $C_w=D_{wi}-D_{wj}+A$. Thus $A$ and $C_w$ are twice the scalar products of $j-i$ with $y-k$ and $w-k$, respectively. Choose an anchor $m$ with $Z=4bD_{km}-C_m^2\ne0$. Resolving into components parallel and perpendicular to $j-i$ gives
+\[
+\begin{aligned}
+ G&=(4br-A^2)Z,\qquad z^2=G,\\
+ U_w&=(2b(r+D_{kw})-A C_w)Z,\\
+ W_w&=C_w C_m-2b(D_{kw}+D_{km}-D_{wm}),\\
+ B_w&=(U_w+W_w z)/(2bZ).
+\end{aligned}
+\]
+Here $z$ is $4b$ times the product of the signed normal components of $y-k$ and $m-k$. In particular $W_m=-Z$.
+
+\lead{Common reduction.} Fix one extension of the chosen modular evaluation to the finitely many square roots. It exists by adjoining the roots one at a time, using integrality of the roots of monic equations and lying over. All images lie in the common field $\mathbb F_{p^2}$. We try both signs independently, so inconsistent choices can only enlarge the search. The code represents $a+b\sqrt N$ by $a+pb$ for a fixed nonsquare $N$ and representatives in $[0,p-1]$. The mutual distance formula on page 7 is evaluated in this field.
+
+For circumcenters the original exact collision test still applies. A circumcenter with a modular old entry is checked to have that old squared distance exactly and is left to the bisector search.
+\newpage
+\parthead{17 \quad / \quad CERTIFICATE}{Keeping distinct points separate}
+For each retained bisector vector test all modular equalities between entries, with zero, and with old values. After clearing denominators an equality is $u+wz=0$. Verify $u^2=w^2G$ in the original field. If the image of $w$ or $G$ vanishes, verify also $u=0$ and either $w=0$ or $G=0$. Otherwise the other sign has nonzero reduction, so the displayed equality holds exactly for the chosen lift. A zero entry therefore rules out a new point.
+
+If two actual points have identical reduced vectors, both lie on the first point's bisector and on its chosen circle by those checks. The two intersections have different images in entry $m$ unless the discriminant reduces to zero. In that case the program verifies $G=0$ exactly, giving just one intersection. Thus no two different added points coalesce. A circumcenter kept separately has no old entry and cannot collide with this list.
+
+\lead{Counts.} The four-label patterns are 61, 97, 123 and 330, numbered from zero. We include every table solution, even if it has no real realization. Counts again include repetitions across starting sets.
+\[
+\begin{array}{c|r|rr|rr|r}
+ &\text{candidates}&\multicolumn{2}{c|}{17}&\multicolumn{2}{c|}{18}&19\\
+ & & M=4&M=5&M=4&M=5&M=5\\\hline
+ \text{four, fixed}&387&236&169&8&72&7\\
+ \text{five, fixed}&1\,187&4\,766&2\,749&239&1\,251&131\\
+ \text{five, factors}&9\,390&24&12&0&4&0
+\end{array}
+\]
+No size twenty survives, and every size nineteen passes the same rigidity check. This proves the stronger proposition on page 15.
+
+\lead{Consequence for page 12.} Replace the ten-point column by the identical bound for \emph{every nine points}. Consequently any two distance graphs together require at least $n-8$ vertices to meet all their edges. In particular, after deleting a minimum diameter cover of size $\tau$, each remaining length needs at least $n-\tau-8$ vertices to meet all its pairs. We next remove the nineteen-point case.
+\newpage
+\parthead{18 \quad / \quad THE EXTREMAL CONFIGURATION}{Uniqueness at nineteen points}
+\lead{Theorem.} Every nineteen-point set in the Euclidean plane with at most eight distances is similar to
+\[
+ H_2=\{(a+b/2,\sqrt3\,b/2):a,b\in\mathbb Z,\quad a^2+ab+b^2\le4\}.
+\]
+This is the uniqueness assertion left open after Theorem 1 of the eight-distance paper cited on page 10. The following computer-assisted argument relies on external classifications. It requires no hypothesis about rare distances.
+
+\lead{The reduction.} Let $X$ be such a set. It has exactly eight distances since $g(7)=16$. If it contains nine points with at most six distances, pages 13--18 prove the theorem. Suppose henceforth that every nine points determine at least seven distances.
+
+\lead{Finding thirteen.} If six points meet all diameters, deleting them leaves thirteen points with at most seven distances. Otherwise the hull bound for eight distances on page 10 and Propositions 11--12 and Corollary 18 of the eight-distance paper apply as on page 11. A 13-cycle is excluded. Fifteen concyclic endpoints leave room for at most one more point.
+
+With fourteen concyclic endpoints, at least four of the five remaining points are noncentral. The reflection argument on page 11 uses no multiplicity hypothesis up to this point. There are two different axes, and the order-two rotation case is impossible by orbit size. A rotation of order seven gives two regular heptagons, which determine too many distances unless they form a regular 14-gon. Such a polygon admits at most one further point by the fourteen-point extension result of the eight-distance paper. This excludes the long-cover case.
+
+Thus $X$ contains a thirteen-point set $Y$ with exactly seven distances. We show that $Y$ cannot contain eight points with six or fewer distances. We then use its own diameter graph to finish the proof.
+\newpage
+\parthead{19 \quad / \quad THIRTEEN POINTS}{From eight anchors to thirteen}
+\lead{Lemma.} If thirteen points with seven distances contain eight points with at most six distances, they contain nine points with at most six distances.
+
+\lead{Input.} Use the eight-point classification in the seven-distance paper with the authors' \href{https://github.com/alonamit1729/planar-distance-sets/blob/g7-v1/seven-distances/certificates/L8.json}{patterns} and \href{https://github.com/alonamit1729/planar-distance-sets/blob/g7-v1/seven-distances/fourteen/solutions8.json}{solutions}. Of the 1,565 patterns, 1,551 have finite tables. The others are conics. Suppose the conclusion fails. For eight anchors with $s$ old lengths, each additional point must use \emph{all} $7-s$ missing lengths on its eight edges to the anchors.
+
+\lead{Fixed data.} Use the circumcenter and triple construction, with $8-2(7-s)$ required old entries unless a circumcenter applies. When those entries might all be collinear, or optionally for all four- and five-label fixed tables, use the bisector construction on pages 17--18. It applies since eight entries in seven classes force a repetition. With no old entry, at most three new classes must cover the eight entries, so a circumcenter applies.
+
+Before rejecting a point for too few new residues we verify that the equalities responsible hold exactly. For a bisector this is the sign test on page 18. For a triple use the homogeneous coordinates on page 13. Check every old residue against its old value and every repetition among the other entries by subtracting the two squared distances. Consequently each possible point that matters produces all seven residues together with the anchor lengths.
+
+\lead{Five additions.} Use the search on page 7 with budget seven and inspect every selection of five additions. For a true extension the seven residues then identify all seven lengths bijectively. In each leaf the code finds a nine-subset using at most six residues, a contradiction. The fixed tables give 9,990 candidate entries and 2,323 such leaves.
+\newpage
+\parthead{20 \quad / \quad THIRTEEN POINTS}{The fourteen conics}
+Use the linear equations in the supplied bases to express all normalized squared lengths in terms of two variables $u,v$ on an irreducible conic $C=0$. The verifier finds a rational point $(a,b)$ and substitutes
+\[
+ C(a+t,b+xt)=t\bigl(A(x)t+B(x)\bigr).
+\]
+For $A(x)\ne0$ take $t=-B(x)/A(x)$ and multiply every length expression by $A(x)$. The resulting polynomials have degree at most two. Only equality and nonvanishing are used, so a common negative scale is harmless. A second finite intersection in a nonvertical direction requires $A(x)\ne0$ by irreducibility. The base point comes from the tangent. The vertical direction is checked separately using the quadratic coefficients of the scaled list, its homogeneous specialization at infinity. If the leading coefficient of the common denominator vanishes there, the first scaled length is zero and there is no omitted finite intersection in that direction.
+
+For each family save all nonexcluded determinant factors. Away from them the selected triples cover all required anchor subsets. Use the polynomial test on pages 13--16, now with budget $b'=7-s$. An identically admissible vector using fewer than $b'$ new entries cannot help, since specialization away from poles cannot increase their number. Normalize the others, and save factors for every collision between distinct functions in their entries or the old list.
+
+Outside the saved factors at most two distinct vectors have the same set of $b'$ new entries in any one family. Five additions are impossible. For every saved factor repeat the fixed computation, using the bisector method if the required old entries could be collinear. Including the vertical-direction tests, the families give
+\[
+\begin{array}{c|r}
+ \text{irreducible factors counted by family}&4\,905\\
+ \text{candidate entries}&13\,797\\
+ \text{five-point extensions checked}&96\\
+ \text{extensions without a nine-point witness}&0
+\end{array}
+\]
+This proves the lemma. Hence every eight points of $Y$ determine all seven distances.
+\newpage
+\parthead{21 \quad / \quad THE DIAMETER MATCHING}{Two short rank searches}
+The diameter graph of $Y$ needs a vertex cover of size at least six, or eight points would avoid that distance. A bipartite graph therefore has a matching of size six by K\H onig's theorem. If there is an odd cycle, every edge meets it at a vertex. Indeed, a disjoint diameter would have to cross every edge of the odd cycle, forcing alternating sides. An outside vertex has at most one neighbor on the cycle since a diameter graph has at most one cycle. If there is a leaf, remove it and its neighbor. The remaining graph is bipartite and needs a cover of at least five, giving the required matching upon restoring the leaf edge.
+
+Apart from isolated vertices this leaves only a pure odd cycle of length at least eleven. A 13-cycle gives a regular 13-gon by Lemma 11 of the seven-distance paper, impossible. We must therefore consider either an 11-cycle or six disjoint diameters on twelve endpoints.
+
+\lead{Ranks.} Number these $m=11,12$ convex endpoints cyclically. For $m=11$ the diameter edges have step five. For $m=12$ the matching pairs opposite vertices since each diameter crosses the other five. Any additional diameter has step at least five, since it crosses at least four disjoint matching edges. Assign ranks 1 through 7. For each ordered pair $i,j$ along the forward arc from $i$ to $j$, the comparison of distances to $i$ and $j$ runs from negative to positive with at most one equality. This follows by intersecting the perpendicular bisector with the convex boundary.
+
+Apply this rule to intervals of possible ranks. A forced nonnegative comparison makes all later ones strictly positive, and a forced nonpositive comparison makes all earlier ones strictly negative. Iterate to stability. The code checks that only sides can have rank one and that sides have rank at most three. The shortest edges thus form a subgraph of the boundary cycle, of cover number at least $m-7$ since every eight points see rank one. It contains a matching of size $m-7$ by the path case of K\H onig's theorem or directly for a full cycle. Up to rotations and reflection there are 75 side masks for $m=11$ and 73 for $m=12$.
+\newpage
+\parthead{22 \quad / \quad THE DIAMETER MATCHING}{Forcing a common circle}
+\lead{Search rules.} We use the bisector, same-side and Gram tests of the eight-distance paper with seven ranks. After propagation, branch over all values of a nonsingleton interval of minimum size. A branch may close when some eight vertices cannot see all seven ranks even in the union of their intervals.
+
+For a boundary-ordered quadruple $A,B,C,D$, two vertices on one side of the line through the other two cannot have identical ordered distances to them. With equal diagonals and a pair of equal opposite sides the quadruple is cyclic, by reflecting two congruent triangles across the perpendicular bisector of the common base. Merge circles sharing three vertices. Stop successfully when all endpoints lie on one circle.
+
+For every fully assigned quadruple put $a,b,c,d,e,f$ equal to its squared distances in lexicographic pair order. Set $u=a+b-d$, $v=a+c-e$, $w=b+c-f$. The Gram equation is
+\[
+ 4abc+uvw-aw^2-bv^2-cu^2=0.
+\]
+Write each squared rank as a partial sum of seven strictly positive gaps. Factor over the rationals, dropping repeated powers and factors having all nonzero coefficients of one sign. The remaining product must vanish. A nonzero row with nonnegative coefficients in exact reduced row echelon form contradicts positivity, since it is a linear combination of the products. At a fully assigned leaf the same test can use products multiplied by the individual gaps.
+\[
+\begin{array}{c|r|r|r|r}
+m&\text{nodes}&\text{circle}&\text{row test}&\text{eight-point test}\\\hline
+11&26\,254&5\,408&7\,776&21\\
+12&18\,106&6\,877&2\,234&2
+\end{array}
+\]
+The remaining nodes are internal. No unresolved leaf survives. In the 11-cycle case each point has both neighbors at a fixed chord angle on the common circle. Rotation by this angle acts transitively by connectedness, giving a regular 11-gon with only five distances. This excludes that case.
+\newpage
+\parthead{23 \quad / \quad CONCLUSION}{The last twelve endpoints}
+Write $A$ for the twelve angles in the circle group and $T=A-A$. At most seven chord lengths give $|T|\le15$. For $t=a-b$ in $T$, the translates $A-a,A-b$ are in $T$, so their intersection has size at least $24-15=9$. Thus at least nine $x\in A$ satisfy $x+t\in A$. For $s,t\in T$ there is an $x$ working for both, whence $s-t\in T$. This makes $T$ a finite subgroup. The angles belong to one translate of it. Orders twelve and thirteen have only six chord lengths, leaving the regular 14- and 15-gons.
+
+\lead{Extension certificate.} For each omission of two or three vertices up to dihedral symmetry, use the seven squared chords
+\[
+ 2-P_j(z),\qquad z=2\cos(2\pi/k),\quad P_0=2,\quad P_1=z,\quad
+ P_{j+1}=zP_j-P_{j-1}.
+\]
+Work modulo the minimal polynomial of $z$. With a budget of one new length a further point must be a circumcenter or have ten old entries. The fixed triple test gives precisely three candidate entries for each of the seven omissions at $k=14$, and four for each of the nineteen omissions at $k=15$. Thus even before testing mutual distances the total is at most sixteen. This contradicts $|X|=19$ and proves the theorem.
+
+\lead{Consequences.} The same argument starting with $Y$ works for every eight-distance set of size at least seventeen containing thirteen points with at most seven distances. It must contain nine points with at most six, so has at least three rare distances. The table on page 12 now reduces to $n=17$ with $\tau=5,6$ and $n=18$ with $\tau=6$. Every thirteen points in either case must see all eight distances. For $n=19$ the case of nine distances remains separate.
+
+\raggedright\lead{Reproduction.} Run \texttt{core\_ext.py}, \texttt{nine\_ext.py}, \texttt{eight\_ext.py}, \texttt{circle12.py}. Run \texttt{rank\_cert.py} with arguments \texttt{11} and \texttt{12} in separate runs. Use Python with assertions enabled, SymPy 1.14.0 and python-flint 0.9.0. External classifications are cited inputs. This is a computer-assisted proof draft, without a claim of independent acceptance.
+\newpage
+\parthead{24 \quad / \quad TWELVE POINTS}{The square lattice exception}
+\lead{Lemma.} Suppose twelve points determine seven distances. If some eight of them determine at most six distances, then some nine determine at most six or the set is similar to
+\[
+ Q=\{0,1,2,3\}^2\setminus\{(0,0),(0,3),(3,0),(3,3)\}.
+\]
+Furthermore $Q$ cannot be a subset of an eight-distance set of size seventeen or more.
+
+Use the test on pages 20--21, now recording every four-point extension. The generic bound of two is still sufficient. The updated search also visits triples of additions, as explained on page 27. At twelve points the seven distinct residues still identify all lengths injectively. The resulting counts, with the same convention on repetitions, are
+\[
+\begin{array}{c|rr}
+ &\text{nine-point witness}&\text{pattern of }Q\\\hline
+ \text{fixed}&5\,035&10\\
+ \text{families}&188&8
+\end{array}
+\]
+For each entry in the right column the code finds a bijection onto $Q$ under which equal distances correspond exactly to equal distances. It tries unused points in turn, checking that the induced map from the squared lengths of already assigned pairs to residues is well defined and injective.
+
+\lead{Rigidity.} In each of the five elementary squares of $Q$ all four sides agree and the diagonals agree. Any realization is a square, since the other two vertices are the two intersections of equal-radius circles about opposite vertices. The equal diagonals then force right angles. The four outer squares share full edges with the central one. Each must be on the unoccupied side of that edge, so all twelve positions are forced up to similarity.
+
+The squared distances are $1,2,4,5,8,9,10$. The triple test with twelve anchors and one new length gives just four candidate points. The four omitted corners each qualify individually, so this count is exact. In particular any twelve points with only seven distances in a remaining counterexample at orders seventeen or eighteen must retain all seven on every eight-subset.
+\newpage
+\parthead{25 \quad / \quad EIGHTEEN POINTS}{Every second-longest pair meets a diameter}
+Assume eighteen points have just one rare length. By page 24 there are eight lengths, the smallest diameter cover has size six, every thirteen points see all eight lengths, and every nine see at least seven. Write $E$ for the set of diameter endpoints, $m=|E|$, and $C=X\setminus E$. Normalize the second-longest length to one. Every diameter-free twelve-set has exactly seven distances and each of its eight-subsets has all seven by page 25.
+
+\lead{Lens.} For a unit pair $x,y$, remove the two points and every diameter neighbor of either one. All remaining points belong to the closed unit disks about both $x$ and $y$. In either closed half of their intersection, cut by $xy$, distances between remaining points are strictly less than one. Indeed set $x=(0,0)$ and $y=(1,0)$. In the upper half take the higher of two points. The horizontal separation is strictly smaller than its horizontal distance to at least one endpoint since the lower point has first coordinate strictly between zero and one. The vertical separation is no greater than its height. The lower half follows by reflection.
+
+\lead{Exclusion.} Suppose both $x,y$ are in $C$. All sixteen other points remain. Each side has at most eight since any nine see at least seven lengths. Thus both have eight, with no point on the line. Each of $x,y$ is a hull vertex by strict convexity of the unit disk centered at the other. The hull bound on page 10 now gives $m\le13$.
+
+One side contains at most six diameter endpoints. Remove those endpoints. All diameter edges run between the two sides, so the remaining set is diameter-free. It has at least twelve points and contains the opposite eight, which see at most six distances. This contradicts page 25. Hence every unit pair has an endpoint in $E$.
+
+The cover bound gives $m\ge11$. This is a necessary condition. The diameter graph may still have several combinatorial types.
+
+\newpage
+\parthead{26 \quad / \quad ELEVEN POINTS}{A further restriction at seventeen}
+\lead{Proposition.} Suppose seventeen points determine eight distances with only one rare. If eleven of the points determine seven distances, then each eight of those eleven determine all seven.
+
+Start from eight anchors with at most six distances in the eleven. As on pages 20--21 each new point within the eleven must introduce every missing length, since otherwise nine points use at most six. Stop also at three additions in the same search. The generic limit of two still applies. Where a nine-point witness is absent we now have eleven points with seven distinct residues. The program checks that these residues are in the prime field even if a quadratic extension was used in the first step. It checks from the Gram determinants that at most five of the eleven reduced anchors can lie on a line. Indeed the anchor differences lie in the two-dimensional space with the nonsingular Gram form of any initial good triple, and every pair has nonzero squared distance.
+
+\lead{Reducing all six other points.} Call a distance old if among the seven. For every remaining point $y$, at least six of its distances to the eleven are old, or at least six are new. Among those six there is a triple noncollinear after reduction. The coordinates of $y$ are determined by that triple, either from three old labels or as a circumcenter. In both cases the inverse Gram formula has unit denominator at the chosen modular evaluation. This gives simultaneous reduction, including the eighth length. For points originally constructed with square roots, fix a common lift of the reduction as on page 17. Differences of squared distances give the reduced coordinates in the anchor basis. All quantities we use are in the prime field.
+
+If three new entries occur, the corresponding triple is noncollinear even after reduction. Otherwise three different collinear points would have equal squared distance from a finite center. On their line the squared distance is quadratic with nonzero leading term since every pair has nonzero squared distance. If fewer than three new entries occur, there are at least nine old ones. Thus we can enumerate with all circumcenters and a triple cover of the nine-subsets.
+\newpage
+\parthead{27 \quad / \quad ELEVEN POINTS}{When the last length collapses}
+\lead{Injectivity.} Discard vectors equal to an anchor row and identify equal vectors in the second search. We justify both steps. If all actual squared distances have nonzero images, equal vectors would give zero mutual squared distance after reduction, which is impossible.
+
+The only remaining case is that the eighth length reduces to zero. Equality of two vectors then identifies exactly the same new entries and the same old labels at the remaining positions, since the seven old residues are nonzero and distinct. The actual distance vectors agree and therefore give the same point. If a vector equals an anchor row, it differs from zero in ten positions. The corresponding ten old distances agree exactly with those of the anchor, including at a noncollinear triple. This forces coincidence with the anchor. Thus a distinct point is never lost.
+
+\lead{Second search.} Enumerate six additions from the reduced vectors, allowing at most eight residues over all pairs. Compute their mutual squared distances as on page 7. Reject leaves with $M<7$ by that page's multiplicity test. When eight residues are present, reject also a point with only old entries to the eleven, since it would produce a twelve-set with seven lengths containing our initial eight anchors. This is excluded by page 25. The latter test is disabled when the eighth length has merged with an old one.
+
+\[
+\begin{array}{c|rrr}
+ &\text{nine-point witness}&\text{second searches}&\text{survivors}\\\hline
+ \text{fixed}&5\,969&3\,413&0\\
+ \text{families}&169&127&0
+\end{array}
+\]
+The extra calculation is in \texttt{mod11.py}, invoked by \texttt{eight\_ext.py}. These deductions apply to the seventeen-point problem with the stipulated multiplicities. They do not classify arbitrary eleven-point sets.
+\newpage
+\parthead{28 \quad / \quad CIRCLES}{Eleven concyclic points are impossible}
+Assume $n=17$ or $18$ and only one rare distance. There are eight lengths. Suppose eleven points lie on a circle, with angles $A$ in the additive circle group. Then $T=A-A$ has at most seventeen elements. Let $H$ be its stabilizer under translation. This subgroup is finite, since adding any of its elements to zero gives a member of $T$. By \href{https://arxiv.org/abs/1303.3539}{Kneser's addition theorem},
+\[
+ 17\ge |T|\ge 2|A+H|-|H|.
+\]
+Writing $h=|H|$, first $h\ge5$. For $h=5$ the right side is at least 25, and for $6\le h\le10$ it is at least $3h\ge18$. Thus $h\ge11$, and $A$ lies in a single coset, since two would again require at least $3h$. Orders eleven through thirteen give at most six distances on nine points and are excluded.
+
+For each of the four remaining orders, every original chord length occurs on the selected eleven points. Indeed a translate of eleven vertices in a group of order at most seventeen must meet the original eleven. Run the circle test on page 24 using the appropriate number of old lengths and eleven anchors. Every required old subset contains a good triple. The counts below are checked for every dihedral representative.
+\[
+\begin{array}{c|r|r|r}
+ k&\text{representatives}&\text{old lengths}&\text{candidates per set}\\\hline
+ 14&16&7&4\\
+ 15&56&7&5\\
+ 16&147&8&5\\
+ 17&392&8&6
+\end{array}
+\]
+Only the final row can reach seventeen. There all six omitted vertices already qualify, exhausting the list by injectivity. The full regular 17-gon has every distance rare. This proves the exclusion. The calculation uses \texttt{circle11.py}.
+
+\newpage
+\parthead{29 \quad / \quad ENDPOINTS AT ORDER EIGHTEEN}{Enumerating the diameter graphs}
+Return to the notation of page 26. The number $m$ of endpoints is between eleven and fifteen. Number them counterclockwise. Every diameter joins vertices separated by at least five steps in either direction. Indeed its two endpoints and the vertices strictly on one arc cover all diameters, since any disjoint diameter crosses it. Four or fewer steps would give a cover of at most five.
+
+\lead{Enumeration.} Start with all chords of step at least five. Select them in increasing lexicographic order, retaining only later chords meeting each selected one. Prune if even all available endpoints cannot complete the vertex set. Each time all vertices are incident, record the graph if its edge bit mask is minimal under cyclic shifts and reflection, and keep searching for supersets. Find the independence number by branching on inclusion of a vertex, removing its neighbors on inclusion. Keep exactly those graphs of independence number $m-6$. The counts are
+\[
+\begin{array}{c|rrrrr}
+ m&11&12&13&14&15\\\hline
+ \text{graphs}&1&45&269&1\,107&3\,387.
+\end{array}
+\]
+Let $\mathcal B$ be all independent endpoint sets of size $m-6$. For each $B\in\mathcal B$, the set $B\cup C$ is a diameter-free twelve-set. Every eight of its points must see the unit distance.
+
+\lead{Capacity of a half-lens.} For an independent set $S$ of endpoints in one half-lens after removing the long pair and its diameter neighbors, define
+\[
+ f(S)=\begin{cases}
+ 7-|S|,&S\subseteq B\text{ for some }B\in\mathcal B,\\
+ 8-|S|,&\text{otherwise}.
+ \end{cases}
+\]
+There are at most $f(S)$ other points from $C$ in that half. Indeed, in the first case eight such points in total would contradict the preceding paragraph. In the second, nine would determine at most six lengths. Both use strictness on page 26.
+\newpage
+\parthead{30 \quad / \quad THE UNIT GRAPH}{Testing edges against the lens}
+For an endpoint pair $i,j$ outside the diameter graph, discard $i,j$ and all their diameter neighbors. The two boundary arcs split the remaining endpoints into sets $L,R$. If $ij$ is unit then $L,R$ are independent and
+\[
+ f(L)\ge0,\qquad f(R)\ge0,\qquad f(L)+f(R)\ge |C|.
+\]
+These are necessary since every point of $C$ remains. Only pairs passing these tests may have rank seven. Other nondiameters have rank at most six.
+
+For a unit pair $i,c$ with $c\in C$, discard $i$ and its diameter neighbors from the endpoint list. The ray from $i$ to $c$ divides the remaining list in cyclic order starting just after $i$ into a prefix $L$ and suffix $R$. Keep all splits into independent sets and all integers $k$ with
+\[
+ 0\le k\le |C|-1,\qquad
+ k\le f(L),\qquad |C|-1-k\le f(R).
+\]
+Here $k$ is the number of other points of $C$ preceding $c$ in angular order about $i$. In particular the number of distinct feasible $k$ bounds the number of unit neighbors of $i$ in $C$. Denote this bound by $h_i$.
+
+\lead{Collinearities.} For side tests only, choose a sufficiently small generic perturbation of the full set, keeping every nonzero orientation and the strict extremality of every endpoint. Distances and edge labels always refer to the original set. For an original collinearity either closed half-lens is available, so every strict separation required by a long pair survives this tie breaking. In particular the two sides of a ray from a hull vertex agree with a linear order in an angular interval of width less than $\pi$. The count of feasible positions remains an upper bound.
+
+Since there is no unit pair inside $C$, the number of endpoint pairs still permitting rank seven plus $\sum_{i\in E}h_i$ must be at least nineteen. This test is also applied as rank intervals shrink.
+\newpage
+\parthead{31 \quad / \quad LOGICAL CONSTRAINTS}{The small endpoint sets}
+For $11\le m\le13$ the verifier introduces Boolean variables for unit pairs and signs of oriented triples. The following necessary conditions are imposed before assigning the other ranks.
+
+\lead{Signs and pairs.} Increasing triples of endpoints are positive. Permuting a triple acts by the sign of the permutation. At each endpoint the order of all other rays has no directed triangle. For a proposed unit pair discard its endpoints and their diameter neighbors. Every remaining pair of length at least one must straddle its line. For a unit contact with $C$, require one of the splits on page 31, with the specified signs and number of preceding points. Enforce the bounds $h_i$, the unit-pair exclusions and the lower bound of nineteen unit pairs.
+
+Every eight points of $B\cup C$ for $B\in\mathcal B$ contain a unit pair. Every nine points avoiding the diameter also contain a unit pair. Two points with two common unit neighbors cannot have both their own separation and the neighbors' separation at most one, since the squared separations sum to four. For each arc comparison on page 22, the top two ranks already force a sign whenever at least one of the two entries is among these ranks. A nonnegative forced sign cannot precede a nonpositive one.
+
+\lead{Order of contacts.} Call an endpoint active here if it has a unit neighbor in $C$. All endpoints lie in the intersection of the closed unit disks about $C$, and active ones are on its boundary. Their boundary order agrees with their convex order. For fixed $c\in C$, the part of this boundary on its unit circle is a connected arc, possibly empty or a point. Each other disk restricts it to a circular arc of length less than $\pi$, and such arcs have connected intersection. Hence among four active endpoints in cyclic order, $c$ cannot touch just the first and third or just the second and fourth. Finally label $C$ in order of first contact with the indexed endpoints, breaking ties arbitrarily and placing unused labels last. This loses no possibilities.
+\newpage
+\parthead{32 \quad / \quad CERTIFICATION}{Combining ranks and unit pairs}
+The sign restrictions are encoded in \texttt{long\_pairs.py}. Boolean cardinalities use direct subset clauses for small bounds and a sequential counter otherwise. All constraints are necessary, so an unsatisfiability verdict closes a branch. A satisfying assignment is only permission to continue. The computation trusts the Boolean solver and the exact arithmetic libraries. It is not a formalization in Lean.
+
+For each remaining graph initialize rank eight on diameters and the intervals on page 31 on the other pairs. Where the Boolean test applies, remove rank seven or require it when the opposite choice is unsatisfiable. At every node test the forced unit and nonunit assignments together. Apply the interval, same-side and Gram rules on pages 22--23 with eight gaps, requiring all eight ranks on each thirteen-subset. The circle stopping threshold is eleven for thirteen endpoints and twelve for fourteen or fifteen. Page 29 excludes both. A fully assigned surviving leaf would stop the program with an error.
+
+\[
+\begin{array}{c|r|r|r}
+ m&\text{graphs}&\text{graphs entering rank search}&\text{rank nodes}\\\hline
+ 11&1&0&0\\
+ 12&45&0&0\\
+ 13&269&24&603\,741\\
+ 14&1\,107&1\,107&5\,045\\
+ 15&3\,387&3\,387&3\,387
+\end{array}
+\]
+The larger two rows omit the Boolean stage. Every branch is excluded. Thus every eighteen-point planar set determines at least two rare distances. The argument depends on the earlier finite results and the two external classifications identified on pages 1 and 10. It does not settle the unrestricted assertion.
+
+\lead{Reproduction.} Use the commands on page 24 and run \texttt{circle11.py}. With python-sat 1.9.dev26 (CaDiCaL 1.9.5) and python-flint 0.9.0 run \texttt{endpoints18.py} once for each integer 11 through 15 as first argument. An optional pair of indices selects a half-open range of the ordered graph list. The four ranges used at thirteen have cut points $0,59,70,120,269$.
+
+\newpage
+\parthead{33 \quad / \quad SEVENTEEN POINTS}{Two types of unit pair}
+Assume now that seventeen points have just one rare distance. Keep the notation of pages 26 and 30. Write $d$ for the number of diameters, $u$ for the unit count and $\tau$ for the minimum diameter cover size. By pages 11 and 24, $5\le\tau\le6$. There are six further lengths, each used at least eighteen times, so
+\[
+ 18\le u\le {17\choose2}-6\cdot18-d=28-d,\qquad d\le10.
+\]
+The diameter graph bound gives $2\tau-1\le m\le15$. Use chords of step at least $\tau-1$ and repeat page 30 with independence number $m-\tau$, discarding graphs once they exceed ten edges. The counts are
+\[
+\begin{array}{c|rrrrrrr}
+  m&9&10&11&12&13&14&15\\\hline
+  \tau=5&1&22&85&214&281&196&57\\
+  \tau=6&-&-&0&30&98&179&133
+\end{array}
+\]
+Each maximum independent endpoint set together with $C$ has eleven or twelve points. Every eight of them must see the unit length by pages 25 and 27. Thus the same function $f$ and the same split tests apply, now with $|C|=17-m$.
+
+\lead{A unit pair within $C$.} Its endpoints are both extreme, giving $m\le13$. The other fifteen points split into sides of eight and seven by page 26, assigning a point on the line to either side. All diameters go across, so each side has at least $\tau$ diameter endpoints. If $m=2\tau$, remove the $\tau$ endpoints on the seven-point side. This gives at least eleven diameter-free points containing the eight on the other side, which miss the unit distance. This is impossible. Hence $2\tau+1\le m\le13$.
+
+When $m\ge12$, insert the two designated points into the cyclic order of $E$ in all possible positions, requiring every diameter to cross their chord. Assign the chord rank seven and allow ranks one through seven on other new pairs. Apply the rank tests of page 33, stopping at eleven concyclic points. The three rows $(\tau,m)=(5,12),(5,13),(6,13)$ give respectively $647,1090,365$ insertions and $3129,1090,365$ nodes. None survives.
+\newpage
+\parthead{34 \quad / \quad SEVENTEEN POINTS}{Additional constraints on unit contacts}
+For $m\le13$ with no unit pair in $C$, and for the remaining case $(5,11)$ with such a pair, apply page 32 with the new cardinalities. In the latter case designate the first two points in $C$ as a unit pair and sort only the others by first contact. Mark every point in $C$ incident to a unit pair in $C$. At most $15-m$ can be marked, since they are extreme. Enforce transitive ray order at marked vertices. All other long pairs disjoint from a unit pair within $C$ straddle its line. The signs along $E$ on either side of that line occur in consecutive blocks by convexity.
+
+\lead{An angular restriction.} Fix $c\in C$ with some unit neighbor in $E$. Consider directions from $c$ towards all such neighbors and towards $C\setminus\{c\}$. Each direction of the first kind has positive dot product with every direction of the second kind. Indeed $|e-c|=1$ and $|e-c'|\le1$ give
+\[
+ 2(e-c)\cdot(c'-c)\ge |c'-c|^2>0.
+\]
+Fix one direction of the second kind as angle zero. The first kind have extremes $-\pi/2<a\le b<\pi/2$. The second kind lie in $(b-\pi/2,a+\pi/2)$. The union fits in an open semicircle, as is seen by taking the smallest and largest actual angles. Thus the order on this collection has no directed triangle, also after sufficiently small generic perturbation.
+
+\lead{Further clauses.} Two distinct points have at most two common unit neighbors by circle intersection. Every thirteen points contain a unit pair. Within any diameter-free eleven points, every eight contain a unit pair. Conversely any eleven containing eight diameter-free points must contain a unit pair. Otherwise the eleven determine at most seven lengths, and the eight miss a further length, contrary to pages 19--24 and 27. The latter argument also works with arbitrary distinct labels in place of the two largest. It can therefore be used to prune rank intervals on $E$ whenever the indicated labels are both unavailable in the respective sets.
+\newpage
+\parthead{35 \quad / \quad SEVENTEEN POINTS}{The remaining diameter graphs}
+The Boolean test excludes all graphs through eleven endpoints, including the 85 with a designated unit pair in $C$ at $(5,11)$. This completes the proof that every unit pair meets $E$. With no such designated pair, the table gives the number passing the Boolean test and the status of the subsequent rank search.
+\[
+\begin{array}{cc|r|l}
+ \tau&m&\text{passing}&\text{rank search}\\\hline
+ 5&12&9&52\,111\text{ nodes, excluded}\\
+ 6&12&4&\text{excluded by page 37}\\
+ 5&13&36&440\text{ nodes, excluded}\\
+ 6&13&25&81\,070\text{ nodes, excluded}
+\end{array}
+\]
+At fourteen and fifteen endpoints omit the Boolean stage. For $\tau=5$ the two searches take 196 and 57 nodes. For $\tau=6$ they take 831 and 133 nodes. No leaf survives in these four searches. This leaves the three rows $(5,12),(6,12),(6,13)$ with 38 graphs before the additional tests on page 37.
+
+\lead{A restriction on all 38.} Each graph has between eight and ten edges and contains an induced matching of size at least three. The counts at eight, nine and ten edges are $1,9,28$. Check by counting edges and taking triples of disjoint edges whose six vertices induce just those three. If there are $r$ such disjoint diameters in an induced matching, two directions modulo $\pi$ have separation $\theta\le\pi/r$. Orient the corresponding vectors $v,w$ to make angle $\theta$. The two cross segments joining opposite ends have lengths at most one, and the difference of their consistently oriented vectors is $v+w$. Thus
+\[
+ D\cos(\pi/(2r))\le D\cos(\theta/2)=\tfrac12|v+w|\le1.
+\]
+In particular $D\le 2/\sqrt3$. No four-cycle of unit edges can occur. Its diagonals would have squared lengths adding to four, while $2D^2\le8/3$. This last observation does not enter the Boolean counts.
+
+\lead{Reproduction.} Run \texttt{test17.py} with $\tau,m$ for each populated row through $m=13$, adding \texttt{clean} for the extra $(5,11)$ test. For rank computations run \texttt{endpoints17.py} with $\tau,m$ and \texttt{ordinary}, or \texttt{clean} for the insertions on page 34. Optional fourth and fifth arguments give the start and exclusive stop of a graph range.
+\newpage
+\parthead{36 \quad / \quad SEVENTEEN POINTS}{A bound on unit neighbors}
+\lead{Lemma.} In the 38 graphs of page 36 each point has at most two unit neighbors in $E$. In fact only the two outermost unit neighbors in angular order can belong to $E$.
+
+Put the point at the origin. Any two unit neighbors have positive dot product since $D^2\le4/3<2$. Thus all of them lie in an arc of width less than $\pi/2$. Indeed, fixing one at angle zero puts all the others strictly between $-\pi/2$ and $\pi/2$, and the two extremes must themselves have positive dot product.
+
+Suppose $A,B,C'$ are three neighbors in order, with $B\in E$. Take a diameter partner $F$ of $B$. It is not the origin. The vector $-F$ has at least as large a dot product with $B$ as with either $A$ or $C'$, because $|F-B|$ is maximal. Its direction lies between the bisectors of the successive angles at the origin. Explicitly, in coordinates with $B=(1,0)$ and angles $-a,0,b$, writing $-F=(p,q)$ gives
+\[
+ -p\tan(a/2)\le q\le p\tan(b/2),\qquad p>0.
+\]
+Consequently $-F$ has positive dot product with all three. They are all at distance strictly greater than one from $F$, hence all at distance $D$. Two circles with different centers cannot have three common points. This proves the lemma.
+
+\lead{Rank search.} For the 38 graphs impose this degree bound and the four-cycle exclusion. The four graphs at $(6,12)$ are now unsatisfiable. In the other two rows, break ties among shortest rank intervals by larger cyclic step, then lexicographically. Apply one extra test on any certified cyclic quadruple $A,B,C',D'$ in that order:
+\[
+ \operatorname{sgn}(AC'-BD')=\operatorname{sgn}(AB-C'D')\operatorname{sgn}(AD'-BC').
+\]
+Indeed for successive central gaps $a,b,c,d$ the difference of diagonal lengths has the sign of $\sin((a-c)/4)\cos((a+2b+c)/4)$, giving the formula by $a+b+c+d=2\pi$. Only forced signs are used. The stopping threshold remains eleven concyclic vertices.
+
+\lead{Conclusion.} All 25 graphs at $(6,13)$ and all nine at $(5,12)$ close with no surviving leaf. This proves the two-distance assertion for seventeen points and, together with the previous cases, for every order from five through eighteen. As on page 33 the result is computer-assisted.
+\newpage
+\parthead{37 \quad / \quad STRONGER CIRCLE TEST}{Ten points on a circle}
+We give a separate strengthening of page 29. In any seventeen- or eighteen-point set with eight distances in which every nine points determine at least seven, ten concyclic points force the full regular 17-gon. The proof is independent of the rank calculations. The polynomial argument below was developed with ChatGPT 6 Pro and checked separately in \texttt{circle10.py}.
+
+By Kneser's inequality on page 29, the stabilizer of $A-A$ now has size $h\ge3$. For $h=3,4$ the lower bounds are 21 and 20. For $6\le h\le9$ the bound is at least $3h$. Thus either the angles lie in a single coset of order 14 through 17, or $h=5$ and they fill two cosets. Again, smaller single cosets violate the nine-point condition.
+
+\lead{Regular parents.} As before all parent chord lengths occur. Any additional noncentral point sees an equal pair among ten, so lies on a reflection axis. Orient it and write $r\ne0$ for the signed coordinate, normalizing the circle radius to one. Set $a_j=2\cos(j\pi/h)$. The ten vertices give at least five different projections $a_j/2$ with indices of one parity in $0\le j\le h$. Since at most one new length is allowed, at least four distinct indices satisfy
+\[
+ 1-r^2+ra_j=a_b,\qquad b\in\{2,4,\ldots,2\lfloor h/2\rfloor\}.
+\]
+Two matches $(i,b),(j,c)$ give $r=(a_b-a_c)/(a_i-a_j)$. Enumerate all such choices with $i<j$ and $b\ne c$. In order of $h$, reduce at primitive $2h$-th roots in prime fields of orders $1000133,1000081,1000033,1000213$. All $a_j$ remain distinct. Discard a pair only if the first match fails or fewer than four indices of the given parity can match. Every remaining quotient equals $+1$ with even parity or $-1$ with parity $h\bmod 2$, verified over the rationals by reduction modulo $\Phi_{2h}$. Thus only parent vertices can be added off the center. The center uses a new distance for all four orders, leaving at most $15,16,16,17$ points respectively. Equality at seventeen forces the full polygon.
+\newpage
+\parthead{38 \quad / \quad TWO PENTAGONS}{Eliminating the continuous family}
+Write the two pentagons as $e^{\pm i\theta}\mu_5$ where $\mu_5$ denotes the fifth roots of unity and $0<\theta<\pi/10$. The endpoints are excluded by coincidence or the nine-point test. Put $F(x)=x^5-5x^3+5x$ and $L(y)=y^2-5y+5$. The seven old squared lengths are the distinct roots of $P=L(y)(F(y-2)+2\cos(10\theta))$, by $F(2\cos t)=2\cos(5t)$. A new point other than the center lies on a bisector. Its axis preserves one pentagon or interchanges them. Write $r$ for its signed coordinate and $x=y-1-r^2$.
+
+\lead{Preserving one.} Orient the axis toward a vertex. There are three distinct projections on that pentagon and five on the other, with no overlap by $0<2\theta<\pi/5$. Their squared-distance polynomial is
+\[
+ Q=(x^3+rx^2-3r^2x-2r^3)(x^5-5r^2x^3+5r^4x+2r^5\cos(10\theta)).
+\]
+All seven old lengths must occur, so $P\mid Q$. Divide the coefficients of $y^6,y^5$ in $Q\bmod P$ by $r-1$. The resulting polynomials in $r$ have absolute resultant $1280002500$. Hence $r=1$, an existing vertex.
+
+\lead{Interchanging them.} Rotate by a multiple of $2\pi/5$ to the real axis. Set $u=r^2$, $v=2r\cos(5\theta)$. Replace $P$ by $uP=L(y)[u(F(y-2)-2)+v^2]$. Among the five roots of $Q=x^5-5ux^3+5u^2x+u^2v$ at least four are old. Put $R=P\bmod Q$ using this rescaled $P$, and let $A,B$ be its coefficients of degrees four and three. Then $A=5u(u-1)^2(7u-3)$. At $u=3/7$, $B=-720/2401$, impossible. If $A\ne0$, $R\mid Q$, so
+\[
+ A^2Q-(Ay-5A(1+u)-B)R=0.
+\]
+After division by $u(u-1)^2$ its four coefficients in $y$ are quadratic or lower in $v$. Their matrix on $(v^2,v,1)$ has maximal minors with gcd $3125u^4(u-1)^3$. Thus $u=1$. Now $R=(v-2)(v+1)L(y)$, forcing $v=-1$ since $|v|<2$. Hence $r=-1$, $\theta=\pi/15$. Only the five points of the third pentagon coset can be added, giving at most sixteen points including the center.
+\newpage
+\parthead{39 \quad / \quad NINETEEN POINTS}{What survives two deletions}
+Suppose $X$ consists of nineteen points and has just one rare distance. It determines exactly nine distances. Indeed the counting bound gives at most nine, and the unique eight-distance extremizer on page 19 fails the multiplicity requirement. Denote the diameter by $D$, of multiplicity $d\ge2$, and the second largest distance by one. Page 9 of the accompanying finite-case note shows that every seventeen points retain all eight nondiameter lengths.
+
+Suppose $Y$ is a diameter-free seventeen-subset. Write $m_Y(l)$ for its multiplicity of a length $l$. Then
+\[
+ \sum_{l<D}(m_Y(l)-20)_+\le {19\choose2}-d-8\cdot20=11-d\le 9
+\]
+where the sum is over positive lengths in $X$. Each nondiameter length occurs at least twenty times in $X$, so its excess there is nonnegative and dominates its contribution in $Y$.
+
+\lead{A new use of the nine-point certificate.} For each seventeen-point leaf obtained from nine anchors on pages 13--18, let $s$ be the number of residue classes of squared distances and $m_v$ their multiplicities. The excess in $Y$ is at least
+\[
+ \sum_v (m_v-20)_+-20(8-s).
+\]
+Indeed splitting one count into two decreases the sum of positive parts by at most twenty. The check in \texttt{core\_ext.py} applies this test during \texttt{nine\_ext.py}. All the seventeen-point leaves give a lower bound strictly greater than nine. Thus every nine points of $Y$ determine at least seven distances. In the eleven-point test on pages 27--28, replace the rejection $M<7$ by the conjunction of $M<7$ and the displayed lower bound exceeding nine. All $3\,540$ second searches still close. Hence every eleven points of $Y$ with seven lengths retain them on every eight. This strengthening is optional for the argument below.
+
+\lead{Consequences.} Every thirteen points of $Y$ see all eight distances by the thirteen-point argument on pages 19--24. Also $Y$ cannot have ten concyclic points. Otherwise pages 38--39 give a regular 17-gon. An additional noncentral point in $X$ has an equal-distance pair among those seventeen vertices and is on a reflection axis. It gives at least nine projections with at most one new length. The four-match test on page 38 therefore still applies. Only the center can be added, too few points.
+\newpage
+\parthead{40 \quad / \quad NINETEEN POINTS}{A restriction on the unit graph}
+Let $e$ be the number of unit pairs in $Y$ and $b$ the number of these pairs meeting at least one of two specified points of $Y$. We claim that
+\[
+                         e+b\le18.
+\]
+The diameter of $Y$ is one. Its endpoint graph has minimum cover size $\tau\ge5$ since every thirteen points see all eight lengths. Thus $e-b\ge3$, proving the claim for $e\le10$. Otherwise let $m$ count its endpoints, so $m\ge e\ge11$ by the planar diameter bound. They are strictly convex. Sixteen or more are impossible by the equality cases on page 10 and the circle exclusion on page 40. If $\tau\ge7$, the classification on page 11 forces a 13-cycle or at least fourteen concyclic points, both impossible here.
+
+\lead{Computation.} For $\tau=5,6$ repeat the enumeration on page 34 without the ten-edge cap, treating unit pairs as the top rank. Retain graphs with $e\ge11$ from which two vertices can be deleted leaving at most $2e-19$ edges. This is necessary for $e+b\ge19$. The specified vertices can be taken among the endpoints by replacing any isolated vertex.
+\[
+\begin{array}{c|rrrrr}
+ m&11&12&13&14&15\\\hline
+ \tau=5&0&27&250&1\,105&3\,021\\
+ \tau=6&0&0&32&366&2\,095
+\end{array}
+\]
+Assign rank eight to the edges and the interval $[1,7]$ to all other pairs. Run the bisector, same-side and Gram rules on pages 22--23, with eight ranks. Use the cyclic sign test and branch order on page 37. Stop on ten concyclic vertices or if thirteen endpoints cannot realize all eight lengths. There are no Boolean restrictions on the second rank in this computation. All branches close, proving the claim.
+
+\lead{Reproduction.} Use \texttt{endpoints17.py} with arguments $\tau,m$ and \texttt{subset} for each entry. The computation uses the cover and incidence masks only. No lower bound on the frequency of the second rank within $Y$ is assumed.
+\newpage
+\parthead{41 \quad / \quad NINETEEN POINTS}{Four diameter endpoints are impossible}
+\lead{Claim.} Every counterexample with nineteen points has at least five diameter endpoints. In particular the diameter must occur at least three times.
+
+By page 1 of the finite-case note there are two disjoint diameter pairs. Suppose there are just four diameter endpoints, forming a set $E$. Let $C=X\setminus E$. There are two nonadjacent vertices of the diameter graph on $E$, since four equidistant points cannot lie in the plane. Adding these two points to $C$ gives a set $Y$ as on page 40.
+
+At least one unit pair lies in $C$ since every thirteen points of $Y$ realize the unit length. The strict half-lens argument on page 26 places the ends of each diameter on opposite sides of the line of that unit pair. Thus the four points split two and two. Only four pairs in $E$ can have length at least one. At least two of those are diameters.
+
+\lead{Choosing groups.} We can partition $E$ into two pairs $A,B$, each free of diameters, with at most one unit pair between $A$ and $B$. If there are at least three diameters, take the two sides of the line. If there are just two diameters, there are two partitions pairing one endpoint of each diameter with one of the other. Every nondiameter pair on $E$ is internal in one partition and across in the other. Since there are at most two unit pairs on $E$, one partition works.
+
+Write $a$ for the number of unit pairs within $C$ and $b_A$ for the number of unit pairs of $C\cup A$ meeting $A$, defining $b_B$ similarly. Apply page 41 to $C\cup A$ with specified pair $A$, then to $C\cup B$ with $B$. We obtain
+\[
+ a+2b_A\le18,\qquad a+2b_B\le18.
+\]
+Averaging gives $a+b_A+b_B\le18$. Including the possible unit pair between the groups gives at most nineteen unit pairs in $X$, contradicting the required twenty. This proves the claim. Configurations with more diameter endpoints remain unresolved.
+\newpage
+\parthead{42 \quad / \quad NINETEEN POINTS}{Every ten points see seven lengths}
+Continue to assume a nineteen-point counterexample with nine lengths. We now impose a restriction on the full set, without first making any deletions.
+
+\lead{Claim.} There cannot be ten points determining at most six distances. Use the same 228 tables as on page 5, allowing nine lengths rather than eight. If the ten anchors determine $s$ lengths, then $s=5$ or $6$. For a new point either there is a circumcenter triple or at least $10-2(9-s)$ of its entries are old. When every subset of this required size contains a good triple, the fixed triple test applies as before.
+
+For the remaining patterns use the bisector and circle test on pages 17--18. Ten entries in nine classes have a repetition. If no entry is old there are at most four classes, so one occurs at least three times, again giving a circumcenter. These are precisely the two conditions needed to carry the bisector test over to this setting. The verification of distinctness on page 18 applies verbatim with ten entries. Each new point now has a budget of $9-s$ new lengths. All pair checks retain this same total budget.
+
+\lead{Excess.} Enumerate nine additions. For residue counts $m_v$ in $k$ classes, use the lower bound
+\[
+                 \sum_v (m_v-20)_+ -20(9-k).
+\]
+It follows by the splitting argument on page 40, now including the diameter. That length contributes zero to the true excess. The other eight contribute exactly $11-d\le9$. In the calculation every leaf has lower bound greater than nine.
+\[
+\begin{array}{l|r}
+ \text{candidate entries, summed over input solutions}&6\,628\\
+ \text{nineteen-point leaves, with repetitions}&58\,015\\
+ \text{leaves passing the excess bound}&0
+\end{array}
+\]
+Run \texttt{core\_ext.py 19}. The no-argument calculation still gives the eight-distance result on page 7.
+\newpage
+\parthead{43 \quad / \quad NINETEEN POINTS}{At most ten points on a circle}
+For eleven angles $A$ on a circle, $|A-A|\le19$. Kneser's argument on page 29 gives stabilizer order $h\ge3$. Orders $3,4,5$ give lower bounds $21,20,25$. Orders seven through ten give at least $3h$. This leaves a single coset, or eleven points in two cosets of order six.
+
+\lead{Single coset.} By page 43 the parent order lies between fourteen and nineteen. All parent chords occur, and any noncentral addition is on a reflection axis. At least six projections occur, with at most $9-\lfloor h/2\rfloor$ new lengths. Thus page 38 applies using four matches, or five for $h=18$. The two extra primes in \texttt{circle10.py} are $1000081$ for eighteen and $1000199$ for nineteen. Every addition is on the circle or at its center.
+
+\lead{Two hexagons.} Normalize to radius one and take the two hexagons at angles $0,\delta$ modulo $\pi/3$, $0<\delta<\pi/6$. The regular dodecagon is excluded by page 43. One hexagon is full. All nine squared lengths are present, the distinct roots of
+\[
+ P=(y-1)(y-3)(y-4)(F(y-2)-t),\quad
+ F(x)=x^6-6x^4+9x^2-2,\quad t=2\cos(6\delta).
+\]
+An additional noncentral point is on a bisector axis. If it is an axis of one hexagon, take the other. If it interchanges the two, take either. In the chosen hexagon its direction makes angle $\phi$ with a vertex, with $z=2\cos(6\phi)$ and $t=z,-z$ or $z^2-2$, respectively for a vertex axis, an edge axis or an interchanging axis. It is not a symmetry axis of the chosen hexagon. Hence at least five distinct squared distances to its vertices occur.
+
+Writing $u$ for the squared radius of the added point and $x=y-1-u$, they are roots of $Q=x^6-6ux^4+9u^2x^2-u^3(2+z)$, by the sixfold cosine identity. Thus $\deg\gcd(P,Q)\ge5$.
+\newpage
+\parthead{44 \quad / \quad NINETEEN POINTS}{Elimination and the thirteen-point test}
+Put $R=P\bmod Q$ and let $A,B$ be its degree-five and degree-four coefficients. The common factor of degree at least five divides
+\[
+               A^2Q-(Ay-6A(1+u)-B)R,
+\]
+which has degree at most four in $y$. Hence every coefficient vanishes, even when $A=0$. In lexicographic order $z>u$, the last element of the reduced Gr\"obner basis of the coefficient ideal over the rationals is $(u-1)^4,(u-1)^3,(u-1)^4$ in the three respective cases. See \texttt{circle10.py}. Thus every noncentral point is on the same circle. In both cases on page 44, each length other than the radius occurs at most once per circle vertex on average over unordered pairs, since every vertex has at most two partners. This contradicts the frequency requirement.
+
+\lead{Thirteen points.} Suppose thirteen points determine at most seven lengths. By page 43 there are exactly seven. In the absence of a nine-point subset with at most six, pages 20--23 force eleven or twelve concyclic points, impossible. Otherwise fix nine such anchors. A tenth point must introduce every missing length among the seven by page 43.
+
+Apply the earlier nine-anchor test with budget seven, using the exact checks on page 20 before discarding candidates that fail to introduce every missing length. If the triple test does not suffice, nine entries in seven classes have a repetition, and with no old entries at most three classes remain. The bisector argument therefore applies. For families 520 and 124 the generic calculation on pages 14--16 now uses three and twelve old-entry triples respectively. No generic candidate survives. The finite counts are
+\[
+\begin{array}{c|rrr}
+ \text{input}&\text{factors}&\text{candidates}&\text{four additions}\\\hline
+ 4,5,6\ \text{fixed}&-&74+405+3622&1+87+1897\\
+ 520&207&41&0\\
+ 124&383&150&0
+\end{array}
+\]
+Each leaf has seven distinct residues and a ten-point subset missing one. This contradicts page 43. Run \texttt{nine\_ext.py 13}. Every thirteen points therefore see at least eight lengths. Any two distance graphs together require a cover of at least seven vertices, and any three require at least ten.
+\newpage
+\parthead{45 \quad / \quad TWELVE-POINT SUBSETS}{Extending a seven-distance set}
+Suppose twelve points $Z$ of the nineteen-point counterexample determine seven distances. If nine of them see at most six distances, use those as anchors as on page 45, this time adding three points. The generic counts there were zero, so the same specializations suffice. Each of the three additions must already introduce every missing label by page 43. Hence all seven squared lengths have different residues at a leaf. They are nonzero by direct check. Discard leaves with a ten-point witness. The remaining $2\,417$ labeled cases give 264 reduced tables after normalizing one squared length to one and permuting indices. Only equality of complete tables modulo the same prime is used to identify cases.
+
+\lead{The seven remaining points.} The 264 tables are all over prime fields. Each line contains at most five anchors after reduction, checked by vanishing of the two-vector Gram determinant. An added point has twelve distances to $Z$ with at most two new labels. We justify that its coordinates admit reduction in a field extending the chosen one.
+
+If two entries are old, project onto the line of their two anchors. The projection is determined over the localized coefficient ring, since their squared separation is a unit. The remaining signed coordinate, measured along a perpendicular vector of the same norm, satisfies a monic quadratic over this ring. Thus it admits reduction after an integral extension, simultaneously for all such points. If fewer than two entries are old, at least six are equal. Some three of those are noncollinear even after reduction, so the point is their circumcenter and admits reduction directly. These arguments use the same common choice of reduction as on page 17.
+
+Now either some new label occurs at least three times or at least eight entries are old. In the first case a triple with that label must stay noncollinear: three different points on a line with nonzero squared direction cannot be equidistant from a finite center, by the quadratic argument on page 27. In the second case every eight-set contains a good triple. Hence the reduced coordinates are actually in the original prime field and can be enumerated by the circumcenter and old-triple tests.
+\newpage
+\parthead{46 \quad / \quad TWELVE-POINT SUBSETS}{When two new lengths are available}
+\lead{Coinciding points.} Suppose two distinct additional points reduce to the same point. Their squared separation must be a new length reducing to zero. Since the old labels have distinct nonzero images, among all nine lengths there is at most one unordered pair of distinct labels with the same image. This is true whether one or both new labels reduce to zero.
+
+An anchor at unequal distances from these two actual points must realize this particular pair of lengths. There are at most four such anchors by intersecting circles in the two possible orders. All other anchors are on the actual perpendicular bisector. This is impossible since collinearity persists after reduction and the reduced tables have at most five on a line. If an additional point coincides after reduction with an anchor, apply the same argument to the other eleven anchors. Thus the search may identify equal vectors and remove the original anchor rows.
+
+\lead{Enumeration.} Extend the twelve-row reduced tables to nineteen points using the mutual distance formula on page 7. Impose the nine-length excess bound on page 43. When all nine residues occur, each added point must use a new label on the twelve anchors by page 45. No branch survives. For the square lattice exception $Q$ on page 25 the same test gives only five candidate points even before the mutual checks. Run \texttt{nine\_ext.py 12}, which calls \texttt{twelve\_ext.py}.
+
+\lead{Conclusion.} Every twelve-point subset with seven distances retains all seven on every eight points. Indeed a nine-point witness is now impossible, and the only other exception by page 25 is $Q$. In particular its diameter graph has cover number at least five and at least nine incident vertices. This restricts the seven-distance case without assuming it has been eliminated.
+\newpage
+\parthead{47 \quad / \quad NINE ENDPOINTS}{The pure nine-cycle}
+Consider a twelve-point set $Z$ as on page 47. If it has nine diameter endpoints, the cover bound on page 10 forces the pure nine-cycle. In fact the only case requiring more than four vertices on nine incident vertices is this odd cycle. Use the notation of pages 8--9 with $m=4$, allowing seven ranks. The diameter has step four. Number the sides by their initial index modulo nine, and let $z_i$ be their ranks.
+
+\lead{Comparisons.} The arc rule bounds each side rank by four and every nonside rank from below by two. Rank one has a matching of size two on these vertices, since no eight of the nine avoid it. Enumerate the nine side ranks up to rotations and reflection, imposing these conditions. For the chord from $i$ to $i+3$, the successive turns in the three-diameter formula on page 9 correspond to the sides $i-1$ and $i+3$. Indeed the diameter path has indices $i,i+4,i-1,i+3$. Its length decreases strictly in each of those two side lengths. Thus equal sorted pairs of side ranks give equal chords and a strict componentwise increase, allowing equality in one entry, gives a shorter chord.
+
+For the step-two chord starting at $i$, the two outer arguments in the formula for $F$ on page 9 correspond to sides $i,i+1$, and the middle argument to side $i+5$. With the outer pair fixed up to interchange the length decreases strictly in the middle argument. Neither calculation assumes that the side ranks use only two values.
+
+\lead{Enumeration.} Apply these comparisons after arc propagation. Reject a forced equality for disjoint intervals or a strict comparison when the lower bound on the smaller side is at least the upper bound on the larger. For ties in interval size branch first on step three, then step two, in order of the initial index. The ordinary seven-rank tests on pages 22--23 give
+\[
+\begin{array}{lr}
+ \text{side words passing initial tests}&985\\
+ \text{rank nodes}&11\,524\\
+ \text{complete assignments requiring extension tests}&4 .
+\end{array}
+\]
+\newpage
+\parthead{48 \quad / \quad AN EXTRA POINT}{A linear obstruction in degree three}
+In each of the four assignments the nine endpoints are $p_0,\ldots,p_8$. Write $d_{ij}$ for their squared distances, linear forms in the seven positive gaps. The matrix $G_{ij}=d_{0i}+d_{0j}-d_{ij}$ on the other eight vertices is twice a Gram matrix of rank at most two. Use \emph{all} its three-row, three-column minors, not only principal minors. Each gives a linear equation on the vector $v$ of all 84 cubic monomials in the gaps. Compute a rational basis $K$ for the kernel of this system and substitute $v=Kw$.
+
+An extra point $x$ is not a diameter endpoint. Assign its squared distances $r_i$ to the anchors successively from ranks one to six. Require every Gram equation of $x$ and three already assigned anchors. For faster rejection put
+\[
+ a=d_{01},\quad b=d_{02},\quad c=a+b-d_{12},\quad h=4ab-c^2.
+\]
+The first three anchors are noncollinear, so $h>0$. For $j\ge3$ put $p=a+d_{0j}-d_{1j}$ and $q=b+d_{0j}-d_{2j}$. Inverting the two-vector Gram matrix gives
+\[
+ h(r_0+d_{0j}-r_j)=(2bp-cq)(r_0+a-r_1)+(2aq-cp)(r_0+b-r_2).
+\]
+These too are linear equations on $v$. No approximation of the gaps is needed.
+
+\lead{Positivity.} Each coordinate of $v$ and each product of $h$ with one gap must be strictly positive. Restrict the corresponding linear forms to the solution space of the current equations on $w$ by exact row reduction. Reject a zero form, two negative multiples of one another, or a zero-dimensional solution space. These tests are sufficient for rejection whenever used. They need not identify every infeasible system.
+
+All four assignments admit zero additional distance vectors after these tests. This is already a contradiction since three further points are required. Run \texttt{cycle9.py}, which invokes \texttt{extension7.py}.
+\newpage
+\parthead{49 \quad / \quad THE UNIT GRAPH}{An eleven-cycle after two deletions}
+Let $Y$ again be a seventeen-point subset of $X$ without a diameter of $X$, as on page 40. An eleven-cycle of unit edges in $Y$ is impossible. Its vertices would be strictly convex and the eleven cycle edges would have step five. These are the only unit edges among those vertices, by the planar diameter bound.
+
+If the vertices missed a rank, they would see exactly seven lengths by page 43. Every eight would see all seven by page 40. The eleven-cycle calculation on pages 22--23 would put them on a circle, contrary to page 44. Thus the eleven vertices see all eight ranks of $Y$.
+
+\lead{Side ranks.} Use the comparisons of page 48 with the indices now modulo eleven. The arc test forces the side ranks $z_i$ to lie between one and four, and a nonside has rank at least two. Enumerate side words up to rotations and reversal with at least one entry equal to one. The step-four chord at $i$ has the two arguments $z_{i-1},z_{i+4}$ in the three-diameter formula. For step two the outer pair is $z_i,z_{i+1}$ and the middle term is $z_{i+6}$. Use the same strict comparisons as on page 48.
+
+For step three the diameter path has vertices
+\[
+             i,\ i+5,\ i-1,\ i+4,\ i-2,\ i+3.
+\]
+Its four successive turns are determined by
+$(z_{i-1},z_{i+4},z_{i-2},z_{i+3})$. Each pair of consecutive vectors has the same sense of turning, by convexity and step five. Thus identical lists, also up to reversal, give equal lengths of the sum of the five unit vectors. Only equality is used here.
+
+\lead{Enumeration.} Intersect intervals under the equalities and tighten bounds under the strict comparisons. Use the rank tests of pages 22--23 and 37, stopping at ten concyclic points by page 40. Break ties by steps four, two, three, then initial index. In \texttt{cycle11.py}, 413 side words reach the recursive search. All $1\,453$ nodes close without a surviving leaf. In particular, if the unit graph in $Y$ has cover number six, it has a matching of six by the argument on page 22 and the exclusion of cover number seven on page 41.
+\newpage
+\parthead{50 \quad / \quad TWO RADII}{Alternating pentagons cannot extend}
+Consider ten strictly convex points in cyclic order. Suppose their ranks, from a list of seven lengths, are as follows, allowing a shift of the numbering.
+\[
+\begin{array}{c|ccccc}
+\text{step}&1&2&3&4&5\\\hline
+\text{even initial vertex}&1&2&4&5&7\\
+\text{odd initial vertex}&1&3&4&6&7
+\end{array}
+\]
+We show that no eleventh point can be added using only the seven lengths.
+
+Rotation of the indices by two preserves the full distance table. It extends to a planar isometry, since the images of three noncollinear vertices determine the isometry and distances to those images determine every other image. Its order is five. Thus the vertices form two concentric regular pentagons. Equal adjacent sides put each ray halfway between consecutive rays of the other pentagon. Normalize the radii to $r<1$ and $1$. Strict convexity gives $r>c=\cos(\pi/5)$, the distance from the center to an outer side. The smallest length $s$ satisfies
+\[
+ s^2=1+r^2-2cr\ge 1-c^2,\quad s<r.
+\]
+Rank two is $2r\sin(\pi/5)>r$, so the center cannot be added.
+
+\lead{Bounding the radius.} An added point of radius $u$ has an outer vertex within $\pi/5$ of its opposite direction, so its distance to this vertex is at most $1+r\le2$, so $u<6/5$. A vertex of radius $v\in\{1,r\}$ lies within $\pi/10$ of its own direction. If $u\ge1/2$ the squared separation is at most
+\[
+             u^2+v^2-1.9uv < 0.34 < 1-c^2 .
+\]
+Indeed the maximum on $[1/2,6/5]\times[4/5,1]$ is at a corner by separate convexity, and $\cos(\pi/10)>0.95$. Thus $u<1/2$. All ten distances are below $3/2$, whereas rank five is $2r\sin(2\pi/5)>3/2$.
+
+\lead{Projection contradiction.} Only four lengths remain. A repetition on the outer pentagon puts the point on a symmetry axis. Orient it toward an outer vertex and use signed coordinate $t\ne0$. With $S=\{2,2\cos(2\pi/5),2\cos(4\pi/5)\}$ the two squared-distance sets are
+$1+t^2-tS$ and $r^2+t^2+rtS$. Each has size three, so at least two matches give $r$ as a ratio of two distinct positive differences in $S$. Their values in increasing order are proportional to $1,\varphi,\varphi^2$, with $\varphi=(1+\sqrt5)/2$. Hence $r\le1/\varphi<c$, impossible.
+\newpage
+\parthead{51 \quad / \quad SEVEN DISTANCES}{The larger endpoint sets}
+Return to a twelve-point $Z\subset X$ determining seven lengths. Recall that every eight points retain all seven by page 47. Let $m$ count the endpoints of its own diameter and $\tau$ the cover number of this diameter graph. We have $9\le m\le12$ and $\tau\ge5$. The case $m=9$ was excluded on pages 48--49.
+
+\lead{Eleven and twelve.} By the matching argument on page 22, $\tau\le6$ and the only possibility at $m=11$, $\tau=6$ is the pure eleven-cycle. Pages 22--23 already exclude it because every eight of these endpoints see all seven lengths.
+
+For the other cases generate graphs in cyclic order by the rule on page 30, using minimum step $\tau-1$ and no cap on the number of edges. Filter by the exact cover number. Assign rank seven to the edges and intervals $[1,6]$ to all remaining pairs. Apply the seven-rank tests on page 23, breaking ties by larger cyclic step and then lexicographically, and stopping at eleven concyclic points by page 44. The eight-point test is applied when fewer than twenty intervals remain undecided.
+\[
+\begin{array}{cc|rrr}
+m&\tau&\text{graphs}&\text{nodes}&\text{survivors}\\\hline
+11&5&98&477\,289&0\\
+12&5&330&2\,666&0\\
+12&6&45&20\,305&0
+\end{array}
+\]
+Run \texttt{seven\_endpoints.py} with argument 11 or 12. Counts in the program are cumulative over cover sizes at fixed order. Only $m=10$ remains.
+
+\lead{A circle test for ten.} If ten vertices of $Z$ lie on a circle, they determine exactly seven distances by page 43. In the Kneser calculation on page 38, $|A-A|\le15$ and the only possibilities are a regular parent of order fourteen or fifteen, or two pentagons. For a smaller parent the ten vertices would see at most six lengths. Both further points are subject to pages 38--39, since at most one new length is allowed there and here none is allowed. Every noncentral addition must lie on the same circle. This gives at least eleven points on a circle, contradicting page 44.
+\newpage
+\parthead{HULL BOUND \quad / \quad NINETEEN POINTS}{Counting the exposed vertices}
+Let $E$ be the endpoints of the diameters of $X$ and call a unit pair \emph{clean} if it avoids $E$. Let $H$ be the union of $E$ with all endpoints of clean pairs, and put $h=|H|$. The vertices of $H$ are extreme in $X$, since each lies on a circle containing $X$ in its closed disk and centered at the other endpoint. We have $h\le17$ by Altman's bound and Fishburn's equality cases at eighteen and nineteen, which would violate page 44.
+
+\lead{Outside contacts.} For $h\ge14$, each point outside $H$ has at most two unit neighbors. They necessarily belong to $E$. If the diameter graph contains an induced matching of size two, page 36 gives $D\le\sqrt2$. The proof on page 37 still works. The extreme angles of the unit neighbors are now separated by at most $\pi/2$. The direction of $-F$ lies strictly between the extreme directions, since it lies between the two internal bisectors. Thus all three dot products there are still positive.
+
+If there is no clean pair then $|E|=h\ge14$. There are at most eleven diameter edges, so two different nontrivial components already give the required induced matching. Otherwise fix a clean pair $xy$. Each diameter crosses it by the strict half-lens bound. The diameter graph is bipartite and hence a forest. If it has no induced matching of size two, the part with edges is connected and has no path of four edges. It is a double star, since page 42 gives two disjoint edges. The vertices in each class lie on the circle of radius $D$ about the central vertex of the opposite class.
+
+A point outside $H$ on the line $xy$ is interior to the segment and has no unit neighbor by strict convexity. Off that line, all its unit neighbors are on the opposite side, hence in one class. Its unit circle intersects the indicated radius-$D$ circle at most twice. This proves the bound in every case.
+
+\lead{Consequence.} Since $X$ has at least twenty unit pairs, $H$ spans at least $20-2(19-h)=2h-18$ of them. Their number is at most $31-d$ since the other seven frequent lengths account for at least 140 pairs.
+\newpage
+\parthead{ENDPOINT BOUND \quad / \quad NINETEEN POINTS}{At most fifteen diameter endpoints}
+If $|E|\ge16$ there can be no clean pair, since its two additional endpoints would give $h\ge18$. Now $H=E$. The component argument above gives an induced matching of size two, so the bound of two unit neighbors in $E$ applies to every point, including each vertex of $E$.
+
+\lead{Graphs.} Enumerate the diameter graphs on $h=16,17$ in cyclic order. Take all subsets of pairs covering the vertices, with every two pairs meeting at a vertex or crossing, up to dihedral symmetry. Require two disjoint edges and at most eleven edges. This uses the recursion of page 30 with no step restriction. There are $821$ and $385$ graphs, respectively.
+
+\lead{Unit assignments.} Give graph edges rank nine and other pairs intervals $[1,8]$. Propagate the arc comparisons. Select between $2h-18$ and $31-d$ unit pairs from those that can still have rank eight, retaining all forced pairs. Reject a selection of maximum degree greater than two. Set the upper bound to seven on remaining nondiameter pairs.
+
+\lead{Rank search.} Use the tests on pages 23 and 37 with nine gaps, breaking ties by larger cyclic step and then lexicographically. Stop at eleven concyclic vertices by page 44. When fewer than twenty pairs are undecided, require the union of possible ranks on every thirteen vertices to have size at least eight, by page 45.
+\[
+\begin{array}{c|rrrr}
+h&\text{graphs}&\text{unit assignments}&\text{nodes}&\text{survivors}\\\hline
+16&821&219&8\,539&0\\
+17&385&3&3&0
+\end{array}
+\]
+For reproduction, run \texttt{hullgraph.py} with $h$ as argument and then \texttt{hull19.py} with arguments $h$ and \texttt{pure}. The generator also writes graphs containing clean pairs. The second command in this mode ignores those graphs.
+
+Together with page 42 this gives $5\le |E|\le15$. It does not yet eliminate nineteen points.
+\newpage
+\parthead{MIXED CONTACTS \quad / \quad NINETEEN POINTS}{An exact restriction at two unit neighbors}
+The following refinement of the argument on page 37 came from the independent ChatGPT 6 Pro analysis. Assume the diameter graph contains two edges inducing a matching, so $D\le\sqrt2$. For $e\in E$ write $U_e$ for its unit neighbors in $E$ and $B_e$ for its diameter neighbors. If $U_e=\{a,b\}$ and a point $p\notin E$ has unit neighbors $e,f\in E$, then
+\[
+                  |U_e\cap B_f|=1.
+\]
+
+\lead{At least one.} By page 37 with its right-angle extension, $p$ lies strictly between $a,b$ on the short unit arc about $e$. If both $a,b$ were in the closed unit disk about $f$, then $p$ would be strictly inside it. Indeed, for the unit direction $z$ from $e$ the disk condition is $2z\cdot(f-e)\ge |f-e|^2$. This cuts out an arc shorter than a semicircle. It is strict between its endpoints. Thus at least one of the two distances to $f$ exceeds one.
+
+\lead{At most one.} If both equal $D$, the points $e,f$ lie on the perpendicular bisector of $ab$. For $s=|ab|$ their distances from the midpoint are $h_1=\sqrt{1-s^2/4}$ and $h_D=\sqrt{D^2-s^2/4}$. On opposite sides their separation exceeds $D$ since $h_1^2+h_D^2\ge D^2$ and both heights are positive. On the same side $e$ lies in the interior of triangle $abf$, impossible for a diameter endpoint.
+
+\lead{Both ends.} Suppose also $|U_f|=2$. Name the two forced contacts $a\in U_e\cap B_f$ and $b'\in U_f\cap B_e$. The four distinct points $e,f,b',a$ form an isosceles trapezoid, since the diameters cross and the opposite sides $ea,fb'$ are equal. Reflection exchanges $e,f$ and $a,b'$, and fixes $p$. Consequently
+\[
+ |ef|\,|ab'|=D^2-1,\qquad |pa|=|pb'|<1.
+\]
+The first identity is Ptolemy's theorem. The inequality follows from the two-neighbor bound at $p$. All such products share the same value, so a strict increase of one base forces a strict decrease of its partner. No computational result above depends on this refinement.
+\newpage
+\parthead{CLEAN PAIRS \quad / \quad NINETEEN POINTS}{Which unit neighbors can be internal?}
+Write $R=H\setminus E$ and let $J$ consist of all clean edges. Thus every vertex in $R$ has positive degree in $J$. Suppose first that $D\le\sqrt2$. For any center $x\in X$ the unit neighbors lie on an arc of width at most $\pi/2$. Each neighbor from $E$ must be an extreme of that list, by the argument on page 53.
+
+There is a second reason for being an extreme. Suppose $y\in R$ is internal and has a clean neighbor $z\ne x$. The two extremes are both at distance at most one from $z$, since $z\notin E$. The strict unit-arc inequality on the preceding page gives $|zy|<1$, impossible. It follows that
+\[
+\begin{aligned}
+  |N_1(x)\cap H|&\le 2 &&(x\in E),\\
+  |N_1(x)\cap E|+|\{y\in N_J(x):\deg_J(y)\ge2\}|&\le2 &&(x\in R).
+\end{aligned}
+\]
+Here $N_1$ denotes unit neighbors and $N_J$ neighbors in the clean graph. In particular an edge between two nonleaves of $J$ removes one possible contact with $E$ at each end.
+
+\lead{Without a bound on $D$.} For $x\in E$, the neighbors in $R$ alone are on a short arc, since they have pairwise distances at most one. The same strict inequality gives $|N_1(x)\cap R|\le2$. If there is a clean pair and the diameter graph has no induced matching of size two, the double star argument on page 53 also gives $|N_1(x)\cap E|\le2$. Indeed the opposite class is on a circle of radius $D$, which cannot coincide with the unit circle about $x$.
+
+\lead{A cover bound.} Deleting $E$ together with a minimum vertex cover of $J$ erases both largest lengths. Thus $|E|+\tau(J)\ge7$ by page 45. Since $J$ is bipartite by the two sides of any fixed diameter line (each clean pair crosses that diameter), it contains a matching of size at least $7-|E|$ whenever this quantity is positive.
+\newpage
+\parthead{TWO DELETIONS \quad / \quad ANY ORDER}{At most three edges short of the vertex count}
+Let $X$ now have any order $n$ with just one rare distance. Suppose two vertices $a,b$ cover the diameter graph, and put $Y=X\setminus\{a,b\}$. Normalize the second distance from the top to one. Write $M$ for the endpoints of unit pairs inside $Y$, $m=|M|$, $s=n-2-m$ and $e$ for the number of these pairs. Then
+\[
+              e\ge m-3,\qquad e\ge m-2\quad\text{if }|ab|\ne1.
+\]
+In particular, at most three connected components on $M$ are trees, since each component of a diameter graph is a tree or has exactly one cycle.
+
+\lead{Contacts in $M$.} Every point of $Y$ is within one of every other point of $Y$. Thus at most two vertices of $M$ can be at unit distance from $a$. Indeed any middle point on that unit arc has no unit neighbor in $Y$, by the strict arc inequality on page 55. The same holds at $b$.
+
+\lead{Coinciding contacts.} There is at most one common unit neighbor of $a,b$ in $Y$. If there were two, $x,y$, put $t=|ab|$. We would have $|xy|^2=4-t^2\le1$, so $t=D\ge\sqrt3$. In coordinates with $a,b=(\pm t/2,0)$, write $x,y=(0,\pm v)$ with $v>0$. Every point $(u,w)$ of $Y$ lies in both closed unit disks about $x,y$, hence
+\[
+ u^2+w^2+2v|w|\le 1-v^2=t^2/4.
+\]
+Its distance to either $a$ or $b$ is strictly smaller than $t$ by the triangle inequality, since equality requires coincidence with the opposite endpoint. This leaves only one diameter, impossible by the finite-case note.
+
+\lead{Counting.} On $Y\setminus M$ there are therefore at most $s+1$ contacts to $a,b$ in total. Consequently
+\[
+ n+1\le e+4+s+1+\mathbf1_{\{|ab|=1\}},
+\]
+which gives both bounds. In the case $e=m-3$, all inequalities are equalities. In particular $a,b$ form a unit pair, have a common unit neighbor in $Y\setminus M$, and each has two unit neighbors in $M$.
+\newpage
+\parthead{SEVEN DISTANCES \quad / \quad THE LAST MATCHING}{Five disjoint diameters}
+With ten diameter endpoints and cover number at least five the graph has a matching of five by the argument on page 22. Thus in cyclic order all five opposite pairs have rank seven. An additional diameter must cross the three matching edges disjoint from it, so its cyclic step is at least four. Initialize step-four ranks in $[1,7]$ and smaller steps in $[1,6]$.
+
+The arc rule forces rank one to occur only on sides. No two vertices cover all those sides, since the other eight vertices would miss rank one. By bipartiteness of the boundary cycle there are three disjoint sides of rank one. Up to rotations and reflection, this gives 63 masks. Each marks exactly those sides of rank one. Use the tests on page 52, now including the sign comparison of page 37 and stopping at ten concyclic points. The program uses zero-based mask indices and rotates mask 60 to start with its longest run of ones.
+
+\lead{Outcome.} Across all masks the search visits $2\,017\,278$ nodes. The only two complete rank tables left by the tests have ranks one, four and seven throughout steps one, three and five respectively. Steps two and four alternate between ranks two and three, and five and six, with their smaller ranks on the same initial parity. The two tables differ by shifting the initial vertex by one. Page 51 excludes even one more point, while $Z$ needs two. Run \texttt{seven\_endpoints.py 10}. The optional arguments $k,j$ retain just those masks of index $j$ modulo $k$, with $0\le j<k$.
+
+\lead{Conclusion.} By pages 43 and 47--52 and the last search, every twelve points in a nineteen-point counterexample determine at least eight distances. A cover of seven vertices for the union of any two distance graphs would leave twelve points avoiding both lengths. Thus
+\[
+             \tau(G_i\cup G_j)\ge8\qquad(i\ne j).
+\]
+In particular $|E|+\tau(J)\ge8$ in the notation of page 56.
+
+\lead{One fewer point.} In a diameter-free seventeen-subset $Y$, eleven points containing five disjoint unit pairs must see all eight ranks. Otherwise there are exactly seven by page 43, retained on every eight by page 40. Their unit graph has ten or eleven endpoints and cover number at least five. With eleven endpoints apply page 52. With ten, the same 63-mask search applies, since ten concyclic points are impossible by page 40 and the two alternating tables cannot extend by even one point. This proves the assertion.
+\newpage
+\parthead{THE REMAINING UNIT GRAPHS \quad / \quad NINETEEN POINTS}{Six disjoint unit segments}
+Suppose that two points $a,b$ cover all diameters of the nineteen-point set $X$. The other seventeen points $Y$ have eight distances. Every twelve of them see all eight by page 58. Thus a cover of the unit graph inside $Y$ needs at least six vertices. The upper bound on page 41 gives equality. Page 50 excludes the eleven-cycle exception, so there are six vertex-disjoint unit pairs.
+
+\lead{Deleting one endpoint.} Each eleven of these twelve endpoints contain five disjoint unit pairs and hence see all eight lengths, by page 58. In particular each rank on the twelve endpoints has cover number at least two. For rank one, the arc test on the six crossing pairs forces all its edges to be sides, so at least two disjoint sides must have rank one.
+
+\lead{Excluding the largest endpoint sets.} Write $m$ for the number of unit endpoints in $Y$. We know $12\le m\le15$. Repeat the computation on page 41 for $\tau=6$, this time taking every graph, including those that passed the incidence bound. With the thirteen-point test the two largest cases give
+\[
+\begin{array}{c|rrr}
+ m&\text{graphs}&\text{rank nodes}&\text{survivors}\\\hline
+14&1\,107&5\,077&0\\
+15&3\,387&3\,387&0
+\end{array}
+\]
+Run \texttt{endpoints17.py 6 14 all13} and \texttt{endpoints17.py 6 15 all13}. The proof of this table uses the thirteen-point test alone.
+
+\lead{What remains.} The unit graph in $Y$ has twelve or thirteen endpoints. Its number $e$ of edges satisfies $m-3\le e\le m$ by page 57. If $|ab|\ne1$ the lower bound is $m-2$. These constraints concern diameter graphs admitting a two-vertex cover. Counterexamples requiring larger covers are not excluded by this reduction.
+\newpage
+\parthead{UNIT PATHS \quad / \quad NINETEEN POINTS}{Excluding thirteen endpoints}
+Continue with the unit graph inside $Y$. The following comparisons also apply to incomplete diameter cycles. For each simple path $v_0,\ldots,v_k$ of unit edges, record the word of ranks of $|v_i v_{i+2}|$ for $0\le i\le k-2$. All triples of consecutive vertices turn in the same sense. Indeed $v_i v_{i+1}$ crosses $v_{i+2}v_{i+3}$, forcing the orientations of the adjacent triples to agree.
+
+\lead{Tests.} The word fixes the successive changes of direction up to simultaneous reflection. Thus equal words, including reversals, give equal endpoint distances. For words of length two, sorting the two entries and increasing them componentwise, strictly in at least one, strictly decreases the endpoint distance by page 9. For words of length three the same holds on increasing the middle entry with the outer pair unchanged up to order. The formulas also allow a turn parameter equal to $\pi/3$ by the same trigonometric identities and strict monotonicity on open intervals.
+
+Use these tests when all letters have singleton ranks. Intersect intervals for equal endpoint lengths and tighten bounds for strict inequalities before arc propagation. Break ties in interval width by the number of times a pair occurs as a letter in simple paths of at least three edges, counting a path and its reversal once. Prefer higher counts, then larger cyclic steps and then lexicographic order.
+
+\lead{Computation.} Among the 269 graphs of cover number six on thirteen endpoints the search used the following consecutive index ranges, starting at zero. The first two use page 41 with no incidence filter. The last uses the path tests and discards the twelve graphs in that range having fewer than ten edges by page 57.
+\[
+\begin{array}{c|lrr}
+\text{range}&\text{mode}&\text{graphs tested}&\text{nodes}\\\hline
+{[0,54)}&\texttt{all13}&54&63\,202\\
+{[54,241)}&\texttt{all12}&187&631\,204\\
+{[241,269)}&\texttt{paths}&16&25\,091
+\end{array}
+\]
+The last two modes require all eight ranks on every twelve points. Run \texttt{endpoints17.py 6 13} followed by the mode, start and exclusive stop. No leaf survives. Hence $M$ has exactly twelve points and the six disjoint unit pairs cover $M$.
+\newpage
+\parthead{TWELVE UNIT ENDPOINTS \quad / \quad NINETEEN POINTS}{Testing six opposite pairs}
+The remaining graph on $M$ has $9\le e\le12$. Number the vertices in cyclic order starting at zero. The perfect matching must consist of opposite pairs $i,i+6$, since each segment crosses the other five. By page 58 every eleven endpoints realize all eight ranks.
+
+\lead{Products.} Two matched segments are the diagonals of a convex quadrilateral. If two opposite sides are equal to $z$, the quadrilateral is cyclic by page 23. Its remaining side lengths $x,y$ satisfy
+\[
+                            xy+z^2=1
+\]
+by Ptolemy's theorem. Take any two such formulas $xy+z^2=uv+w^2$. If the ranks force $z\ge w$ and $x\ge u$, then $y\le v$, strictly if either comparison is strict. We use these interval bounds before the path tests on page 60. Only singleton equal sides give a formula. The letters here denote lengths, not squared lengths.
+
+\lead{Ordering the pairs.} The enumeration has 45 graphs. Seven have fewer than nine edges. Graph zero contains the unit cycle
+\[
+                 0,5,11,4,10,3,9,2,8,1,7,0
+\]
+and is excluded by page 50. For graph one use the branching order of page 60. For the rest, build up consecutive blocks of matching pairs. Among the twelve rotations and reversals of the six pairs, maximize lexicographically the sequence of edge counts induced by the first two, three, four, five and six pairs. Take the first maximizer in order of initial index, forward before backward.
+
+Test pairs of vertices by increasing later block index and within this by decreasing earlier block index. Ties use the path letter count, cyclic step and lexicographic order on page 60. Here take the first undecided pair in this fixed order, without sorting on interval width. This tends to complete small sets of four points early, making the Gram equations available. No possible rank is removed by the ordering.
+\newpage
+\parthead{TWO-VERTEX COVERS \quad / \quad NINETEEN POINTS}{Every seventeen points see nine lengths}
+Use \texttt{endpoints17.py 6 12 paths}. The computations can be split by appending the start and exclusive stop indices.
+\[
+\begin{array}{c|rrr}
+\text{range}&\text{graphs searched}&\text{rank nodes}&\text{survivors}\\\hline
+{[1,2)}&1&74\,235&0\\
+{[2,15)}&13&38\,013&0\\
+{[15,16)}&1&2\,697&0\\
+{[16,30)}&13&84\,105&0\\
+{[30,45)}&9&137\,704&0
+\end{array}
+\]
+The node counts include the roots. The twelve-point computation uses the eight-rank requirement on every eleven vertices from page 58. The search includes the strict sign test and the exact row tests with multiplication by a gap at a fully specified leaf. Stopping at ten concyclic vertices is justified by page 40.
+
+\lead{Conclusion.} All possible sizes of the unit endpoint set after deleting two vertices covering the diameters have now been excluded. Therefore the diameter graph needs a cover of size at least three. Every seventeen vertices of $X$ retain the diameter. By the three-disjoint-pair result on page 9 of the finite-case note they retain each of the other eight lengths as well.
+
+In particular, if $Z\subset X$ has at most eight distances then $|Z|\le16$. For at most seven distances the bound is eleven by page 58, and for at most six it is nine by page 43. These are restrictions under the one-rare-distance hypothesis. They do not assert that a nineteen-point counterexample exists.
+\newpage
+\parthead{ODD CYCLES \quad / \quad ANY ORDER}{Which vertices can meet a leaf?}
+Suppose the diameter graph of a counterexample has an odd cycle of length $r$. Label its vertices $v_i$ in \emph{cycle} order modulo $r$. Let $L_i$ be the leaves attached to $v_i$, and $k=\sum_i|L_i|$. All other points, forming a set $C$, are isolated in the diameter graph by the argument on page 22. There is no unit pair inside $C$, since the line through such a pair would force the odd cycle to alternate sides.
+
+\lead{Location of leaves.} The two cycle neighbors $v_{i-1},v_{i+1}$ are consecutive in the convex order of the cycle by page 8. Each leaf at $v_i$ lies between them on the short arc of radius $D$ about $v_i$. Indeed, deleting $v_i$ from the cycle leaves a path on $r-1$ vertices. The diameter to the leaf crosses every edge of the path, so the two open sides contain exactly $(r-1)/2$ cycle vertices each. This locates the leaf in the indicated gap of the convex order. Rays from $v_i$ preserve this order, and the two bounding rays are separated by at most $\pi/3$.
+
+\lead{Strict inequality.} If $p\in L_i$ and $x\ne v_i$ is within one of both bounding vertices, then $|xp|<1$. Translate $v_i$ to zero. On its radius-$D$ circle the condition $|x-z|\le1$ reads
+\[
+           2x\cdot z\ge |x|^2+D^2-1>0.
+\]
+It holds strictly between two distinct points where it holds weakly. Thus no leaf meets a point of $C$ at unit distance. A unit neighbor of $p$ must be a diameter neighbor of one of the bounding vertices. The only options are the two adjacent families $L_{i-1},L_{i+1}$ and the cycle vertices $v_{i-2},v_{i+2}$, since $|pv_i|=D$.
+
+\lead{The triangle.} Between two adjacent families there is at most one unit pair. For a fixed point of $L_{i+1}$ the farthest leaf of $L_i$ is the extreme toward $v_{i+1}$, by angular order at $v_i$. The angle to that fixed point increases strictly in that direction and stays below $\pi$. The reverse statement fixes the other leaf. For $r=3$, taking the three cycle vertices and one vertex per such pair therefore covers both largest lengths with at most six vertices. Page 58 rules this out for nineteen points.
+\newpage
+\parthead{ODD CYCLES \quad / \quad ANY ORDER}{Fewer leaves than cycle vertices}
+Assume $r=2h+1\ge5$. Among the diameter endpoints there are at most $r$ unit pairs. To prove this, for each index $i$ consider the pairs between
+\[
+        \{v_{i-1}\}\cup L_i\qquad\text{and}\qquad
+        \{v_{i+2}\}\cup L_{i+1}.
+\]
+These lists include all possible unit pairs involving leaves among the endpoints by the preceding page. A unit pair of cycle vertices must have convex step $h-1$, by strict increase of lengths up to step $h$ on page 8. These are exactly the pairs $v_{i-1}v_{i+2}$ since $3h\equiv h-1\pmod{2h+1}$.
+
+\lead{One maximum per index.} Number the convex positions of the cycle so that $v_i,v_{i+1},v_{i-1},v_{i+2}$ have positions $0,h,h+1,2h$, respectively. Leaves of $L_i$ lie between positions $h$ and $h+1$, and leaves of $L_{i+1}$ between $2h$ and $0$. At $v_i$ all points of the first list have radius $D$. For every point of the second list the greatest angular separation is attained uniquely at the first point of the first list in the indicated convex order. Conversely the last point of the second list is the unique farthest choice for every point of the first, by the rays at $v_{i+1}$. Since no pair between the lists is a diameter, only this unique maximizing pair can be unit.
+
+\lead{Counting.} Unit contacts from $C$ go only to cycle vertices. Their number is at most $|C|+r$ by the boundary-arc count on page 4 of the finite-case note, applied to the intersection of the $r$ closed unit disks about the cycle vertices. If this intersection contains at most one point the bound holds directly. Therefore
+\[
+                n+1\le r+|C|+r=n+r-k,\qquad k\le r-1.
+\]
+
+\lead{Five-cycle.} For $r=5$ there are at most four leaves. Their unit graph has no triangle, since edges go only between adjacent families of a five-cycle. It has a cover of size at most two, by leaving two nonadjacent vertices out if there are four. Adding the five cycle vertices covers the two largest lengths with at most seven vertices, contrary to page 58 for order nineteen.
+\newpage
+\parthead{NINETEEN POINTS \quad / \quad A DIAMETER BOUND}{Three directions suffice}
+There must be three disjoint diameters. In the bipartite case this follows by K\H onig's theorem from page 62. Otherwise the odd cycle has length at least seven by pages 63--64, and supplies three disjoint edges. Thus there are at least six endpoints. The only possible cycle lengths are seven, nine and eleven since $d\le11$.
+
+\lead{A common scale.} Put $x=1/D$. Order the three selected directions modulo $\pi$. They are distinct since disjoint diameters cross. For each of the three successive angular gaps $\theta$, orient the two vectors $v,w$ of length $D$ to make angle $\theta$. Two cross segments have consistently oriented vector difference $v+w$, of length $2D\cos(\theta/2)$, as on page 36. At most one of those segments can have length $D$, since there is no four-cycle of diameters.
+
+The three matching edges have at most two additional diameter edges on their six endpoints. Indeed their induced diameter graph has no cycle, as a cycle would need at least seven vertices. Thus for at least one gap both cross segments have lengths at most one, and for the others their lengths sum to at most $1+D$. Summing the gap bounds gives
+\[
+      2\arccos x+4\arccos((1+x)/2)\le\pi .
+\]
+This form of the simultaneous angular bound was suggested by ChatGPT 6 Pro. Equivalently, taking cosines after moving the first term and halving,
+\[
+            (x^2+2x-1)/2\ge\sqrt{1-x^2}.
+\]
+At $x=23/29$ this fails, since $29^4((x^2+2x-1)^2-4(1-x^2))=-5084$. By monotonicity
+\[
+                        1<D<29/23.
+\]
+
+\lead{Consequences.} The restrictions of pages 55--56 now apply unconditionally to a nineteen-point counterexample. In particular the induced matching of size two required on page 55 exists by the same six-vertex forest argument. No unit four-cycle is possible, since its squared diagonals would sum to four while $2D^2<4$.
+\newpage
+\parthead{NINETEEN POINTS \quad / \quad STATUS}{Excluding the eleven-cycle}
+If the diameter graph contains an eleven-cycle it consists of that cycle and eight isolated vertices, since there are at most eleven diameters. No two isolated vertices form a unit pair by page 63. Each has at most two unit neighbors by pages 37 and 65. At least $20-2\cdot8=4$ unit pairs must therefore lie on the cycle. All have convex step four by page 64.
+
+\lead{Rank test.} Use the eleven-cycle formulas on page 50, allowing nine ranks, with diameter rank nine and unit rank eight. We may relabel the smallest distance on the cycle as rank one even if some ranks of $X$ are absent, since only the ordering and the two largest ranks matter. Arc propagation forces the side ranks to lie in $[1,5]$ and the nonsides to have rank at least two.
+
+For each side word form the eleven sorted pairs of arguments of the step-four formula. Its strict decrease in each argument means that only componentwise minimal pairs can give rank eight. Require at least four occurrences of such pairs. If there is a single minimal pair type then all its occurrences must give rank eight. In every recursive call retain at least four intervals at step four that can still attain rank eight. Stop on eleven concyclic vertices by page 44. Run \texttt{cycle11.py 9}. In total $1\,608$ side words reach the search and $17\,522$ nodes are visited. No assignment survives.
+
+\lead{Remaining cases.} For a nineteen-point counterexample the diameter graph has at least three disjoint edges, between six and fifteen endpoints, and at most eleven edges. It is a forest or has one cycle of length seven or nine. In the seven-cycle case at least two and at most four leaves occur. Indeed deleting the cycle leaves twelve points, which must still realize the unit distance by page 58, and only two leaves can form such a pair there. In the nine-cycle case at most two leaves occur. These alternatives have not been exhausted.
+
+\lead{Scope.} The assertion for all $n\ge5$ remains open in this draft. The finite proof covers $5\le n\le18$. The accompanying power bound concerns the limit as $n$ grows and supplies no explicit threshold connecting the two results. The computations use the cited classifications and exact arithmetic. The manuscripts have not been independently refereed or formalized in Lean.
+\end{document}
