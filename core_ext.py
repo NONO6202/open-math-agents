@@ -37,7 +37,7 @@ def matrix(pat,L):
 def search(pat,sol,rootmod=rootmod,force_bis=False,order19=False,pivot=0):
     size={28:8,36:9,45:10,55:11,66:12}[len(pat)]
     assert len(pat)==size*(size-1)//2
-    assert not order19 or size==10
+    assert not order19 or size in (9,10)
     assert not pivot or size==9
     limit=9 if order19 else (7 if size==8 or pivot else 8)
     goal=19 if order19 else (pivot if pivot else 17)

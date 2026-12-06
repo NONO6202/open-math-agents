@@ -6,8 +6,12 @@ import flint
 import sys
 import json
 n=int(sys.argv[1])
-pure=sys.argv[2:]==["pure"]
-lo,hi=map(int,sys.argv[2:4]) if len(sys.argv)>2 and not pure else (0,999999)
+mode=sys.argv[2] if len(sys.argv)>2 and sys.argv[2] in ('pure','mixed','diam') else 'all'
+pure=mode=='pure'
+mixed=mode=='mixed'
+diam=mode=='diam'
+args=sys.argv[3:] if mode!='all' else sys.argv[2:]
+lo,hi=map(int,args) if args else (0,999999)
 assert 14<=n<=17
 V=range(n)
 E=list(combinations(V,2))
@@ -120,7 +124,8 @@ def rec(d):
                 if u.bit_count()>=8:break
             if u.bit_count()<8:stats['eight']+=1;return
     if not all(fixed):
-        i=min((i for i in priority if not fixed[i]),key=lambda i:d[i][1]-d[i][0])
+        i=next(i for i in priority if not fixed[i]) if clustered else min(
+            (i for i in priority if not fixed[i]),key=lambda i:d[i][1]-d[i][0])
         for v in range(d[i][0],d[i][1]+1):
             c=d.copy();c[i]=(v,v);rec(c)
         return
@@ -133,26 +138,50 @@ priority=sorted(range(len(E)),key=lambda k:-min(E[k][1]-E[k][0],n-E[k][1]+E[k][0
 
 
 minimum=2*n-18
+def reorder(d):
+    global priority
+    W=[]
+    def choose(i):
+        T=[d[edge(i,j)] for j in W]
+        return (sum(a==b for a,b in T),-sum(b-a for a,b in T),sum(d[edge(i,j)][0]>=8 for j in V if j!=i))
+    while len(W)<n:W.append(max((i for i in V if i not in W),key=choose))
+    priority=[edge(W[b],W[a])for a in range(1,n) for b in range(a-1,-1,-1)]
 def search(top,clean):
     A={x for p in top for x in p}
     def allowed(i,j):
         if i not in A and j not in A:return False
         return all(i in (a,b) or j in (a,b) or (a<i<b)!=(a<j<b) for a,b in clean)
+    small=mixed and any(len(set(p+q))==4 and sum(set(r)<=set(p+q) for r in top)==2 for p,q in combinations(top,2))
     d=[(9,9) if p in top else (8,8) if p in clean else (1,8 if allowed(*p) else 7) for p in E]
     if not arc(d):stats['initial_arc']+=1;return
     contacts=[k for k,(a,b)in enumerate(d)if b==8 and a<8]
     fixed=sum(a==8 for a,b in d)
-    if len(contacts)+fixed<minimum:stats['initial_count']+=1;return
+    threshold=minimum-(16-n if diam and not clustered else 0)
+    if len(contacts)+fixed<threshold:stats['initial_count']+=1;return
     stats['graphs']+=1
-    for k in range(max(0,minimum-fixed),min(len(contacts),31-len(top)-fixed)+1):
+    for k in range(max(0,threshold-fixed),min(len(contacts),31-len(top)-fixed)+1):
         for T in combinations(contacts,k):
             c=d.copy()
             for j in contacts:c[j]=(8,8) if j in T else (d[j][0],7)
-            if pure and max(Counter(x for p,t in zip(E,c) if t==(8,8) for x in p).values(),default=0)>2:continue
+            if (pure or diam) and max(Counter(x for p,t in zip(E,c) if t==(8,8) for x in p).values(),default=0)>2:continue
+            if mixed:
+                N=[set()for i in V]
+                for (i,j),val in zip(E,c):
+                    if val==(8,8):N[i].add(j);N[j].add(i)
+                if any(len(N[i]-A)>2 or len(N[i]&A)>2 for i in A):continue
+                if small and (any(len(N[i])>2 for i in A) or any(len(x&A)>2 for x in N)):continue
             stats['masks']+=1
+            if clustered:
+                if not arc(c):stats['n']+=1;stats['arc']+=1;continue
+                reorder(c)
             rec(c)
 G=json.load(open('hull%d.json'%n))
+if diam:
+    assert n in (14,15)
+    G=[(e,t) for e,t in G if not t]
 for ix,(e,t) in enumerate(G):
+    clustered=diam and ix>={14:494,15:1179}[n]
+    if mixed and not t:continue
     if not lo<=ix<hi:continue
     if pure and t:continue
     if ix%500==0:print('graph',ix,stats,flush=True)
