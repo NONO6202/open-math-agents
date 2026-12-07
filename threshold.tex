@@ -1,0 +1,126 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{ink}{HTML}{183653}
+\definecolor{sea}{HTML}{006862}
+\hypersetup{colorlinks=true,urlcolor=sea,pdftitle={An effective upper threshold for Erdos 132},pdfauthor={AI-assisted draft for NONO6202}}
+\makeatletter
+\def\@oddfoot{\small\sffamily\bfseries\color{sea}ERD\H OS 132\quad /\quad RESEARCH DRAFT\quad /\quad 8 DEC 2026\hfil\color{ink}\thepage}
+\let\@evenfoot\@oddfoot
+\makeatother
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
+\newcommand{\head}[2]{{\sffamily\bfseries\color{sea}#1\par}\vspace{2pt}{\LARGE\bfseries\color{ink}#2\par}\vspace{4pt}}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\begin{document}
+\head{01 \quad / \quad EFFECTIVE THRESHOLD}{A finite bound via conjugate rotations}
+{\small AI-assisted research draft for NONO6202. Independent checking is needed.\par}
+\lead{Proposed theorem.} Let $X$ be an $n$-point set in the Euclidean plane. A distance is rare if it occurs on between one and $n$ unordered pairs. Then
+\[
+ \boxed{\quad n\ge 2^{3600}\quad\Longrightarrow\quad
+ \text{at least two distances are rare.}\quad}
+\]
+This leaves a very large finite range open. The purpose of the bound is to give explicit constants in the large-order argument. The key step counts two conjugate motions by overlapping their sources and their targets simultaneously. It replaces a qualitative structural input with a finite pigeonhole argument. No computational search is used.
+\[
+ \rho=2^{-19},\qquad \eta=2^{-230},\qquad d=\rho^4/4=2^{-78}.
+\]
+Throughout, $n^{1/3}\ge2^{1200}>2^{37}\eta^{-5}$.
+
+\lead{Setup.} Suppose there is at most one rare distance. The diameter occurs at most $n$ times. Indeed as an unoriented projection axis makes a half turn, its unordered pair of unique extreme points changes at most once per convex hull edge, and each diameter occurs throughout an open interval of directions. The collinear case is immediate. Thus every other distance occurs at least $n+1$ times. Writing $q$ for the number of distances, pair counting gives $q\le n/2$.
+
+\lead{A large convex subset.} Scale the second-largest distance to one. Let $E$ be the diameter endpoints and $P$ the points outside $E$ with a unit neighbor. Each set separately is in strictly convex position. A diameter partner supplies an exposing disk for each point of $E$, and every unit witness supplies a disk containing $P$.
+
+There are at most $|P|$ unit pairs in $P$ by the diameter bound. Each vertex of $E$ sees at most two other vertices of $E$ at unit distance. Indeed three such targets $a,b,c$ in angular order about that vertex, taken as origin, lie in an open semicircle. A diameter partner $d$ of $b$ is nonzero and satisfies $d\cdot a,d\cdot c\ge d\cdot b$. Thus $-d$ lies between the two successive angular bisectors, strictly inside the cone on $a,c$. This contradicts extremality of the origin.
+\newpage
+\head{02 \quad / \quad INCIDENCES}{A quantitative bound for two angle sets}
+There are at most $|E|+|P|$ unit pairs between the sets when $|P|\ge3$. Intersect the unit disks centered at $E$. The intersection contains the polygon of $P$. Each disk contributes at most one connected arc or a singleton on the boundary, by intersecting short arcs on its circle. The nondegenerate arcs form a cyclic partition. Each junction contributes one incidence beyond the first and each singleton at most one more. This proves the count. For $|P|\le2$ use $2|E|$ instead. In either case $\max(|E|,|P|)\ge n/4$. Partition the directed polygon sides into four half-open quadrants. One consecutive run supplies a chain $B$ of size $m\ge n/16$ with all its forward chords strictly less than $\pi/2$ apart. Distances from each point increase strictly in either direction along the chain. Every subchain inherits this property.
+
+\lead{Cosine incidence bound.} We give constants for the translated-curve argument in Section 3 of the companion draft \emph{Rare distances in planar point sets}. For angle sets $U,V$ modulo $2\pi$, of sizes at most $n$ and with difference sets of size at most $2n$, the number of solutions in $U\times V$ to
+\[
+ \cos y=\alpha\cos x+\beta,\qquad \alpha>0,\quad(\alpha,\beta)\ne(1,0)
+\]
+is at most $2^{24}n^{8/3}/(|U||V|)$ when both sets are nonempty. Use the points $(U-U)\times(V-V)$ and the curves
+$\cos(y+t)=\alpha\cos(x+s)+\beta$ for $(s,t)\in U\times V$. Each solution gives $|U||V|$ labeled incidences by subtraction.
+
+\lead{Multiplicity.} With $X_1=e^{ix},Y_1=e^{iy}$ the untranslated equation becomes
+\[
+ X_1(Y_1^2+1)-\alpha Y_1(X_1^2+1)-2\beta X_1Y_1=0 .
+\]
+Its discriminant in $Y_1$ is the product of the two coprime quadratics $\alpha X_1^2+2(\beta\pm1)X_1+\alpha$. Both would have to be squares for the product to be a square, forcing the excluded parameters. The primitive equation is thus irreducible over the complex numbers. Translations rescale the variables, and comparing Laurent coefficients gives at most two labels per curve, with simultaneous shifts by $\pi$ possible only if $\beta=0$. Distinct curves meet at most nine times by B\'ezout. The same argument in $(s,t)$ gives at most nine curves through two points unless the points differ by $(\pi,\pi)$. Split the points into two classes avoiding those pairs.
+\newpage
+\head{03 \quad / \quad CIRCLES}{Excluding large circular subsets}
+\lead{Drawing the incidence graph.} For each class cut the torus to a square with cuts avoiding the points. Each curve splits into at most 64 simple arcs and isolated points. Indeed the two branches of the inverse cosine have at most four branch abscissas and the horizontal cut meets the curve at most twice. Cutting both graphs at these abscissas and at the vertical cut suffices. Discard incidences at the branch and cut points and at isolated points, at a cost of at most $64n^2$ incidences. Join consecutive remaining incident points on each open arc. This loses at most another $64n^2$ in passing to edges. No edge passes through another vertex of its class, and edge multiplicity is at most nine.
+
+Keep one edge per pair. There are at most $4n^2$ vertices and at most $36n^4$ crossings, since distinct curves meet at most nine times and at most two segments per curve meet at a point. Tangencies and multiple intersections may be separated locally, charging each pair of segments at most once per meeting. For $v$ vertices and $e\ge4v$ simple edges the crossing number is at least $e^3/(64v^2)$. Indeed in a minimum drawing adjacent edges need not cross, so retaining vertices with probability $4v/e$ and applying the planar bound after deleting one edge per crossing proves this inequality. Thus $e\le 64 n^{8/3}$. Accounting for both classes, labels and discarded incidences gives the bound $4(9\cdot64+128)n^{8/3}<2^{24}n^{8/3}$ before division by $|U||V|$.
+
+\lead{Spectra.} Suppose a circle contains $h\ge\eta n$ points. Use its center as origin. A positive radius with $a$ points gives angles with at most $2q+1\le2n$ differences by the chord formula. Pin a point on radius $s$ against all points of radius $r$ to obtain a spectrum of at least $(a-1)/2$ positive squared distances when the moving ring has size $a$. Spectra from different unordered pairs of positive radii satisfy the cosine equation on page 2 after rotating the angle sets. The excluded parameters would give equal sums of squares and products, hence equal unordered pairs. If each moving ring has at least $\eta n/2$ points, intersection size is at most $2^{26}\eta^{-2}n^{2/3}$.
+
+There are fewer than $\lceil4/\eta\rceil$ occupied positive radii. Otherwise pin one point of each of that many radii against the largest ring. The sum of spectrum sizes exceeds $n$, while even $10/\eta$ spectra lose at most $2^{33}\eta^{-4}n^{2/3}<\eta n/16$ in pairwise intersections.
+\newpage
+\head{04 \quad / \quad DISTANCE PROFILES}{Three anchors determine an affine map}
+Use a largest ring as the moving ring, of size $h$. Suppose there are $j\ge2$ positive radii, with second largest population $h_2$. Pin one point of each radius against the largest ring. If $h_2\ge h/2$, also use the diagonal spectrum of that second ring. Since
+\[
+ jh-(n-1)\ge h-h_2,
+\]
+the sum of the moving populations over the chosen spectra is at least $n-1+h/2$ in both cases. After allowing for omitted zeros and subtracting intersections the union has size at least $(n-1+h/2-j-1)/2-\eta n/16>n/2$.
+If there is just one ring, possibly with its center, each chord length occurs on at most $n$ ring pairs and only one length gains pairs through the center. There are at least $(n-2)/2$ chord lengths. Both cases contradict the hypothesis. Thus every circle has fewer than $\eta n$ points.
+
+\lead{Profiles.} In a subchain of size $l\ge100$, use all consecutive triples in forward order. For each observer in the subchain omit the triples containing it. On each side the sum of spans of the three ranks is at most $2q$, since each successive rank increment is used at most twice. Thus the combined span is at most $2n$. At least $l-5-2l/5\ge l/2$ triples have span at most $5n/l$. There are at least $l^2/2$ retained incidences. The three ranks are strictly increasing or strictly decreasing. Choosing the smallest, the two distinct positive offsets and the direction gives at most $(n/2)(5n/l)^2$ profiles. Cauchy yields at least
+\[
+                   l^6/(50 n^3)                                      \tag{1}
+\]
+ordered matches, allowing identical incidences.
+
+\lead{Affine constraint.} For two fixed ordered anchor triples $a_i,b_i$, equal profiles mean $|x-a_i|^2=|y-b_i|^2$ for $i=1,2,3$. Subtract the first identity from the other two. Both triples are noncollinear, so $y=F(x)=Ax+b$ for a fixed invertible affine map. Substitution gives
+\[
+                 Q(x)=|F(x)-b_1|^2-|x-a_1|^2=0 .
+\]
+If identically zero then $F$ is an isometry taking each $a_i$ to $b_i$, by the three polynomial identities. It preserves orientation by the common order of the triples. Otherwise the observers lie on a curve of degree at most two.
+\newpage
+\head{05 \quad / \quad CONIC TEST}{Applying the profiles on the conic itself}
+\lead{Claim.} No irreducible noncircular conic contains $l\ge\rho m$ points of $B$. Apply (1) to those points alone. If a fixed pair of triples provides at least five matched observers, then $F$ preserves the conic by B\'ezout, since the images are also on it. If $Q\ne0$, then $Q$ vanishes on the entire conic by the same five-point argument. The subtracted equations mean that all three polynomials
+\[
+                 |F(x)-b_i|^2-|x-a_i|^2
+\]
+are identical to $Q$. Now evaluate the $i$th one at $x=a_i$, which belongs to the conic. It gives $|F(a_i)-b_i|^2=0$. Hence $F(a_i)=b_i$ for all three anchors. Since the subtractions also give $A^{\mathsf T}(b_i-b_1)=a_i-a_1$, the two independent differences imply $A^{\mathsf T}A=I$. This forces $Q=0$ after all.
+
+A noncircular irreducible real conic with an arc has at most two direct symmetries. For an ellipse or hyperbola the center is fixed and its two principal axes are preserved, since the centered equation has nonzero constant and distinct quadratic eigenvalues. A parabola has a unique vertex and an oriented axis. Thus in the conic test at most $2l$ ordered triple pairs give five or more matches, each contributing at most $l$. The remaining pairs give at most $4l^2$ matches altogether. This contradicts (1) since $l\ge\rho m$ and $l^4\ge(\rho n/16)^4>300n^3$. Reducible quadratics meet the chain in at most four points. Together with page 4, every nonzero $Q$ permits fewer than $\rho m$ observers.
+
+
+\lead{Provenance.} Earlier work includes \href{https://github.com/rohanisgupta/erdos132-large-n}{Rohan Gupta's large-order argument} on rank blocks and affine maps, and the \href{https://erdosproblems.ai/wiki/research/erdos_132/short_incident_inverse}{short-incidence} and \href{https://erdosproblems.ai/wiki/research/erdos_132/circle_incidence}{translated cosine} arguments of Plasma AI. Earlier submissions on the growth direction include \href{https://github.com/lefttosolve2/open-math-agents/pull/164276}{164276}, \href{https://github.com/lefttosolve2/open-math-agents/pull/164533}{164533} and \href{https://github.com/lefttosolve2/open-math-agents/pull/167694}{167694}. This draft makes no priority claim. The argument below uses the correspondence between the centers of conjugate rotations to count overlapping matches with explicit constants.
+\newpage
+\head{06 \quad / \quad MANY OVERLAPS}{A dense family of rigid motions}
+\lead{The family.} Apply (1) to $B$. It gives at least $m^3/(50\cdot16^3)>2\rho m^3$ matches. Discard all pairs of triples with fewer than $\rho m$ matches, losing at most $\rho m^3$. Each remaining pair induces a direct isometry $g$ with
+\[
+                 \nu(g)=|\{x\in B:g(x)\in B\}|\ge\rho m.
+\]
+Each motion accounts for at most $m^2$ matches by the first anchor and observer. These motions form a set $G$ of size $s\ge\rho m$.
+
+\lead{Two multiplicity bounds.} Write $g(z)=a_g z+b_g$ in complex coordinates, $|a_g|=1$. For a fixed $a$, distinct translates of $aB$ share at most two points. Indeed rotate their translation to horizontal. Each match gives a section of the convex polygon with two vertex endpoints and the given positive width. Width is concave as a function of height. Three equal widths would force constant width and affine left and right boundaries between the extreme heights, excluding intermediate vertices.
+
+Consequently at most $2/d$ motions of a fixed rotation coefficient can have $\nu(g)\ge dm$ when $d^2 m\ge4$. For $j$ such motions the sum $S$ of their overlap sizes satisfies $S^2\le m(S+2j^2)$ by counting pairs through each point, and $S\ge jdm$. Hence $2mj^2\le 2S^2/(d^2m)\le S^2/2$, giving $S\le2m$ and $j\le2/d$. Here $m\ge n/16$ gives $d^2m\ge4$ and $d\rho^2m>2$. Also for fixed complex $z,w$, at most $32\eta m/\rho$ members of $G$ satisfy $g(z)=w$. Each has at least $\rho m-1$ other matches. For each source point other than $z$ the targets are on one circle about $w$ with fewer than $\eta n\le16\eta m$ points, and a single such match determines the motion.
+\newpage
+\head{07 \quad / \quad TWO PRODUCTS}{Counting conjugate motions}
+For $g\in G$ let $S_g=B\cap g^{-1}B$ and $T_g=gS_g$. Each rectangle $S_g\times T_g$ has size at least $\rho^2m^2$. Cauchy applied to their indicator sum on $B\times B$ gives
+\[
+ \sum_{g,h\in G}|S_g\cap S_h|\,|T_g\cap T_h|\ge\rho^4 m^2s^2.
+\]
+Set $U=gh^{-1}$ and $V=h^{-1}g$. Every common source gives a match for $U$, by starting at its image under $h$. Every common target gives a match for $V$, by starting at its preimage under $g$. Thus the sum with factors $\nu(U)\nu(V)$ is at least as large.
+
+\lead{Trimming.} Pairs with either factor below $dm$ contribute at most $dm^2s^2$. Pairs with equal rotation coefficients of $g,h$ contribute at most $2sm^2/\rho$ by page 6, less than $dm^2s^2$ since $s\ge\rho m$. The retained weight is therefore at least
+\[
+                2dm^2s^2\ge2d\rho^2m^4 .
+\]
+For a retained pair, $U,V$ are nonidentity rotations of the same angle with $Uh=hV$. Thus $h$ maps the center of $V$ to the center of $U$. Given $U,V$ there are at most $32\eta m/\rho$ choices for $h$ by page 6, and $g=Uh$ is then fixed.
+
+\lead{Summing the weights.} At each fixed angle the sum of $\nu(V)$ over motions with $\nu(V)\ge dm$ is at most $2m$ by the overlap estimate on page 6. Across all angles,
+\[
+ \sum_{\nu(U)\ge dm}\nu(U)\le\frac{2}{dm}\sum_{\nu(U)\ge 2}\nu(U)(\nu(U)-1)
+ \le \frac{4m^2}{d}.
+\]
+Indeed each pair of directed segments of equal positive length determines a single direct motion. There are at most $m^2$ source segments, with at most $2m$ possible target segments each by strict ordering along the chain. The retained weight is bounded above by
+\[
+ \frac{32\eta m}{\rho}\,2m\,\frac{4m^2}{d}=\frac{256\eta m^4}{\rho d}.
+\]
+Comparison forces $\eta\ge d^2\rho^3/128=2^{-220}$, contradicting $\eta=2^{-230}$. This proves the proposed threshold. \hfill$\square$
+
+\end{document}

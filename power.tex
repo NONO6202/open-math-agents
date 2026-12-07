@@ -1,0 +1,139 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{ink}{HTML}{183653}
+\definecolor{sea}{HTML}{006862}
+\hypersetup{colorlinks=true,urlcolor=sea,pdftitle={A stronger power bound for Erdos 132},pdfauthor={AI-assisted draft for NONO6202}}
+\makeatletter
+\def\@oddfoot{\small\sffamily\bfseries\color{sea}ERD\H OS 132\quad /\quad RESEARCH DRAFT\quad /\quad 8 DEC 2026\hfil\color{ink}\thepage}
+\let\@evenfoot\@oddfoot
+\makeatother
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
+\newcommand{\head}[2]{{\sffamily\bfseries\color{sea}#1\par}\vspace{2pt}{\LARGE\bfseries\color{ink}#2\par}\vspace{4pt}}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\begin{document}
+\head{01 \quad / \quad QUANTITATIVE ADDENDUM}{Counting rare distances in the plane}
+{\small AI-assisted research draft for NONO6202. Independent verification is needed.\par}
+Let $R$ count the positive distances determined by $n$ planar points that occur on at most $n$ unordered pairs. Put $K=R+1$. We propose
+\[
+ \boxed{\displaystyle K\gg \frac{n^{3/76}}{(\log(2n))^{1/4}}.}
+\]
+Constants are absolute. This addendum uses the circular incidence estimates from Sections 3--6 of the \href{https://github.com/NONO6202/open-math-agents/tree/ff1269797805ea1223ee976fa0a977a92082869d}{7 December research draft}, titled \emph{Rare distances in planar point sets}. It supplies no numerical threshold for $R\ge2$.
+
+\lead{Scope of the citation.} We use only the circle estimates in the earlier draft. Its page 3 invocation of a qualitative motion theorem uses an at-least convention for richness that differs from the cited formulation. We do not use that invocation or assume a large circle exists. On page 3 below we argue conditionally on its size. Our motion estimate uses the affine energy theorem directly on page 6.
+
+\lead{A bound for one of the longest distances.} Suppose $d$ has exactly $k-1$ distinct longer distances, $U$ is its set of endpoints and $e_d$ its multiplicity. We first prove
+\[
+                     e_d\ll |U|\,(k\log(2k))^{1/3}.\tag{1}
+\]
+Scale $d$ to one. Divide directions modulo $\pi$ into a fixed number of sectors. Rotate a most populous sector so its pairs point right with vertical displacement at most $1/10$. Use a half-open square grid of side $1/10$. Each source square has only a bounded number of possible target squares, and conversely. The total number of vertices counted over occupied square pairs is $O(|U|)$. Fix a pair with $e$ selected edges on $N$ points and $a=e/N\gg e_d/|U|$. Assume $a$ large. The left and right squares are horizontally separated, and all cross differences in height are at most $3/10$. At a given vertex all neighbors have distinct heights.
+
+\lead{Ordering.} For a right point $v$ put $F_v(y)=v_x-\sqrt{1-(y-v_y)^2}$. A left point $p$ is farther than one from $v$ precisely if $p_x<F_v(p_y)$. For $v$ higher than $w$, the difference $F_w-F_v$ is strictly increasing on the left height interval, by differentiation. If $v,w$ have a common left neighbor, every left point above that neighbor and at least one from $v$ is strictly farther than one from $w$.
+\newpage
+\head{02 \quad / \quad EXPANSION}{Two sets with every cross distance longer}
+Choose the least odd integer $s\ge\log_2(\log a)+2$. Put $t_i=\lfloor a2^{i-s}/8\rfloor$. From the selected graph $G_s$, for $i=s,\ldots,1$ remove at every vertex its $t_i$ highest and $t_i$ lowest neighbors simultaneously, or all if needed. Call the result $G_{i-1}$. At most $2N\sum_i t_i\le aN/2$ edges disappear.
+
+From any edge $p_0v_0$ of $G_0$, left point first, extend in two ways:
+\[
+ p_0,v_0,p_1,v_1,\ldots\quad\text{upward},\qquad
+ v_0,p_0,v_{-1},p_{-1},\ldots\quad\text{downward}.
+\]
+Heights on each side strictly increase on the first path and decrease on the second. At step $i$ use $G_i$. The preceding edge survived in $G_{i-1}$, leaving at least $t_i$ choices in the required direction. For any choices on the two paths, $|p_j-v_{-h}|>1$ for $j,h\ge1$. Start at $v_{j-1}$ with equality and apply the ordering on page 1 down to $v_{-h}$. The comparison points shared by consecutive right vertices are all below $p_j$.
+
+\lead{Collisions.} In each search keep one path per distinct current endpoint. Write $M_i$ for that count, $M_0=1$. Between sets of $x,y$ points there are $O((xy)^{2/3}+x+y)$ unit pairs. Indeed draw a path on each of $x$ unit circles through its incident points among the $y$ points, in circular order. There are at least the incidence count minus $x$ edges, multiplicity at most two by circle intersection, and $O(x^2)$ crossings. Apply the crossing lemma.
+
+The consecutive sets have at least $t_i M_{i-1}$ unit pairs. Even $t_1$ tends to infinity. Absorbing the linear term in $M_{i-1}$ gives
+\[
+ M_i\gg\min\{t_iM_{i-1},\ t_i^{3/2}\sqrt{M_{i-1}}\}.
+\]
+For $i\ge2$, $M_{i-1}\ge t_{i-1}\ge t_i/3$. Thus the first term is at least a constant times the second. Since $t_i\gg a2^{i-s}$, writing $L_i=\log M_i$ gives
+\[
+ L_i\ge L_{i-1}/2+(3/2)\log a-O(1+s-i).
+\]
+Starting with $L_1\ge\log a-O(s)$, the loss from $3\log a$ at the last step is $O(2^{-s}\log a+\sum_{j\ge0}(1+j)2^{-j})=O(1)$. Thus $M_s\gg a^3$.
+
+Every retained endpoint has a witness path. Comparisons hold for every pair of witnesses, so merging paths preserves the cross-distance property. The final sets are on opposite sides since $s$ is odd. For $k=1$ one such pair is already impossible. Take $b\asymp a^3$ points of each. By \href{https://annals.math.princeton.edu/wp-content/uploads/annals-v181-n1-p02-p.pdf}{Guth--Katz, Proposition 2.2}, applied to the union of both sets, Cauchy on cross pairs gives $b^4\ll(k-1)b^3\log(2b)$. Thus $b\ll k\log(2k)$, proving (1).
+\newpage
+\head{03 \quad / \quad PREPARATION}{Removing the large circles first}
+Assume $K\le n^{3/76}/(\log(2n))^{1/4}$, since otherwise the claim follows. The number $q$ of distances is at most $n/2+K$ by counting pairs. There are at least $K$ distances for large $n$ since two anchors give $n-2\le2q^2$. Choose one of the largest $K$ having more than $n$ pairs. Its endpoints lie within the first $K$ convex layers. Indeed if an endpoint survives $K$ rounds of deleting extreme points, replace it at each round in reverse order by a deleted vertex farther from its fixed partner. Strict convexity of squared distance guarantees each replacement, giving too many longer distances.
+
+By (1) one layer has $\gg n/(K^{4/3}\log(2K)^{1/3})$ vertices. Restrict to a consecutive chain whose forward edges lie in one sector of width $\pi/4$, losing only a constant factor by monotone turning. All forward chords lie in this sector, so distances along the chain increase strictly away from a fixed vertex in either direction.
+
+\lead{Inputs from the earlier draft.} For clarity the two estimates used here are the following. We use $R=o(n^{7/8})$ and $q\le n/2+o(n)$, both valid in the present range.
+\begin{itemize}
+\item Sections 3--5 give maximum circle size $h\ll n^{7/8}$.
+\item Section 6 bounds the number of concentric circles carrying between $u$ and $2u$ points by $O(\sqrt{n/u})$ for $u\ge T n^{3/4}$, uniformly in the center and for large enough absolute $T$.
+\end{itemize}
+\lead{Unequal sizes in Section 3.} For $v$ points and $N$ distinct translated curves, the same antipodal split and bounded label multiplicity give $I=O((vN)^{2/3}+v+N)$. Indeed discard branch and isolated incidences at cost $O(N)$, then join consecutive points on open arcs. Each class gives a simple graph with $I_{\rm class}\le9e+O(N)$ and $O(N^2)$ crossings. Either $e<4v$ or $e^3\ll v^2N^2$.
+
+\lead{Extending Section 5.} The earlier draft assumes $K\le n^{3/352}$, which need not hold here. Section 4 still gives $h\le n/2$ eventually, since the single-ring case gives linearly many rare distances. If $h>Cn^{7/8}$, the pinned spectra argument uses only $q\le n$ to give $k=O(n/h)$ occupied radii. Now $hR=o(h^2)$, so the weighted lower bound $(n+1-h)(\binom h2-hR)\gg nh^2$ remains valid. The same upper bound $O(h^{2/3}n^2+n^2)$ forces $h=O(n^{3/4})$, a contradiction. The one-band calculation in Section 6 needs only $q\le n$ and $u\ge Tn^{3/4}$.
+
+Every two circles carrying at least $Tn^{3/4}$ points must be concentric. Otherwise \href{https://arxiv.org/pdf/1308.0177}{Pach--de Zeeuw, Theorem 1.2} gives more than $n$ distances, taking $T$ large and discarding the at most two intersection points. Thus the total population of all such circles is
+\[
+       O\left(\sum_{u\text{ dyadic}}\sqrt{nu}\right)
+       = O(\sqrt{nh})=O(n^{15/16}).
+\]
+Delete their points from the chain. Since $15/16<18/19$, the remaining chain $P$ satisfies
+\[
+ m=|P|\gg n/(K^{4/3}\log(2K)^{1/3})\gg n^{18/19}.
+\]
+Every circle now meets $P$ in at most $B=Tn^{3/4}$ points.
+\newpage
+\head{04 \quad / \quad MATCHES}{From triples to direct motions}
+Take disjoint consecutive ordered triples of anchors from the first half of $P$, and observers from its second half. For each observer, the intervals of the three distance ranks of its triples are disjoint by strict ordering. Their total span is at most $q\le n$. Retain the $\gg m^2$ incidences of span $O(n/m)$, taking a sufficiently large constant. The first rank and two offsets give $O(n^3/m^2)$ possible distance profiles. Thus at least a constant times $m^6/n^3$ ordered pairs of incidences have equal profiles.
+
+\lead{Observer constraints.} For any two fixed anchor triples, equality of three squared distances determines the second observer as an invertible affine function of the first. Subtract the first equation from the other two and use noncollinearity. Substitution in the first equation yields a quadratic of degree at most two. If nonzero, it permits $O(n^{3/4})$ observers. Line components meet $P$ in at most two points each, a circle has at most $B$, and a noncircular irreducible conic has the same order of bound by \href{https://arxiv.org/pdf/1308.0177}{Pach--de Zeeuw, Theorem 1.1}, since $q\le n$. The total contribution is $O(m^2 n^{3/4})=o(m^6/n^3)$.
+
+If the equation vanishes identically, its quadratic part makes the map an isometry. The three distance identities then show that it maps corresponding anchors to one another. It preserves orientation since the triangles have the same cyclic orientation.
+
+\lead{Cutoff.} Discard each pair of triples providing fewer than $t_0=c_0m^4/n^3$ matches. Since there are at most $m^2$ such pairs, taking $c_0$ small leaves $\gg m^6/n^3$ matches. For a direct motion $g$, put $\nu(g)=|P\cap gP|$. Group the induced motions into bands $t\le\nu(g)<2t$ with $t=2^j t_0$, $j\ge0$. A motion pairs at most $\nu(g)$ triples by their distinct first anchors, and each pair contributes at most $\nu(g)$ matches. Writing $s_t$ for band sizes gives
+\[
+ m^6/n^3\ll\sum_t t^2 s_t,\qquad
+ t_0\gg n^{15/19},\qquad t_0\gg m^{5/6}.\tag{2}
+\]
+The last inequality follows from $n\ll m^{19/18}$.
+\newpage
+\head{05 \quad / \quad PACKING}{Controlling families of motions}
+For subsets of an $m$-point universe with pairwise intersection at most two and size at least $L=4\sqrt m$, their total size $S$ is at most $2m$. Indeed if there are $a$ sets, Cauchy applied to point degrees gives
+\[
+ S^2\le m(S+2a^2)\le mS+2mS^2/L^2.
+\]
+Identify a direct motion with its complex affine coefficients, $g(z)=az+b$, $|a|=1$.
+
+\lead{Vertical lines.} For fixed $a$, two distinct translates of $aP$ intersect in at most two points. To see this, rotate the given nonzero translation to horizontal. Its realizations are horizontal sections of the convex hull whose two endpoints are vertices and whose lengths agree. The section length is concave in height. If three heights have equal length, the length is constant between the extreme heights. The left and right boundary coordinates must then both be affine there, excluding intermediate vertices. Thus the intersections with $P$ satisfy the packing estimate. A vertical line has at most $V\le2m/t$ motions in the band.
+
+\lead{Nonvertical lines.} Such a line fixes $g(z)=w$. Call a circle rich if it contains at least $L$ points of $P$. Write $M(z)$ for the sum of the occupancies on rich circles centered at $z$. Applying packing to all rich circles gives $\sum_z M(z)\le2m$.
+
+Remove a motion if for some $z,w$ as above at least $t/2$ matches have positive radius with both source and target circles rich. There are at most $4m/t$ possible $w$, since $M(w)\ge t/2$. For fixed $z,w$, the number of such motions is at most $2BM(z)/t$. Each matched source has at most $B$ targets on its corresponding circle, and a single positive-radius pair determines the direct motion once $g(z)=w$. Summing over $z,w$ costs at most $O(m^2B/t^2)$ motions, even if a motion is counted repeatedly. The lost weight in (2) is
+\[
+                 O(m^2 B\log n)=o(m^6/n^3).
+\]
+For each remaining motion on a given line at least $t/2-1$ matches have positive radius with one circle below the richness threshold. There are at most $2Lm$ possible pairs for that line, summing one side over its radii and bounding the other by $L$. Its remaining population is therefore $H\ll m^{3/2}/t$.
+\newpage
+\head{06 \quad / \quad ENERGY}{The two sums give the same exponent}
+Let $G$ be a retained band of size $s$. For $u\in GG^{-1}$ let $r(u)$ count ordered pairs $g,g'$ with $g(g')^{-1}=u$. By \href{https://arxiv.org/pdf/2206.09740}{Mansfield--Passant, Theorem 4.1}, the affine-group energy satisfies
+\[
+ \sum_u r(u)^2\ll V^{1/2}s^{5/2}+Hs^2
+ \ll s^2\big((m/t)^{1/2}\sqrt s +m^{3/2}/t\big).
+\]
+The quotient counts have equal energy since $gh^{-1}=k\ell^{-1}$ is equivalent to $k^{-1}g=\ell^{-1}h$.
+
+For a positive length $d$, at most $2m$ directed pairs of $P$ have length $d$, by the order along the chain. Two ordered equal-length segments determine one direct motion. Counting those pairs of segments gives $\sum_{\nu(u)\ge2}\nu(u)(\nu(u)-1)\le2m^3$. Thus
+\[
+ \sum_{u\in GG^{-1}}\nu(u)^2\le4m^3+s^2.
+\]
+Count, for each source in $P$, the motions of $G$ sending it into $P$. Summing squares and extending to all overlapping target points gives
+\[
+ (ts)^2/m\le\sum_u r(u)\nu(u).
+\]
+Squaring and using Cauchy yields
+\[
+ t^4s^2\ll m^2(m^3+s^2)\big((m/t)^{1/2}\sqrt s+m^{3/2}/t\big).
+\]
+As $s\le m^2$ by the number of anchor pairs, the coefficient of $s^2$ on the right is $O(m^{7/2}t^{-1/2})=o(t^4)$ by (2). Indeed $m^{7/2}t^{-9/2}\ll m^{-1/4}$. Absorb it on the left. Separating the two terms gives $s\ll m^{11/3}t^{-3}+m^{13/4}t^{-5/2}$. Both weighted dyadic sums are geometric. Hence
+\[
+ \frac{m^6}{n^3}\ll\frac{m^{11/3}}{t_0}+\frac{m^{13/4}}{\sqrt{t_0}}
+ \ll m^{-1/3}n^3+m^{5/4}n^{3/2}.
+\]
+Either term implies $m\ll n^{18/19}$. Comparing with page 3 gives $K^4\log(2K)\gg n^{3/19}$, proving the proposed bound subject to the earlier inputs. A smaller absolute constant covers bounded orders.\hfill$\square$
+\end{document}

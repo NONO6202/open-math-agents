@@ -1,16 +1,28 @@
 # Erdős problem 132 · Rare distances in the plane
 
-**Partial results, 7 December 2026.** AI-assisted research draft for NONO6202. The all-orders question remains open. These manuscripts have not been peer reviewed or verified in Lean.
+**Research closed here on 8 December 2026.** These AI-assisted drafts for NONO6202 leave the all-orders question unresolved. They have not undergone peer review or full Lean verification.
 
 For a set of n distinct planar points, a distance is rare if it occurs on at least one and at most n unordered pairs. [Erdős problem 132](https://www.erdosproblems.com/132) asks whether there are always at least two such distances for n ≥ 5, and whether their minimum number tends to infinity.
 
-## Results
+## Proposed improvements
+
+**Explicit threshold for two rare distances.** The [seven-page argument](threshold.pdf) ([TeX](threshold.tex)) proposes that every set with n ≥ 2^3600 has at least two rare distances. [Rohan Gupta’s write-up](https://github.com/rohanisgupta/erdos132-large-n) gives 2^(2^(2^65536)). The improvement is the smaller sufficient threshold. The argument counts simultaneous overlaps of sources and images of direct motions. It leaves the intermediate finite orders unresolved.
+
+**Growth for arbitrary planar sets.** The [revised quantitative proof](power.pdf) ([TeX](power.tex)) proposes
+
+$$R(X)+1 \gg \frac{n^{3/76}}{(\log(2n))^{1/4}}.$$
+
+Here R counts rare distances. The [December 3 manuscript by jeanfelixM](https://github.com/jeanfelixM/open-math-agents/blob/62a493db51b5783323257537d4e127db59a72aec/research/erdos-132/dec-layers/rank-budget.md#L51-L57) gives the general comparison rate $n^{2/83}/\log(2n)$. The ratio of the two rates is $n^{97/6308}(\log(2n))^{3/4}$, which tends to infinity. This compares growth rates only. [Polynomial growth was already known in public submissions](https://github.com/lefttosolve2/open-math-agents/pull/167694#issuecomment-7356355200). We make no claim of priority.
+
+The revision spells out the endpoint recurrence, the unequal-size incidence estimate, the stronger hypothesis needed in the circle argument, and the energy absorption. It uses [Sections 3–6 of the earlier draft](erdos-132.pdf#page=4) with the qualifications on pages 1 and 3 of the revision. The qualitative citation on page 3 of the earlier draft uses a different richness convention and is unnecessary here.
+
+## Earlier work in this branch
 
 | Manuscript | Scope |
 | --- | --- |
 | [Finite orders and the 19-point extremizer](small.pdf) · [TeX](small.tex) | A computer-assisted argument through 18 points, using the previously treated cases through 10 and external classifications. Pages 19–24 give a uniqueness argument for the triangular-lattice hexagon among 19-point sets with at most eight distances. Pages 40–88 restrict the nine-distance case. |
 | [Diameter configurations](erdos-132-finite.pdf) · [TeX](erdos-132-finite.tex) | Excludes the case in which every two diameter pairs share an endpoint. The final page gives a matching condition on frequent distances. |
-| [Power lower bound](erdos-132.pdf) · [TeX](erdos-132.tex) | Proposes the quantitative bound `R(A) + 1 ≥ c · n^(3/352)` for an absolute positive constant, where R(A) counts rare distances. No explicit threshold closes the finite gap. |
+| [Power lower bound](erdos-132.pdf) · [TeX](erdos-132.tex) | Superseded draft. Sections 3–6 supply the circle estimates. Its original claim was `R(A) + 1 ≥ c · n^(3/352)` for an absolute positive constant, where R(A) counts rare distances. This rate is weaker than the [existing general estimate](https://github.com/jeanfelixM/open-math-agents/blob/62a493db51b5783323257537d4e127db59a72aec/research/erdos-132/dec-layers/rank-budget.md). |
 
 **The first unresolved order here is 19.** A counterexample would have nine distances. Every 17 points would see all nine and every 12 at least eight. Its diameter graph would have to be a forest with at least three disjoint edges and between six and thirteen incident vertices.
 
@@ -47,9 +59,9 @@ shasum -a 256 -c SHA256SUMS
 | 83–86 | Run `python hullgraph.py 13` followed by `python hull19.py 13 contacts` to reproduce the contact counts. |
 | 87–88 | Run `python hullgraph.py 15` and `python hull19.py 15 forest`. The optional half-open ranges in the paper index only entries with clean pairs. |
 
-## Paused search · 7 December 2026
+## Archived checkpoint · 7 December 2026
 
-The thirteen-endpoint search is paused. The [checkpoint](checkpoint13.tsv) records completed work only. No search runs on opening this repository.
+The searches have stopped. The table describes the December 7 public snapshot only. Later incomplete runs are excluded from the mathematical claims. The [checkpoint](checkpoint13.tsv) records completed work only. No search runs on opening this repository.
 
 | Stage | Assignments |
 | --- | ---: |
@@ -69,7 +81,7 @@ python hullgraph.py 13
 python hull19.py 13 checkpoint
 ```
 
-At publication the first pending key is `885-7.28.30.38.40.49.55.62`. The checkpoint command reconstructs the assignments and checks membership, uniqueness and positive recorded counts. It does not replay the completed trees.
+In this snapshot the first pending key is `885-7.28.30.38.40.49.55.62`. The checkpoint command reconstructs the assignments and checks membership, uniqueness and positive recorded counts. It does not replay the completed trees.
 
 To continue later, use **one** instance of `python -u hull19.py 13 resume` in a writable copy after generating the graph list. It appends a row only after a candidate closes. If interrupted, run the checkpoint command again and resume from the remaining keys. An assertion failure requires inspection. Never count an incomplete branch as closed. The reference resume command is serial and does not require the original parallel worker environment.
 
