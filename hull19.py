@@ -6,13 +6,13 @@ import flint
 import sys
 import json
 n=int(sys.argv[1])
-mode=sys.argv[2] if len(sys.argv)>2 and sys.argv[2] in ('pure','mixed','diam') else 'all'
+mode=sys.argv[2] if len(sys.argv)>2 and sys.argv[2] in ('pure','mixed','diam','contacts') else 'all'
 pure=mode=='pure'
 mixed=mode=='mixed'
 diam=mode=='diam'
 args=sys.argv[3:] if mode!='all' else sys.argv[2:]
 lo,hi=map(int,args) if args else (0,999999)
-assert 14<=n<=17
+assert (n==13 and mode=="contacts") or (14<=n<=17 and mode!="contacts")
 V=range(n)
 E=list(combinations(V,2))
 idx={e:i for i,e in enumerate(E)}
@@ -175,7 +175,55 @@ def search(top,clean):
                 if not arc(c):stats['n']+=1;stats['arc']+=1;continue
                 reorder(c)
             rec(c)
+def contacts13(top):
+    if not any(len(set(a+b+c))==6 for a,b,c in combinations(top,3)):return
+    B=[set()for i in V]
+    for i,j in top:B[i].add(j);B[j].add(i)
+    sib=sum(max(0,sum(len(B[v])==1 for v in B[u])-1)for u in V)
+    inner=set()
+    for u in V:
+        block=sorted(B[u],key=lambda x:(x-u)%n)
+        inner.update(block[1:-1])
+    outer=[x for x in V if x not in inner]
+    slots=list(zip(outer,outer[1:]+outer[:1]))
+    d=[(9,9) if p in top else (1,8) for p in E]
+    if not arc(d):return
+    contacts=[k for k,(a,b)in enumerate(d)if b==8]
+    N=[set()for i in V]
+    taken=[]
+    def can(i,j):
+        if len(N[i])>=2 or len(N[j])>=2:return False
+        if any(N[v]&N[j] for v in N[i]):return False
+        for u,v in taken:
+            if i in (u,v) or j in (u,v) or (u<i<v)!=(u<j<v):continue
+            a,b,c,e=sorted((i,j,u,v))
+            if c not in B[a] and e not in B[b]:return False
+        return True
+    def ok(u,v):
+        return len(N[u])<2 or len(N[u]&B[v])==1
+    def dfs(k):
+        if len(taken)+len(contacts)-k<8:return
+        if k==len(contacts):
+            if len(taken)>31-len(top):return
+            need=14-len(taken)
+            available=[(i,j)for i,j in slots if not(N[i]&N[j]) and ok(i,j) and ok(j,i)]
+            if len(available)<need:return
+            stats[sib,int(need>sum(not B[i]&B[j] for i,j in available))]+=1
+            return
+        a=contacts[k];i,j=E[a]
+        if d[a][0]<8:dfs(k+1)
+        if can(i,j):
+            N[i].add(j);N[j].add(i);taken.append((i,j));dfs(k+1)
+            N[i].remove(j);N[j].remove(i);taken.pop()
+    dfs(0)
+
 G=json.load(open('hull%d.json'%n))
+if mode=='contacts':
+    for e,t in G:
+        if not t:contacts13(set(map(tuple,e)))
+    print('Assignments',sum(stats.values()),sorted(stats.items()))
+    print('Excluded',stats[0,1]+stats[1,1])
+    raise SystemExit
 if diam:
     assert n in (14,15)
     G=[(e,t) for e,t in G if not t]

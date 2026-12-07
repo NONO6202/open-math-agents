@@ -1399,4 +1399,68 @@ If $|E|=14$, even one clean pair would give $|H|\ge16$, contrary to page 81. Thu
 Run \texttt{python hullgraph.py 14} and then \texttt{python hull19.py 14 diam}, optionally appending a start and an exclusive stop to the latter. The graph list contains exactly $1\,440$ uncolored diameter graphs.
 
 \lead{What remains.} A nineteen-point counterexample must have a diameter forest with at least three disjoint edges, $6\le|E|\le13$ and $|H|\le15$. At thirteen diameter endpoints there are only two possibilities. With no clean pair we need at least eight unit pairs on $E$. Otherwise exactly one clean pair is possible, and the fifteen points of $H$ must span at least twelve unit pairs. The smaller forests also remain to be checked.
+\newpage
+\parthead{DIAMETER FORESTS \quad / \quad DOUBLE CONTACTS}{A boundary rule for a forest}
+Let $p$ be outside $H$ with two unit neighbors $a,b$. Both are in $E$. In the cyclic order of $H$, remove every vertex strictly between the two extreme diameter neighbors of some vertex $z$ in the angular order about $z$, considering only neighbors of $z$ for this removal. Then $a,b$ remain and are consecutive in the reduced order.
+
+\lead{Why the two contacts remain.} The diameter neighbors of $z$ lie on an arc of radius $D$ of angular width at most $\pi/3$. The order of their rays is the convex order starting just after $z$. Since $p$ is within one of every vertex, the strict inequality on page 63 puts all internal neighbors at distance strictly below one from $p$.
+
+\lead{What can lie between them?} The chord $ab$ on the unit circle about $p$ subtends an angle less than $\pi/2$ since $D<\sqrt2$. Every vertex $v$ of $H$ on the side of $ab$ opposite $p$ lies in the circular segment cut off by the short arc. If $v$ has a clean neighbor $z$, then $|za|,|zb|\le1$ and $z\ne p$. The entire open arc lies strictly inside the unit disk about $z$, by the dot product argument of page 77. This is impossible since $|zv|=1$ and $v$ is off the chord.
+
+Thus $v\in E$. For any diameter neighbor $z$ of $v$, both $|za|$ and $|zb|$ must equal $D$. Indeed if one is at most one, the maximum distance to $z$ on the short arc can only occur at an endpoint. An interior maximum would be the point on the circle farthest from $z$. Both endpoints would then be farther than one from $z$, since each makes an angle less than $\pi/2$ at $p$ with the maximizing ray. The closed disk of radius $D$ about $z$ therefore contains the circular segment, strictly off the endpoints by strict convexity and the absence of an interior maximizer. This contradicts $|zv|=D$.
+
+Now $a,v,b$ are all diameter neighbors of $z$. The vertex $z$ lies on the same side of $ab$ as $p$, since otherwise $|zp|>1$ by the two heights on page 77. Thus $v$ lies between $a,b$ about $z$, and is removed. This proves the rule.
+\newpage
+\parthead{DIAMETER FORESTS \quad / \quad MINIMUM DISTANCE}{Two nearest endpoints at most}
+Write $m$ for the minimum distance. Suppose $m\le\eta$ as defined on page 80, and $D\le2/\sqrt3$. We show that each $y\notin E$ has at most two neighbors in $E$ at distance $m$. Translate $y$ to the origin. For each such neighbor write its position as $-m e_i$ for a unit vector $e_i$, and choose a diameter partner $u_i$. Then $|u_i|\le1$ and
+\[
+ u_i\cdot e_i=\frac{D^2-|u_i|^2-m^2}{2m}\ge\sqrt3/2.
+\]
+Thus the two directions differ by at most $30^\circ$. The $u_i$ make pairwise acute angles since $|u_i|^2+|u_j|^2\ge3/2>D^2$. They therefore lie in a common sector of width less than $90^\circ$ (unwrap about one of them). The $e_i$ lie within a sector narrower than $150^\circ$, separated by at least $60^\circ$ by minimality of $m$.
+
+\lead{Suppose there are three.} In angular order call them $e_1,e_2,e_3$. The direction of $u_1$ lies at least $30^\circ$ before $e_2$ and that of $u_3$ at least $30^\circ$ after it. Their separation is below $90^\circ$, so each is within $60^\circ$ of $e_2$. For $i=1,3$ this gives
+\[
+ |u_i+m e_2|^2=D^2+2m u_i\cdot(e_2-e_i)
+ \ge D^2+2m(\sqrt3/4-1)>1 .
+\]
+Both distances must equal $D$. The forest condition therefore gives $|u_1-u_3|\le1$.
+
+Project perpendicular to the bisector of $e_1,e_3$. Their half-angle $\theta$ is at least $60^\circ$. The two projections of $u_1,u_3$ on opposite sides each have magnitude at least $(\sqrt3/2)\sin\theta-(1/2)\cos\theta\ge1/2$. Equality is forced throughout. Thus $\theta=60^\circ$, both $u_i$ are unit vectors turned $30^\circ$ toward the bisector, and $u_3\cdot e_1=0$. But $|u_3+m e_1|^2=1+m^2$ lies strictly between $1$ and $D^2$, impossible.
+\newpage
+\parthead{THIRTEEN ENDPOINTS \quad / \quad MINIMUM DISTANCE}{When a short distance is impossible}
+Suppose $|E|=13$. For each $z$ let $\ell_z$ count its diameter neighbors of degree one. Define $s=\sum_z(\ell_z-1)_+$. We prove
+\[
+                         s\le1\quad\Longrightarrow\quad m>\eta .
+\]
+The diameter forest on $E$ has at least two components since it has at most eleven edges. It contains three edges inducing a matching. This is immediate for at least three components. With two, one component has at least seven vertices. It contains a path of four edges, since a tree of diameter at most three is a star or a double star and has at most $4+s$ vertices here. Use the first and last edges of the path and an edge of the other component.
+
+\lead{Scale and covers.} Apply page 65 to the three directions. Both cross lengths are now at most one in each gap, so $D\le2/\sqrt3$. In particular
+\[
+ \eta/D=\sqrt{1-1/(4D^2)}-\sqrt3/(2D)
+ \le(\sqrt{13}-3)/4<1/6 .
+\]
+Any vertex cover of the diameter graph on $E$ has size $t\ge5$. Outside the cover at most $t+s$ vertices are leaves. Counting edges from its complement yields $11\ge2(13-t)-(t+s)$.
+
+\lead{The other six points.} If $m\le\eta$, there are at most $s$ minimum pairs within $E$ by page 80 and at most twelve across by page 84. Thus the six remaining points span at least seven minimum pairs. On $2\le k\le6$ points there are at most $2k-3$ such pairs. Indeed a hull angle below $120^\circ$ gives degree at most two, and in the limiting equiangular hexagon case degree three at every vertex would force both adjacent sides at each vertex to have length $m$, hence a regular hexagon of degree two. Peel a vertex and use induction. Collinear sets satisfy the bound directly.
+
+Consequently at least ten minimum pairs go across, with distinct endpoints in $E$ by page 80. If the six-point graph is connected its graph diameter is at most four, since diameter five would force a path with just five edges. Otherwise it has five connected vertices and an isolate, with seven edges and hence twelve cross pairs required. In either case one component of graph diameter at most four meets at least ten distinct endpoints by minimum pairs. These endpoints are mutually within $6m<D$, leaving a cover of size at most three, impossible.
+\newpage
+\parthead{THIRTEEN ENDPOINTS \quad / \quad CONTACT COUNT}{Excluding assignments before coordinate search}
+Assume $H=E$ and $|E|=13$. Let $j$ count unit pairs in $E$. There must be at least $14-j$ outside points with two contacts, since there are six outside points and at least twenty unit pairs. Each uses a different pair by page 65. Use consecutive pairs in the reduced boundary order of page 83. Discard a pair if it has a common unit neighbor in $E$ by page 65. Also impose the condition on page 55 in both directions when applicable.
+
+\lead{A shared diameter neighbor.} If fewer than $14-j$ available pairs have disjoint diameter neighborhoods, some double contact uses $a,b$ with a common diameter neighbor $z$. The two heights on page 77 give a distance $\delta(|ab|)\le\eta$ from the outside point to $z$, as $|ab|\le1$ by absence of diameter triangles. Thus $s\ge2$ by page 85.
+
+\lead{Enumeration.} Take the $1\,222$ entries without clean pairs from \texttt{hullgraph.py 13}. Require three disjoint diameters. Apply the initial arc propagation on page 54. Enumerate from eight through $31-d$ unit pairs, including any forced ones. Impose maximum degree two and exclude unit four-cycles. For disjoint noncrossing unit pairs at least one diagonal of their quadrilateral must be a diameter, since the sum of the diagonals strictly exceeds two. Apply the available-pair count above. No full rank search is used in this table.
+\[
+\begin{array}{c|rr}
+s&\text{shared neighbor not forced}&\text{shared neighbor forced}\\\hline
+0&5\,753&3\,675\\
+1&6\,777&2\,458\\
+2&2\,289&871\\
+3&1\,446&176\\
+4&45&13\\
+5&25&0
+\end{array}
+\]
+Run \texttt{python hull19.py 13 contacts} with the generated list. Of $23\,528$ assignments, $6\,133$ are excluded by the first two rows of the right column. The other $17\,395$ are combinatorial candidates only. The clean-pair case on page 82 and smaller forests remain open, as does the assertion for every $n\ge5$.
 \end{document}
