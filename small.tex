@@ -1357,4 +1357,46 @@ Thus $D\ge |u-w|\ge(D^2-1)/s\ge\sqrt3+\eta>D$, a contradiction. The stronger bou
 The middle bound follows by monotonicity up to $\eta$, the last by squaring. Two such neighbors would be closer than $m$ to each other. On $E$ itself the minimum pairs lie only between consecutive leaves of a common parent on its short arc.
 
 These restrictions leave the forest case open. No conclusion for every $n\ge5$ is claimed.
+\newpage
+\parthead{DIAMETER FORESTS \quad / \quad NINETEEN POINTS}{At most fifteen exposed vertices}
+Suppose that $h=|H|=16$. The case without clean pairs was excluded on page 54. With clean pairs use the two colors of page 67. We need at least fourteen unit pairs in $H$, since the three other points each contribute at most two. The graph generator on page 67 gives $84\,193$ entries including the $821$ without clean pairs.
+
+\lead{Enumeration.} The indices below refer to the combined list, starting at zero. In the first interval include both kinds of entries and omit the degree restrictions on unit assignments. This only widens the search. In the other intervals skip every entry without clean pairs, and use the degree restrictions on page 67. All branches use the rank search on page 54.
+\[
+\begin{array}{c|rrr}
+\text{range}&\text{entries tested}&\text{unit assignments}&\text{nodes}\\\hline
+{[0,69000)}&69\,000&24\,134&26\,556\\
+{[69000,77500)}&8\,373&87\,538&127\,586\\
+{[77500,84193)}&6\,559&465\,103&607\,491
+\end{array}
+\]
+All $761\,633$ nodes close without a surviving table. Together with pages 53, 54 and 67 this proves $h\le15$.
+
+\lead{Reproduction.} Generate the graph list once and use half-open intervals:
+\begin{quote}\small\ttfamily
+python hullgraph.py 16\\
+python hull19.py 16 0 69000\\
+python hull19.py 16 mixed 69000 77500\\
+python hull19.py 16 mixed 77500 84193
+\end{quote}
+The pure graph entries omitted from the last two intervals are covered by page 54. For the mixed entries the three intervals jointly cover all choices of colors, including repetitions under symmetry.
+\newpage
+\parthead{DIAMETER FORESTS \quad / \quad NINETEEN POINTS}{At most thirteen diameter endpoints}
+If $|E|=14$, even one clean pair would give $|H|\ge16$, contrary to page 81. Thus $H=E$. The five outside points supply at most ten unit pairs by pages 53 and 65, so $E$ must span at least ten. The first interval of this enumeration uses the weaker threshold eight and hence also covers the required case.
+
+\lead{Enumeration.} Retain only the diameter graphs without clean pairs in the generator of page 67. Number these graphs from zero in their induced order. In the first interval use the branching order of page 54. In the other four use the vertex ordering of page 68. All five intervals use the degree bound of two and the circle and rank tests on page 54.
+\[
+\begin{array}{c|rrr}
+\text{range}&\text{unit assignments}&\text{nodes}&\text{survivors}\\\hline
+{[0,494)}&2\,029&388\,833&0\\
+{[494,530)}&20&9\,081&0\\
+{[530,737)}&215&86\,513&0\\
+{[737,1050)}&565&280\,682&0\\
+{[1050,1440)}&7\,582&5\,687\,603&0\\\hline
+\text{total}&10\,411&6\,452\,712&0
+\end{array}
+\]
+Run \texttt{python hullgraph.py 14} and then \texttt{python hull19.py 14 diam}, optionally appending a start and an exclusive stop to the latter. The graph list contains exactly $1\,440$ uncolored diameter graphs.
+
+\lead{What remains.} A nineteen-point counterexample must have a diameter forest with at least three disjoint edges, $6\le|E|\le13$ and $|H|\le15$. At thirteen diameter endpoints there are only two possibilities. With no clean pair we need at least eight unit pairs on $E$. Otherwise exactly one clean pair is possible, and the fifteen points of $H$ must span at least twelve unit pairs. The smaller forests also remain to be checked.
 \end{document}

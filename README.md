@@ -8,11 +8,11 @@ For a set of n distinct planar points, a distance is rare if it occurs on at lea
 
 | Manuscript | Scope |
 | --- | --- |
-| [Finite orders and the 19-point extremizer](small.pdf) · [TeX](small.tex) | A computer-assisted argument through 18 points, using the previously treated cases through 10 and external classifications. Pages 19–24 give a uniqueness argument for the triangular-lattice hexagon among 19-point sets with at most eight distances. Pages 40–80 restrict the nine-distance case. |
+| [Finite orders and the 19-point extremizer](small.pdf) · [TeX](small.tex) | A computer-assisted argument through 18 points, using the previously treated cases through 10 and external classifications. Pages 19–24 give a uniqueness argument for the triangular-lattice hexagon among 19-point sets with at most eight distances. Pages 40–82 restrict the nine-distance case. |
 | [Diameter configurations](erdos-132-finite.pdf) · [TeX](erdos-132-finite.tex) | Excludes the case in which every two diameter pairs share an endpoint. The final page gives a matching condition on frequent distances. |
 | [Power lower bound](erdos-132.pdf) · [TeX](erdos-132.tex) | Proposes the quantitative bound `R(A) + 1 ≥ c · n^(3/352)` for an absolute positive constant, where R(A) counts rare distances. No explicit threshold closes the finite gap. |
 
-**The first unresolved order here is 19.** A putative counterexample must have nine distances. Every 17 points retain all nine and every 12 retain at least eight. Between six and fourteen points are diameter endpoints. The diameter graph must be a forest with at least three disjoint edges. Pages 76–77 show why two contacts with a diameter cycle force a distance shorter than all the anchor distances. Pages 78–79 use this to exclude both remaining cycle lengths. Page 80 restricts short distances between diameter endpoints. The forest case and the general case for larger orders remain unresolved. The eight-distance uniqueness result addresses a separate extremal question raised in [Amit and Claude's eight-distance paper](https://github.com/alonamit1729/planar-distance-sets/blob/9111e1f91d29748a4d36962ed69561c26b267ad6/eight-distances/paper/eight-distances.pdf).
+**The first unresolved order here is 19.** A putative counterexample must have nine distances. Every 17 points retain all nine and every 12 retain at least eight. Between six and thirteen points are diameter endpoints. The diameter graph must be a forest with at least three disjoint edges. Pages 76–77 show why two contacts with a diameter cycle force a distance shorter than all the anchor distances. Pages 78–79 use this to exclude both remaining cycle lengths. Page 80 restricts short distances between diameter endpoints. Pages 81–82 exclude 16 exposed vertices and 14 diameter endpoints. The forest case and the general case for larger orders remain unresolved. The eight-distance uniqueness result addresses a separate extremal question raised in [Amit and Claude's eight-distance paper](https://github.com/alonamit1729/planar-distance-sets/blob/9111e1f91d29748a4d36962ed69561c26b267ad6/eight-distances/paper/eight-distances.pdf).
 
 ## Reproducing the computations
 
@@ -39,5 +39,6 @@ shasum -a 256 -c SHA256SUMS
 | 59–66 | Graph ranges on pages 59–62 and `cycle11.py 9` on page 66 |
 | 67–68 | `hullgraph.py 17`, `hull19.py 17 mixed`, `hullgraph.py 15` and `hull19.py 15 diam` |
 | 69–79 | Run `python cycle9_full.py 7 > seven.log` and `python cycle9_full.py 9 > nine.log`, then `cat seven.log nine.log | python cycle_fields.py` and `python cycle_special.py`. Expect 1 and 11 rank tables, respectively, and no compatible extension to 19 points. |
+| 81–82 | Run the three ranges on page 81 after generating the 16-vertex list. Then use `python hullgraph.py 14` and `python hull19.py 14 diam` as on page 82. |
 
 For a short check without external tables, run `python3 cycle11.py` and `python3 cycle11.py 9` after installing python-flint. Expect 413 side words and 1,453 nodes, then 1,608 words and 17,522 nodes. These commands check only the eleven-cycle arguments. No single command verifies the entire proof.
