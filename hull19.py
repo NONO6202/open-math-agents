@@ -6,13 +6,16 @@ import flint
 import sys
 import json
 n=int(sys.argv[1])
-mode=sys.argv[2] if len(sys.argv)>2 and sys.argv[2] in ('pure','mixed','diam','contacts') else 'all'
+mode=sys.argv[2] if len(sys.argv)>2 and sys.argv[2] in ('pure','mixed','diam','contacts','forest','checkpoint','resume') else 'all'
 pure=mode=='pure'
 mixed=mode=='mixed'
 diam=mode=='diam'
 args=sys.argv[3:] if mode!='all' else sys.argv[2:]
 lo,hi=map(int,args) if args else (0,999999)
-assert (n==13 and mode=="contacts") or (14<=n<=17 and mode!="contacts")
+if not __debug__:raise RuntimeError("Run with assertions enabled")
+if mode in ('contacts','checkpoint','resume'):assert n==13 and not args
+elif mode=='forest':assert n==15
+else:assert 14<=n<=17
 V=range(n)
 E=list(combinations(V,2))
 idx={e:i for i,e in enumerate(E)}
@@ -175,7 +178,57 @@ def search(top,clean):
                 if not arc(c):stats['n']+=1;stats['arc']+=1;continue
                 reorder(c)
             rec(c)
-def contacts13(top):
+def forest15(top,clean):
+    A={x for p in top for x in p}
+    if len(A)<6 or not any(len(set(a+b+c))==6 for a,b,c in combinations(top,3)):return
+    B=[set()for i in V]
+    for i,j in top:B[i].add(j);B[j].add(i)
+    J=[set()for i in V]
+    for i,j in clean:J[i].add(j);J[j].add(i)
+    cap=[2-sum(len(J[j])>=2 for j in J[i])for i in V]
+    if min(cap)<0:return
+    def allowed(i,j):
+        if i not in A and j not in A:return False
+        return all(i in (a,b) or j in (a,b) or (a<i<b)!=(a<j<b) for a,b in clean)
+    d=[(9,9) if p in top else (8,8) if p in clean else (1,8 if allowed(*p) else 7) for p in E]
+    if not arc(d):stats['initial_arc']+=1;return
+    contacts=[k for k,(a,b)in enumerate(d)if b==8]
+    if len(contacts)<minimum:stats['initial_count']+=1;return
+    stats['graphs']+=1
+    N=[set()for i in V]
+    def can(i,j):
+        for x,y in ((i,j),(j,i)):
+            if x in A and len(N[x])>=2:return False
+            if x not in A and y in A and len(N[x]&A)>=cap[x]:return False
+        if any(N[v]&N[j] for v in N[i]):return False
+        for u,v in taken:
+            if i in (u,v) or j in (u,v) or (u<i<v)!=(u<j<v):continue
+            a,b,c,e=sorted((i,j,u,v))
+            if c not in B[a] and e not in B[b]:return False
+        return True
+    taken=[]
+    def dfs(k):
+        if len(taken)+len(contacts)-k<minimum:return
+        if k==len(contacts):
+            if len(taken)>31-len(top):return
+            need=20-len(taken)-(19-n)
+            if need>0:
+                def ok(u,v):
+                    return len(N[u])<2 or len(N[u]&B[v])==1
+                if sum(not(N[i]&N[j]) and ok(i,j) and ok(j,i) for i,j in combinations(A,2))<need:return
+            c=d.copy()
+            for j in contacts:c[j]=(8,8) if E[j] in taken else (d[j][0],7)
+            stats['masks']+=1
+            if not arc(c):stats['n']+=1;stats['arc']+=1;return
+            reorder(c);rec(c);return
+        a=contacts[k];i,j=E[a]
+        if d[a][0]<8:dfs(k+1)
+        if can(i,j):
+            N[i].add(j);N[j].add(i);taken.append((i,j));dfs(k+1)
+            N[i].remove(j);N[j].remove(i);taken.pop()
+    dfs(0)
+
+def contacts13(top,ix):
     if not any(len(set(a+b+c))==6 for a,b,c in combinations(top,3)):return
     B=[set()for i in V]
     for i,j in top:B[i].add(j);B[j].add(i)
@@ -208,7 +261,14 @@ def contacts13(top):
             need=14-len(taken)
             available=[(i,j)for i,j in slots if not(N[i]&N[j]) and ok(i,j) and ok(j,i)]
             if len(available)<need:return
-            stats[sib,int(need>sum(not B[i]&B[j] for i,j in available))]+=1
+            forced=need>sum(not B[i]&B[j] for i,j in available)
+            stats[sib,int(forced)]+=1
+            if mode!='contacts' and not (sib<=1 and forced):
+                key=str(ix)+'-'+'.'.join(str(edge(*p))for p in taken)
+                c=d.copy()
+                for j in contacts:c[j]=(8,8) if E[j] in taken else (d[j][0],7)
+                assert arc(c) and key not in jobs
+                jobs[key]=c
             return
         a=contacts[k];i,j=E[a]
         if d[a][0]<8:dfs(k+1)
@@ -218,11 +278,43 @@ def contacts13(top):
     dfs(0)
 
 G=json.load(open('hull%d.json'%n))
-if mode=='contacts':
-    for e,t in G:
-        if not t:contacts13(set(map(tuple,e)))
+if mode=='forest':
+    clustered=True
+    G=[(e,t) for e,t in G if t]
+    assert len(G)==31169
+    for e,t in G[lo:hi]:forest15(set(map(tuple,e)),set(map(tuple,t)))
+    print('END',n,lo,min(len(G),hi),len(G),stats)
+    raise SystemExit
+if mode in ('contacts','checkpoint','resume'):
+    from pathlib import Path
+    jobs={}
+    for ix,e in enumerate(e for e,t in G if not t):contacts13(set(map(tuple,e)),ix)
     print('Assignments',sum(stats.values()),sorted(stats.items()))
     print('Excluded',stats[0,1]+stats[1,1])
+    if mode=='contacts':raise SystemExit
+    assert len(jobs)==17395
+    # The first block has a separate, aggregate completion record.
+    first={k for k in jobs if int(k.split('-')[0])<300}
+    assert len(first)==50
+    ledger=Path('checkpoint13.tsv')
+    seen=set(first)
+    for line in ledger.read_text().splitlines():
+        key,count=line.split()
+        assert key in jobs and key not in seen and int(count)>0
+        seen.add(key)
+    pending=[key for key in jobs if key not in seen]
+    print('Early block',len(first),'individual records',len(seen)-len(first),'pending',len(pending))
+    if pending:print('First pending',pending[0])
+    if mode=='resume':
+        clustered=True
+        with ledger.open('a') as f:
+            for key in pending:
+                stats.clear()
+                c=jobs[key]
+                reorder(c)
+                rec(c)
+                print(key,stats['n'],sep='\t',file=f,flush=True)
+                print('CLOSED',key,stats['n'],flush=True)
     raise SystemExit
 if diam:
     assert n in (14,15)

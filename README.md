@@ -8,11 +8,15 @@ For a set of n distinct planar points, a distance is rare if it occurs on at lea
 
 | Manuscript | Scope |
 | --- | --- |
-| [Finite orders and the 19-point extremizer](small.pdf) · [TeX](small.tex) | A computer-assisted argument through 18 points, using the previously treated cases through 10 and external classifications. Pages 19–24 give a uniqueness argument for the triangular-lattice hexagon among 19-point sets with at most eight distances. Pages 40–86 restrict the nine-distance case. |
+| [Finite orders and the 19-point extremizer](small.pdf) · [TeX](small.tex) | A computer-assisted argument through 18 points, using the previously treated cases through 10 and external classifications. Pages 19–24 give a uniqueness argument for the triangular-lattice hexagon among 19-point sets with at most eight distances. Pages 40–88 restrict the nine-distance case. |
 | [Diameter configurations](erdos-132-finite.pdf) · [TeX](erdos-132-finite.tex) | Excludes the case in which every two diameter pairs share an endpoint. The final page gives a matching condition on frequent distances. |
 | [Power lower bound](erdos-132.pdf) · [TeX](erdos-132.tex) | Proposes the quantitative bound `R(A) + 1 ≥ c · n^(3/352)` for an absolute positive constant, where R(A) counts rare distances. No explicit threshold closes the finite gap. |
 
-**The first unresolved order here is 19.** A putative counterexample must have nine distances. Every 17 points retain all nine and every 12 retain at least eight. Between six and thirteen points are diameter endpoints. The diameter graph must be a forest with at least three disjoint edges. Pages 76–77 show why two contacts with a diameter cycle force a distance shorter than all the anchor distances. Pages 78–79 use this to exclude both remaining cycle lengths. Page 80 restricts short distances between diameter endpoints. Pages 81–82 exclude 16 exposed vertices and 14 diameter endpoints. Pages 83–86 exclude 6,133 of 23,528 unit assignments for 13 diameter endpoints without clean pairs. The forest case and the general case for larger orders remain unresolved. The eight-distance uniqueness result addresses a separate extremal question raised in [Amit and Claude's eight-distance paper](https://github.com/alonamit1729/planar-distance-sets/blob/9111e1f91d29748a4d36962ed69561c26b267ad6/eight-distances/paper/eight-distances.pdf).
+**The first unresolved order here is 19.** A counterexample would have nine distances. Every 17 points would see all nine and every 12 at least eight. Its diameter graph would have to be a forest with at least three disjoint edges and between six and thirteen incident vertices.
+
+**New bound on pages 87–88.** Let E consist of the diameter endpoints. A clean pair realizes the second-largest distance and has both ends outside E. Let H consist of E and all endpoints of clean pairs. The mixed-graph search excludes |H| = 15, giving **|H| ≤ 14** with the previous bounds. In particular, if |E| = 13 there can be no clean pair. This leaves the search on page 86 and the smaller forests unresolved.
+
+The eight-distance uniqueness result addresses a separate extremal question raised in [Amit and Claude's eight-distance paper](https://github.com/alonamit1729/planar-distance-sets/blob/9111e1f91d29748a4d36962ed69561c26b267ad6/eight-distances/paper/eight-distances.pdf).
 
 ## Reproducing the computations
 
@@ -41,5 +45,36 @@ shasum -a 256 -c SHA256SUMS
 | 69–79 | Run `python cycle9_full.py 7 > seven.log` and `python cycle9_full.py 9 > nine.log`, then `cat seven.log nine.log | python cycle_fields.py` and `python cycle_special.py`. Expect 1 and 11 rank tables, respectively, and no compatible extension to 19 points. |
 | 81–82 | Run the three ranges on page 81 after generating the 16-vertex list. Then use `python hullgraph.py 14` and `python hull19.py 14 diam` as on page 82. |
 | 83–86 | Run `python hullgraph.py 13` followed by `python hull19.py 13 contacts` to reproduce the contact counts. |
+| 87–88 | Run `python hullgraph.py 15` and `python hull19.py 15 forest`. The optional half-open ranges in the paper index only entries with clean pairs. |
+
+## Paused search · 7 December 2026
+
+The thirteen-endpoint search is paused. The [checkpoint](checkpoint13.tsv) records completed work only. No search runs on opening this repository.
+
+| Stage | Assignments |
+| --- | ---: |
+| Combinatorial list on page 86 | 23,528 |
+| Excluded by the minimum-distance argument | 6,133 |
+| Passed to rank search | 17,395 |
+| Earlier block, graph indices 0 through 299 | 50 |
+| Additional individually logged completions | 3,106 |
+| **Pending** | **14,239** |
+
+The earlier block recorded 49,103 nodes in aggregate. Each subsequent TSV row contains a zero-based graph index, a hyphen and the dot-separated indices of the selected unit pairs, followed by the node count in the second column. Pairs are ordered lexicographically on vertices 0 through 12. Graph indices count only graphs without clean pairs. The individual records sum to 16,191,662 nodes. They are progress records, not standalone proof certificates.
+
+To check the saved work list without starting any new rank search, run the following from this directory with assertions enabled.
+
+```sh
+python hullgraph.py 13
+python hull19.py 13 checkpoint
+```
+
+At publication the first pending key is `885-7.28.30.38.40.49.55.62`. The checkpoint command reconstructs the assignments and checks membership, uniqueness and positive recorded counts. It does not replay the completed trees.
+
+To continue later, use **one** instance of `python -u hull19.py 13 resume` in a writable copy after generating the graph list. It appends a row only after a candidate closes. If interrupted, run the checkpoint command again and resume from the remaining keys. An assertion failure requires inspection. Never count an incomplete branch as closed. The reference resume command is serial and does not require the original parallel worker environment.
+
+## Verification scope
+
+The two graph lists were regenerated and matched the search inputs. A separate count with forced choices visited first reproduced all five assignment totals on page 88. The 6,092,734 rank nodes are the combined original run logs, split at the restart boundary. A sample replay of mixed indices [15000,15100) reproduced 217 assignments and 217 root closures. The full tree was not run a second time. Three individual log entries with interleaved console output were replayed and reproduced their saved counts of 1,554, 6,476 and 6,391 nodes. The remaining individual counts were compared with the completion logs. Input checksums confirm file identity, not completeness of the external classifications.
 
 For a short check without external tables, run `python3 cycle11.py` and `python3 cycle11.py 9` after installing python-flint. Expect 413 side words and 1,453 nodes, then 1,608 words and 17,522 nodes. These commands check only the eleven-cycle arguments. No single command verifies the entire proof.

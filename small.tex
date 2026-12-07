@@ -1462,5 +1462,43 @@ s&\text{shared neighbor not forced}&\text{shared neighbor forced}\\\hline
 5&25&0
 \end{array}
 \]
-Run \texttt{python hull19.py 13 contacts} with the generated list. Of $23\,528$ assignments, $6\,133$ are excluded by the first two rows of the right column. The other $17\,395$ are combinatorial candidates only. The clean-pair case on page 82 and smaller forests remain open, as does the assertion for every $n\ge5$.
+Run \texttt{python hull19.py 13 contacts} with the generated list. Of $23\,528$ assignments, $6\,133$ are excluded by the first two rows of the right column. The other $17\,395$ are combinatorial candidates only. Pages 87--88 treat the clean-pair alternative from page 82. The assertion for every $n\ge5$ remains open.
+\newpage
+\parthead{DIAMETER FORESTS \quad / \quad FIFTEEN EXPOSED VERTICES}{Testing the mixed graphs}
+We now exclude $|H|=15$. The case $H=E$ is already impossible by page 68. In the remaining case write $J$ for the nonempty graph of clean pairs on $R=H\setminus E$, as on page 56. Use the two-color graph generator on page 67 and omit entries with no clean pairs. This leaves $31\,169$ entries, retaining their order. Require three disjoint diameters by page 65.
+
+\lead{Choosing unit pairs.} Assign diameter rank nine and clean rank eight. Every other pair reaching eight must meet $E$ and meet or cross each clean pair by page 67. Apply the arc test. On the remaining intervals that can reach eight, branch between including and omitting each pair, including every forced pair. If $j$ unit pairs are selected on $H$, require
+\[
+                          12\le j\le31-d
+\]
+by page 53. Exclude unit four-cycles. For disjoint noncrossing unit pairs require a diameter diagonal as on page 86. For the unit neighbors $N(x)$ in $H$ use page 56:
+\[
+\begin{aligned}
+ |N(x)|&\le2 &&(x\in E),\\
+ |N(x)\cap E|&\le 2-|\{y\in N_J(x):\deg_J(y)\ge2\}| &&(x\in R).
+\end{aligned}
+\]
+
+\lead{The four remaining points.} At least $16-j$ points outside $H$ must each have two unit neighbors in $E$. Count unordered pairs $e,f\in E$ that could give these contacts. A common unit neighbor in $H$ rules out the pair by page 65. When $|N(e)|=2$ require exactly one member of $N(e)$ to be a diameter neighbor of $f$, and impose the reverse test as well.
+
+For this last test page 55 extends from two neighbors in $E$ to two in $H$. Each neighbor in $R$ has a clean neighbor distinct from the center $e$. Hence both members of $N(e)$ are extremes of the full unit arc by page 56. The outside point lies strictly between them. The disk and perpendicular-bisector arguments on page 55 apply unchanged. Different outside points cannot use the same pair. The stronger boundary rule of page 83 is not needed here.
+\newpage
+\parthead{NINETEEN POINTS \quad / \quad PARTIAL RESULT}{At most fourteen exposed vertices}
+Set unselected optional pairs to have upper rank at most seven. Propagate the arc comparisons and use the vertex ordering of page 68 and the exact rank tests of page 54. Count the root even when initial propagation closes it. The ranges below are half-open and index the mixed list of page 87.
+\[
+\begin{array}{c|rrr}
+\text{range}&\text{unit assignments}&\text{nodes}&\text{survivors}\\\hline
+{[0,15000)}&11\,026&12\,348&0\\
+{[15000,19300)}&27\,182&104\,588&0\\
+{[19300,24000)}&91\,618&564\,753&0\\
+{[24000,29000)}&215\,540&1\,367\,220&0\\
+{[29000,31169)}&332\,682&4\,043\,825&0\\\hline
+\text{total}&678\,048&6\,092\,734&0
+\end{array}
+\]
+Run \texttt{python hullgraph.py 15}, then \texttt{python hull19.py 15 forest} with optional start and exclusive stop. The split at $19\,300$ uses the counter immediately before that graph and a fresh run beginning with it. No work beyond that boundary from the interrupted process was counted. A second enumeration with forced choices first reproduced each assignment count. The node counts are from the original searches.
+
+\lead{Consequence.} By pages 68 and 81 we now have $|H|\le14$. In particular, if $|E|=13$, a clean pair would give at least fifteen exposed vertices. The only remaining thirteen-endpoint case is therefore $H=E$, precisely the setting of page 86. With twelve endpoints there is room for at most one clean pair.
+
+\lead{Research status, 7 December 2026.} The $17\,395$ candidates on page 86 are the starting list for a separate rank search. The first fifty were processed as a block, and $3\,106$ more have individual completion records. The remaining $14\,239$ are unverified. These progress counts play no role in the bound above. Forests with six through twelve endpoints also remain unresolved. This draft establishes no all-orders conclusion for the two-rare-distance assertion.
 \end{document}
